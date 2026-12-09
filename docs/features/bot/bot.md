@@ -16,8 +16,8 @@ O bot planeja no início de cada rodada, logo depois do sorteio de Speed. Ele n�
 
 ## Exemplos
 
-- Kodiak com 4 de Energy e a Stone Resistance fora de recarga: usa a Stone Resistance.
-- Sora com 6 de Energy: usa Sacred Weapon em um inimigo sorteado.
+- Kodiak com 3 de Energy e a Stone Resistance fora de recarga: usa a Stone Resistance.
+- Sora com 5 de Energy: usa Sacred Weapon em um inimigo sorteado. Com 6, usa a Squire of Solamnia.
 - Personagem atordoado: o bot não planeja nada para ele.
 
 ## Pontos em aberto

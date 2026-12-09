@@ -535,8 +535,8 @@ arredondam cada golpe separadamente. Detalhes em
 
 Todas as alterações de Armor são somadas em pontos percentuais, nunca
 multiplicadas: Kodiak (15%) com Squire of Solamnia (+12%) fica com 27%.
-A penetração subtrai pontos: Hunter's Mark (15) contra Kodiak (15%)
-resulta em 15 − 15 = 0, e a Cass ignora toda a armadura. A penetração
+A penetração subtrai pontos: Hunter's Mark (10) contra Kodiak (15%)
+resulta em 15 − 10 = 5%, e contra Armor de 10% ou menos a Cass ignora toda a armadura. A penetração
 nunca deixa a Armor negativa: o objetivo é ignorar defesa, não reduzi-la
 abaixo de zero. Detalhes em
 [damage-and-armor.md](../game-rules/damage-and-armor.md).
@@ -614,8 +614,9 @@ jogo. Decisões tomadas:
 | Tema | Decisão | Documento |
 | --- | --- | --- |
 | Números | Dano, cura, HP e Energy inteiros; arredondamento meio para cima; positivo nunca vira zero; arredondamento por golpe. | [rounding.md](../game-rules/rounding.md) |
-| Armor | Modificadores somados; penetração subtrai pontos e não deixa a Armor negativa (Hunter's Mark: 15 pontos, antes 15% do valor). | [damage-and-armor.md](../game-rules/damage-and-armor.md) |
+| Armor | Modificadores somados; penetração subtrai pontos e não deixa a Armor negativa (Hunter's Mark: 10 pontos; já foi 15% do valor e depois 15 pontos). | [damage-and-armor.md](../game-rules/damage-and-armor.md) |
 | Energy | Todos começam com 0. O custo é pago antes dos efeitos e o ganho vem depois; Thunder Strike conta a Energy restante após o custo. | [energy.md](../game-rules/energy.md) |
+| Balanceamento (dez. 2026) | Após testes de jogo, as SS de Sora e Kodiak chegavam tarde demais. Sora SS: custo 7 → 6. Kodiak SS: custo 4 → 3 (custo real 2, pois devolve 1). Cass: BS 90% → 100% do Power e Hunter's Mark 15 → 10 pontos de penetração. | [characters.md](../features/characters/characters.md), [energy.md](../game-rules/energy.md) |
 | Alvos | Tipo `Self` adicionado. | [targeting.md](../game-rules/targeting.md) |
 | Status | A duração cai no **final** do turno do aplicador (antes caía no início, e a Hunter's Mark rendia um só ataque marcado). Status de aplicador morto expira uma vez por rodada. | [status-duration.md](../game-rules/status-duration.md) |
 | Interface | Identidade visual inspirada em menus de RPG japoneses (Persona), com paleta nórdica: noite, ouro e sangue. Seleção com painel de destaque; batalha com placas da equipe e menu de comando. | [presentation.md](presentation.md) |

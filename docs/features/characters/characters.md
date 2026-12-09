@@ -38,12 +38,12 @@ Ajustar o balanceamento é editar o JSON. A classe `Character` só muda quando s
 
 | Personagem | BS: dano | BS: ganho | SS | SS: custo | SS: recarga |
 | --- | --- | --- | --- | --- | --- |
-| Sora | 100% Power | +2 | +12% Armor para a equipe, 2 turnos | 7 | 3 |
-| Kodiak | 90% Power | +1 | +4% Armor permanente em si (5 usos, devolve +1 Energy) | 4 | 1 |
+| Sora | 100% Power | +2 | +12% Armor para a equipe, 2 turnos | 6 | 3 |
+| Kodiak | 90% Power | +1 | +4% Armor permanente em si (5 usos, devolve +1 Energy) | 3 | 1 |
 | Alexandre | 100% Power, +1 RAGE | +1 | 120% Power + 10% por RAGE, gasta toda a RAGE | 3 | 1 |
 | Jay | 85% Power, alvo perde 1 Energy | +3 | 80% Power + 1 por Energy restante, em todos os inimigos | 4 | 2 |
 | Jonathan Gold | 6 × 50% Power | +2 | 5 × 30% Power em cada inimigo | 6 | 0 |
-| Cass | 90% Power | +2 | Marca: −15 pontos de Armor e 50% de roubo de vida para ela | 4 | 2 |
+| Cass | 100% Power | +2 | Marca: −10 pontos de Armor e 50% de roubo de vida para ela | 4 | 2 |
 
 ### Dano da BS (por alvo)
 
@@ -56,7 +56,7 @@ Calculado com as regras atuais. "Kodiak" é um alvo com 15% de Armor sem buffs.
 | Alexandre | 17 | 14 |
 | Jay | 14 | 12 |
 | Jonathan Gold | 30 (6 × 5) | 24 (6 × 4) |
-| Cass | 13 | 11 (13 se marcado por ela) |
+| Cass | 14 | 12 (13 se marcado por ela) |
 
 ## Pontos em aberto
 

@@ -20,14 +20,14 @@ Para usar uma habilidade, o personagem precisa ter Energy maior ou igual ao cust
 
 | Personagem | Máx. | Ganho da BS | Custo da SS | BS necessárias até a 1ª SS |
 | --- | --- | --- | --- | --- |
-| Sora | 10 | 2 | 7 | 4 |
-| Kodiak | 5 | 1 | 4 | 4 |
+| Sora | 10 | 2 | 6 | 3 |
+| Kodiak | 5 | 1 | 3 | 3 |
 | Alexandre | 6 | 1 | 3 | 3 |
 | Jay | 12 | 3 | 4 | 2 |
 | Jonathan Gold | 8 | 2 | 6 | 3 |
 | Cass | 15 | 2 | 4 | 2 |
 
-A última coluna supõe que ninguém drenou Energy do personagem. A Stone Resistance (Kodiak) custa 4 e devolve 1, então custa 3 na prática.
+A última coluna supõe que ninguém drenou Energy do personagem. A Stone Resistance (Kodiak) custa 3 e devolve 1, então custa 2 na prática.
 
 ## Decisão
 

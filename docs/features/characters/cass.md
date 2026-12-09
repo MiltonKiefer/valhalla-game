@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | Um inimigo | 0 | +2 | 0 |
 
-Causa 90% do Power em um inimigo.
+Causa 100% do Power em um inimigo.
 
 ## SS: Hunter's Mark
 
@@ -22,7 +22,7 @@ Causa 90% do Power em um inimigo.
 
 Não causa dano. Aplica o Status **Hunter's Mark** no alvo, com duração 2 contada nos turnos da Cass. Enquanto a marca estiver ativa, **só os ataques da Cass** contra aquele alvo:
 
-- penetram 15 pontos de Armor, sem deixá-la negativa (veja [Dano e Armor](../../game-rules/damage-and-armor.md));
+- penetram 10 pontos de Armor, sem deixá-la negativa (veja [Dano e Armor](../../game-rules/damage-and-armor.md));
 - curam a Cass em 50% do dano causado, arredondado.
 
 A marca dura **dois ataques da Cass**: aplicada na rodada R, vale nos turnos dela nas rodadas R+1 e R+2 e é removida no fim do turno da rodada R+2 (veja [Duração de Status](../../game-rules/status-duration.md)). Remarcar o mesmo alvo renova a marca em vez de acumular.
@@ -31,10 +31,10 @@ A marca dura **dois ataques da Cass**: aplicada na rodada R, vale nos turnos del
 
 | Alvo | Sharpshooting normal | Sharpshooting com marca | Cura com marca |
 | --- | --- | --- | --- |
-| 0% | 13 | 13 | 7 (6,5) |
-| Kodiak (15%) | 11 (10,71) | 13 (Armor 0%) | 7 |
-| Kodiak + Squire (27%) | 9 (9,20) | 11 (Armor 12%) | 6 (5,5) |
-| Alvo com 40% | 8 (7,56) | 9 (Armor 25%) | 5 (4,5) |
+| 0% | 14 | 14 | 7 |
+| Kodiak (15%) | 12 (11,90) | 13 (Armor 5%; 13,30) | 7 (6,5) |
+| Kodiak + Squire (27%) | 10 (10,22) | 12 (Armor 17%; 11,62) | 6 |
+| Alvo com 40% | 8 (8,40) | 10 (Armor 30%; 9,80) | 5 |
 
 - É a personagem mais rápida: costuma agir primeiro na rodada.
 - Com recarga 2, a Hunter's Mark volta a ficar disponível na rodada R+3, logo depois de a marca anterior expirar.
@@ -46,6 +46,6 @@ A marca dura **dois ataques da Cass**: aplicada na rodada R, vale nos turnos del
 
 ## Validado por
 
-- [characters-bot-simulation.test.ts](../../../tests/characters-bot-simulation.test.ts): "Cass: Hunter's Mark subtrai 15 pontos de Armor e rouba 50% do dano, só para quem marcou".
+- [characters-bot-simulation.test.ts](../../../tests/characters-bot-simulation.test.ts): "Cass: Hunter's Mark subtrai 10 pontos de Armor e rouba 50% do dano, só para quem marcou".
 - [status-death-targets.test.ts](../../../tests/status-death-targets.test.ts): "Hunter's Mark (2) rende dois ataques marcados".
-- [rounding-and-armor.test.ts](../../../tests/rounding-and-armor.test.ts): "Cass marcada contra Kodiak ignora toda a armadura" e "penetração maior que a Armor não aumenta o dano".
+- [rounding-and-armor.test.ts](../../../tests/rounding-and-armor.test.ts): "Cass marcada contra Kodiak reduz a armadura de 15% para 5%" e "penetração maior que a Armor não aumenta o dano".

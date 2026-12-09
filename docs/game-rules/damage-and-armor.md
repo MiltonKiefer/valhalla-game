@@ -20,14 +20,15 @@
 | Sora (Power 16) BS em alvo com 0% | 16 × 1,0 | 16 |
 | Sora BS em Kodiak (15%) | 16 − 16 × 0,15 = 13,6 | 14 |
 | Kodiak com Squire of Solamnia (15% + 12% = 27%) recebendo 16 | 16 − 16 × 0,27 = 11,68 | 12 |
-| Cass (Power 14) BS em Kodiak marcado por ela | Armor 15% − 15% = 0 → 14 × 0,9 = 12,6 | 13 |
-| Cass BS em Cass marcada (6%) | Armor 6% − 15% → 0, nunca −9% → 12,6 | 13 |
-| Cass BS em alvo marcado com 40% | Armor 40% − 15% = 25% → 12,6 × 0,75 = 9,45 | 9, e Cass cura 4,5 → 5 |
+| Cass (Power 14) BS em Kodiak sem marca | 14 − 14 × 0,15 = 11,9 | 12 |
+| Cass BS em Kodiak marcado por ela | Armor 15% − 10% = 5% → 14 − 14 × 0,05 = 13,3 | 13 |
+| Cass BS em alvo marcado com 6% | Armor 6% − 10% → 0, nunca −4% → 14 | 14 |
+| Cass BS em alvo marcado com 40% | Armor 40% − 10% = 30% → 14 × 0,70 = 9,8 | 10, e Cass cura 5 |
 
 ## Decisão
 
 - **Fórmula:** veio do plano original e não mudou.
-- **Armor aditiva (fase 2):** na POC, Hunter's Mark reduzia 15% *do valor* da Armor (40% virava 34%). Agora a penetração subtrai 15 *pontos* (40% vira 25%; 15% vira 0). Assim, todos os modificadores de Armor se comportam do mesmo jeito e o resultado é fácil de prever.
+- **Armor aditiva (fase 2):** na POC, Hunter's Mark reduzia 15% *do valor* da Armor (40% virava 34%). Depois passou a subtrair 15 *pontos* e, no rebalanceamento de dezembro de 2026, 10 *pontos* (40% vira 30%; 15% vira 5%; 10% ou menos vira 0). Assim, todos os modificadores de Armor se comportam do mesmo jeito e o resultado é fácil de prever.
 - **Sem Armor negativa:** a penetração existe para ignorar defesa, não para fazer o alvo receber mais dano que o ataque bruto.
 
 ## Implementação

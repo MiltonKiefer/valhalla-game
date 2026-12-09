@@ -25,7 +25,7 @@ A **duração** e a **intensidade** não ficam no Status: vêm do efeito `applyS
 | Status | Polaridade | Stacking | Modificador | Origem |
 | --- | --- | --- | --- | --- |
 | Armor Boost (`armor-boost`) | positivo | stack | Armor + intensidade | Squire of Solamnia (+12%, 2 turnos), Stone Resistance (+4%, permanente) |
-| Hunter's Mark (`hunters-mark`) | negativo | refresh | penetração 0,15 e roubo de vida 0,5 para quem aplicou | Hunter's Mark (2 turnos) |
+| Hunter's Mark (`hunters-mark`) | negativo | refresh | penetração 0,10 e roubo de vida 0,5 para quem aplicou | Hunter's Mark (2 turnos) |
 | Stun (`stun`) | negativo | refresh | flag `stun` | Nenhuma habilidade atual |
 | Death (`death`) | negativo | refresh | flag `dead` | Aplicado pelo jogo na morte. Obrigatório nos dados. |
 

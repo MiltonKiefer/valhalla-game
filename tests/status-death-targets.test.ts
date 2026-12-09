@@ -38,7 +38,7 @@ describe('duração de Status', () => {
 
     const hit = (events: ReturnType<typeof playRound>) => eventsOfType(events, 'damage')[0].total;
     const r2 = playRound(b, [['player:cass', 'cass-basic', 'enemy:kodiak']]);
-    expect(hit(r2)).toBe(13); // marcada: Armor 15% - 15% = 0
+    expect(hit(r2)).toBe(13); // marcada: Armor 15% - 10% = 5% → 14 × 0,95 = 13,3
     expect(kodiak.statuses[0].remaining).toBe(1);
 
     const r3 = playRound(b, [['player:cass', 'cass-basic', 'enemy:kodiak']]);
@@ -48,7 +48,7 @@ describe('duração de Status', () => {
     expect(kodiak.statuses).toHaveLength(0);
 
     const r4 = playRound(b, [['player:cass', 'cass-basic', 'enemy:kodiak']]);
-    expect(hit(r4)).toBe(11); // sem marca: 12,6 × 0,85 = 10,71
+    expect(hit(r4)).toBe(12); // sem marca: 14 × 0,85 = 11,9
   });
 
   it('status permanente (duração null) nunca expira e acumula', () => {

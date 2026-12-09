@@ -47,7 +47,19 @@ describe('habilidades dos seis personagens', () => {
     kodiak.energy = 5;
     playRound(b, [['player:kodiak', 'kodiak-special']]);
     expect(kodiak.armor).toBeCloseTo(0.19);
-    expect(kodiak.energy).toBe(2); // 5 - 4 + 1
+    expect(kodiak.energy).toBe(3); // 5 - 3 + 1
+  });
+
+  it('custos das SS: Sora 6 e Kodiak 3 (usáveis com a Energy exata, indisponíveis com 1 a menos)', () => {
+    const b = makeBattle(['sora', 'kodiak', 'jay'], ['alexandre', 'cass', 'jonathan-gold']);
+    b.startRound();
+    for (const [id, cost] of [['sora', 6], ['kodiak', 3]] as const) {
+      const character = b.getCharacter(`player:${id}`)!;
+      character.energy = cost - 1;
+      expect(b.planAction(character.instanceId, `${id}-special`)).toMatchObject({ ok: false, detail: 'notEnoughEnergy' });
+      character.energy = cost;
+      expect(b.planAction(character.instanceId, `${id}-special`)).toEqual({ ok: true });
+    }
   });
 
   it('Jay: BS drena 1 de Energy do alvo; SS soma 1 de dano por Energy restante e atinge todos', () => {
@@ -63,7 +75,7 @@ describe('habilidades dos seis personagens', () => {
     expect(hits[0].total).toBe(19); // 16 × 0.8 + 6 = 18.8 → 19
   });
 
-  it("Cass: Hunter's Mark subtrai 15 pontos de Armor e rouba 50% do dano, só para quem marcou", () => {
+  it("Cass: Hunter's Mark subtrai 10 pontos de Armor e rouba 50% do dano, só para quem marcou", () => {
     const content = contentWith([fixture('armored', { armor: 0.4, hp: 1000 }), ...teamOf3('z')]);
     const b = makeBattle(['cass', 'z-a', 'z-b'], ['armored', 'z-c', 'sora'], content);
     const cass = b.getCharacter('player:cass')!;
@@ -71,9 +83,9 @@ describe('habilidades dos seis personagens', () => {
     cass.hp = 50;
     playRound(b, [['player:cass', 'cass-special', 'enemy:armored']]);
     const events = playRound(b, [['player:cass', 'cass-basic', 'enemy:armored']]);
-    // Armor 40% - 15% = 25%: 14 × 0.9 × 0.75 = 9.45 → 9; lifesteal 4.5 → 5.
+    // Armor 40% - 10% = 30%: 14 × 1.0 × 0.70 = 9.8 → 10; lifesteal 5.
     const [hit] = eventsOfType(events, 'damage');
-    expect(hit.total).toBe(9);
+    expect(hit.total).toBe(10);
     expect(cass.hp).toBe(55);
     const other = eventsOfType(playRound(b, [['player:z-a', 'test-basic', 'enemy:armored']]), 'damage')[0];
     expect(other.total).toBe(6);
