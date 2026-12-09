@@ -162,7 +162,7 @@ export class CharacterView extends Phaser.GameObjects.Container {
   floatText(text: string, color: string, opts: { size?: number; stroke?: string; offsetX?: number; offsetY?: number; hold?: number } = {}): void {
     const size = opts.size ?? 22;
     const label = this.scene.add
-      .text(this.x + (opts.offsetX ?? 0), this.y - FIGURE_H - 4 + (opts.offsetY ?? 0), text, {
+      .text(this.x + (opts.offsetX ?? 0), this.y - (FIGURE_H + 4) * this.scaleY + (opts.offsetY ?? 0), text, {
         fontFamily: FONT_DISPLAY,
         fontStyle: '900',
         fontSize: `${size}px`,

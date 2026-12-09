@@ -622,6 +622,7 @@ jogo. Decisões tomadas:
 | Ritmo | Resolução mais lenta, em etapas (foco, cut-in, ação, resultado, pausa), com velocidade 1x/2x salva no navegador e suporte a "reduzir movimento". | [presentation.md](presentation.md#ritmo-da-resolução) |
 | Arte | Duas imagens estáticas por personagem (`portrait` e `battle`), encontradas pelo nome do arquivo, sem alterar JSON ou código. | [presentation.md](presentation.md#arte-dos-personagens) |
 | Som | Música de fundo na seleção e na batalha e efeitos para menus e combate, sintetizados por script e substituíveis por arquivos de mesmo nome; botões separados de música e efeitos, salvos no navegador. | [presentation.md](presentation.md#som) |
+| Layout da batalha | Campo em tela cheia (`Scale.RESIZE`) com o HUD por cima, nos cantos; os personagens ficam na "área segura" que a interface mede e informa ao Phaser. Prepara o terreno para um futuro porte mobile, que ainda não existe. | [presentation.md](presentation.md#layout-do-campo-e-área-segura) |
 | Documentação | Regras e mecânicas documentadas em `docs/`, refletindo o código, com exemplos e testes que as validam. | [docs/README.md](../README.md) |
 
 **Já previstos, ainda sem uso:** o Status `stun`, o tipo de alvo

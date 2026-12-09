@@ -5,16 +5,13 @@ import { listBattleArt } from '@/assets/characterArt';
 import { playSound, stopMusic } from '@/audio/sound';
 import type { BattleRenderer, GameBridge, PlaybackSpeed } from '../bridge';
 import { CharacterView, slanted, type Timing } from '../objects/CharacterView';
+import { computeFieldLayout, type FieldLayout, type SafeArea } from '../rendering/layout';
 import { COLORS, FONT_BODY, FONT_DISPLAY, TEAM_COLORS, TOKENS } from '../rendering/palette';
 
-export const GAME_WIDTH = 960;
-export const GAME_HEIGHT = 540;
-
-/** Posições em campo (pés do personagem): slot 0, 1 e 2 (ordem de escolha) de cada equipe. */
-const SLOT_POSITIONS = {
-  player: [{ x: 330, y: 220 }, { x: 160, y: 340 }, { x: 330, y: 460 }],
-  enemy: [{ x: 630, y: 220 }, { x: 800, y: 340 }, { x: 630, y: 460 }],
-};
+/** Área segura inicial, até a interface medir o HUD: nenhuma reserva. */
+const NO_SAFE_AREA: SafeArea = { top: 0, right: 0, bottom: 0, left: 0 };
+/** Duração (ms) da acomodação dos personagens quando a área segura muda (ex.: Registro aberto ou fechado). */
+const RELAYOUT_MS = 180;
 
 /**
  * Durações-base (velocidade 1x), em ms. A resolução foi deixada propositalmente
@@ -39,6 +36,9 @@ const BEAT = {
 export class BattleScene extends Phaser.Scene implements BattleRenderer {
   private views = new Map<string, CharacterView>();
   private latest?: BattleSnapshot;
+  private backdrop?: Phaser.GameObjects.Graphics;
+  private safeArea: SafeArea = NO_SAFE_AREA;
+  private layout: FieldLayout = computeFieldLayout(1, 1, NO_SAFE_AREA);
   private speed: PlaybackSpeed = 1;
   private actorId?: string;
   private readonly reducedMotion =
@@ -57,16 +57,28 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
   }
 
   create(): void {
-    this.drawBackdrop();
+    this.backdrop = this.add.graphics();
+    this.applyLayout(false);
+    this.scale.on(Phaser.Scale.Events.RESIZE, this.onResize, this);
     this.events.on('character-click', (id: string) => this.bridge.emitCharacterClick(id));
     this.bridge.attach(this);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.bridge.detach(this));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.scale.off(Phaser.Scale.Events.RESIZE, this.onResize, this);
+      this.bridge.detach(this);
+    });
   }
 
   // ----------------------------------------------------------- BattleRenderer
 
   setPlaybackSpeed(speed: PlaybackSpeed): void {
     this.speed = speed;
+  }
+
+  setSafeArea(safe: SafeArea): void {
+    const same = (['top', 'right', 'bottom', 'left'] as const).every((k) => Math.round(safe[k]) === Math.round(this.safeArea[k]));
+    if (same) return;
+    this.safeArea = safe;
+    if (this.backdrop) this.applyLayout(true);
   }
 
   sync(snapshot: BattleSnapshot): void {
@@ -227,19 +239,21 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
     const color = TEAM_COLORS[team];
     const total = this.timing.ms(BEAT.cutIn);
     const slide = this.reducedMotion ? 0 : Math.round(total * 0.2);
-    const cy = GAME_HEIGHT / 2 - 10;
+    const W = this.scale.width;
+    const H = this.scale.height;
+    const cy = this.layout.centerY - 10;
 
-    const shade = this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, TOKENS.ink, 0).setDepth(80);
+    const shade = this.add.rectangle(W / 2, H / 2, W, H, TOKENS.ink, 0).setDepth(80);
     const band = this.add.container(0, 0).setDepth(81);
     const g = this.add.graphics();
     const skew = 70;
-    g.fillStyle(TOKENS.ink, 0.92).fillPoints(slanted(-40, cy - 62, GAME_WIDTH + 80, 124, skew), true);
-    g.fillStyle(color, 1).fillPoints(slanted(-40, cy - 50, GAME_WIDTH + 80, 100, skew), true);
-    g.fillStyle(TOKENS.ink, 1).fillPoints(slanted(-40, cy + 30, GAME_WIDTH + 80, 6, skew), true);
+    g.fillStyle(TOKENS.ink, 0.92).fillPoints(slanted(-40, cy - 62, W + 80, 124, skew), true);
+    g.fillStyle(color, 1).fillPoints(slanted(-40, cy - 50, W + 80, 100, skew), true);
+    g.fillStyle(TOKENS.ink, 1).fillPoints(slanted(-40, cy + 30, W + 80, 6, skew), true);
     band.add(g);
 
     const ink = team === 'player' ? '#05070f' : '#f2ebdd';
-    const textX = fromLeft ? 150 : GAME_WIDTH - 150;
+    const textX = fromLeft ? 150 : W - 150;
     const originX = fromLeft ? 0 : 1;
     const who = this.add
       .text(textX, cy - 42, actor ? `${actor.name}  ${category}` : category, { fontFamily: FONT_BODY, fontStyle: '700', fontSize: '18px', color: ink })
@@ -251,13 +265,13 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
 
     const artKey = actor ? `char-${actor.definitionId}` : '';
     if (actor && this.textures.exists(artKey)) {
-      const art = this.add.image(fromLeft ? 80 : GAME_WIDTH - 80, cy + 50, artKey).setOrigin(0.5, 1);
+      const art = this.add.image(fromLeft ? 80 : W - 80, cy + 50, artKey).setOrigin(0.5, 1);
       art.setScale(Math.min(150 / art.height, 130 / art.width));
       if (!fromLeft) art.setFlipX(true);
       band.add(art);
     }
 
-    band.x = this.reducedMotion ? 0 : fromLeft ? -GAME_WIDTH : GAME_WIDTH;
+    band.x = this.reducedMotion ? 0 : fromLeft ? -W : W;
     band.alpha = this.reducedMotion ? 0 : 1;
 
     return new Promise((resolve) => {
@@ -270,7 +284,7 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
             : { x: 0, duration: slide, ease: 'Cubic.easeOut' },
           this.reducedMotion
             ? { alpha: 0, delay: total - this.timing.ms(300), duration: this.timing.ms(150) }
-            : { x: fromLeft ? GAME_WIDTH : -GAME_WIDTH, delay: total - slide * 2, duration: slide, ease: 'Cubic.easeIn' },
+            : { x: fromLeft ? W : -W, delay: total - slide * 2, duration: slide, ease: 'Cubic.easeIn' },
         ],
         onComplete: () => {
           this.tweens.add({ targets: shade, fillAlpha: 0, duration: this.timing.ms(120), onComplete: () => shade.destroy() });
@@ -288,61 +302,94 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
   // -------------------------------------------------------------------- cena
 
   private createView(character: CharacterSnapshot): void {
-    const pos = SLOT_POSITIONS[character.teamId][character.slot];
-    this.views.set(character.id, new CharacterView(this, pos.x, pos.y, character, this.timing));
+    const pos = this.layout.slots[character.teamId][character.slot];
+    const view = new CharacterView(this, pos.x, pos.y, character, this.timing);
+    view.setScale(this.layout.scale);
+    this.views.set(character.id, view);
   }
 
-  /** Salão nórdico à noite: céu com aurora, montanhas e um círculo rúnico no chão. */
+  private onResize(): void {
+    this.applyLayout(false);
+  }
+
+  /** Recalcula o layout a partir do tamanho da tela e da área segura e reposiciona fundo e personagens. */
+  private applyLayout(animate: boolean): void {
+    this.layout = computeFieldLayout(this.scale.width, this.scale.height, this.safeArea);
+    this.drawBackdrop();
+    for (const view of this.views.values()) {
+      const pos = this.layout.slots[view.teamId][this.slotOf(view.characterId)];
+      this.tweens.killTweensOf(view);
+      if (animate && !this.reducedMotion) {
+        this.tweens.add({ targets: view, x: pos.x, y: pos.y, scaleX: this.layout.scale, scaleY: this.layout.scale, duration: RELAYOUT_MS, ease: 'Cubic.easeOut' });
+      } else {
+        view.setPosition(pos.x, pos.y).setScale(this.layout.scale);
+      }
+    }
+  }
+
+  private slotOf(characterId: string): number {
+    return this.latest?.characters.find((c) => c.id === characterId)?.slot ?? 0;
+  }
+
+  /** Salão nórdico à noite: céu com aurora, montanhas e um círculo rúnico no chão. Ocupa a tela toda. */
   private drawBackdrop(): void {
-    const g = this.add.graphics();
+    const g = this.backdrop;
+    if (!g) return;
+    g.clear();
+    const { width: W, height: H, scale: s, centerX, centerY, rowGap, inner, outer } = this.layout;
+    const horizon = Math.min(H * 0.8, Math.max(H * 0.3, centerY - 90 * s));
     const top = Phaser.Display.Color.ValueToColor(0x1a2552);
     const bottom = Phaser.Display.Color.ValueToColor(TOKENS.nightDeep);
     const steps = 36;
     for (let i = 0; i < steps; i++) {
       const c = Phaser.Display.Color.Interpolate.ColorWithColor(top, bottom, steps, i);
-      g.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b), 1).fillRect(0, (GAME_HEIGHT / steps) * i, GAME_WIDTH, GAME_HEIGHT / steps + 1);
+      g.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b), 1).fillRect(0, (H / steps) * i, W, H / steps + 1);
     }
 
     // Estrelas em posições fixas (pseudoaleatórias e estáveis).
     let seed = 7;
     const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-    for (let i = 0; i < 70; i++) g.fillStyle(TOKENS.bone, 0.2 + rand() * 0.5).fillRect(rand() * GAME_WIDTH, rand() * 200, 1.5, 1.5);
+    for (let i = 0; i < 70; i++) g.fillStyle(TOKENS.bone, 0.2 + rand() * 0.5).fillRect(rand() * W, rand() * horizon * 0.8, 1.5, 1.5);
 
     // Aurora: faixas onduladas translúcidas.
     const aurora = [
-      { y: 70, amp: 18, color: 0x3fb8a0, alpha: 0.1 },
-      { y: 100, amp: 24, color: 0xe8b53a, alpha: 0.06 },
-      { y: 125, amp: 14, color: 0x4f8fd6, alpha: 0.08 },
+      { y: 0.28, amp: 18, color: 0x3fb8a0, alpha: 0.1 },
+      { y: 0.4, amp: 24, color: 0xe8b53a, alpha: 0.06 },
+      { y: 0.5, amp: 14, color: 0x4f8fd6, alpha: 0.08 },
     ];
     for (const band of aurora) {
+      const y = band.y * horizon;
       const pts: Phaser.Geom.Point[] = [];
-      for (let x = 0; x <= GAME_WIDTH; x += 24) pts.push(new Phaser.Geom.Point(x, band.y + Math.sin(x / 110 + band.y) * band.amp));
-      for (let x = GAME_WIDTH; x >= 0; x -= 24) pts.push(new Phaser.Geom.Point(x, band.y + 34 + Math.sin(x / 90 + band.y) * band.amp));
+      for (let x = 0; x <= W; x += 24) pts.push(new Phaser.Geom.Point(x, y + Math.sin(x / 110 + y) * band.amp * s));
+      for (let x = W; x >= 0; x -= 24) pts.push(new Phaser.Geom.Point(x, y + 34 * s + Math.sin(x / 90 + y) * band.amp * s));
       g.fillStyle(band.color, band.alpha).fillPoints(pts, true);
     }
 
     // Montanhas ao fundo.
     const ridge = (baseY: number, color: number, peaks: number[]) => {
-      const pts = [new Phaser.Geom.Point(0, GAME_HEIGHT)];
-      peaks.forEach((h, i) => pts.push(new Phaser.Geom.Point((GAME_WIDTH / (peaks.length - 1)) * i, baseY - h)));
-      pts.push(new Phaser.Geom.Point(GAME_WIDTH, GAME_HEIGHT));
+      const pts = [new Phaser.Geom.Point(0, H)];
+      peaks.forEach((h, i) => pts.push(new Phaser.Geom.Point((W / (peaks.length - 1)) * i, baseY - h * s)));
+      pts.push(new Phaser.Geom.Point(W, H));
       g.fillStyle(color, 1).fillPoints(pts, true);
     };
-    ridge(230, 0x141c3e, [20, 70, 30, 95, 40, 80, 25, 60, 15]);
-    ridge(250, 0x0e1430, [10, 40, 15, 55, 20, 35, 50, 20, 30]);
+    ridge(horizon - 20 * s, 0x141c3e, [20, 70, 30, 95, 40, 80, 25, 60, 15]);
+    ridge(horizon, 0x0e1430, [10, 40, 15, 55, 20, 35, 50, 20, 30]);
 
     // Chão e círculo rúnico central.
-    g.fillStyle(0x0a0f26, 1).fillRect(0, 250, GAME_WIDTH, GAME_HEIGHT - 250);
-    g.fillStyle(0x121a3c, 1).fillEllipse(GAME_WIDTH / 2, 350, GAME_WIDTH * 1.05, 260);
-    g.lineStyle(2, TOKENS.gold, 0.22).strokeEllipse(GAME_WIDTH / 2, 350, 420, 150);
-    g.lineStyle(1, TOKENS.gold, 0.14).strokeEllipse(GAME_WIDTH / 2, 350, 470, 172);
+    const ringY = centerY + 10 * s;
+    const ringR = (inner + outer) / 2; // o anel passa entre os slots internos e o externo
+    const ringRy = Math.max(rowGap, 120 * s) * 0.67;
+    g.fillStyle(0x0a0f26, 1).fillRect(0, horizon, W, H - horizon);
+    g.fillStyle(0x121a3c, 1).fillEllipse(centerX, ringY, W * 1.05, Math.max(260 * s, ringRy * 3.2));
+    g.lineStyle(2, TOKENS.gold, 0.22).strokeEllipse(centerX, ringY, ringR * 1.79, ringRy * 1.875);
+    g.lineStyle(1, TOKENS.gold, 0.14).strokeEllipse(centerX, ringY, ringR * 2, ringRy * 2.15);
     for (let i = 0; i < 16; i++) {
       const a = (Math.PI * 2 * i) / 16;
-      const x = GAME_WIDTH / 2 + Math.cos(a) * 222;
-      const y = 350 + Math.sin(a) * 80;
-      g.lineStyle(2, TOKENS.gold, 0.2).lineBetween(x, y - 5, x, y + 5).lineBetween(x, y - 5, x + 4, y - 1);
+      const x = centerX + Math.cos(a) * ringR * 0.945;
+      const y = ringY + Math.sin(a) * ringRy;
+      g.lineStyle(2, TOKENS.gold, 0.2).lineBetween(x, y - 5 * s, x, y + 5 * s).lineBetween(x, y - 5 * s, x + 4 * s, y - s);
     }
     // Faixa diagonal sutil que separa as equipes.
-    g.fillStyle(TOKENS.gold, 0.05).fillPoints(slanted(GAME_WIDTH / 2 - 6, 250, 12, GAME_HEIGHT - 250, 30), true);
+    g.fillStyle(TOKENS.gold, 0.05).fillPoints(slanted(centerX - 6, horizon, 12, H - horizon, 30), true);
   }
 }

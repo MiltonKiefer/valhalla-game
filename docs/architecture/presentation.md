@@ -23,12 +23,20 @@ Inspirada em menus de RPG japoneses como Persona: painéis inclinados, cortes di
 
 **Seleção:** grade de retratos à esquerda; à direita, o personagem em foco (ao passar o mouse ou focar pelo teclado) com retrato grande, barras de atributos (o maior valor do elenco enche a barra) e as duas habilidades. Embaixo, as três posições da equipe e "Iniciar batalha".
 
-**Batalha:**
-- Cabeçalho: rodada, situação, velocidade 1x/2x, botão do registro e "Sair da batalha".
-- Ordem de turno: fichas numeradas com o Speed sorteado. A ficha de quem está agindo fica destacada.
-- Campo (Phaser).
-- HUD: placas da equipe (HP, Energy, recursos, Status e ação planejada), menu de comando do personagem selecionado e botões da rodada. Depois de cada ordem, o menu passa sozinho para o próximo personagem sem ação.
-- Registro: painel lateral que pode ser fechado. O estado aberto/fechado fica salvo no navegador.
+**Batalha:** o campo (Phaser) ocupa a tela inteira e o HUD (React) fica por cima, nos cantos.
+- **Topo, à esquerda:** rodada e situação. **No centro:** ordem de turno, com fichas numeradas e o Speed sorteado; a ficha de quem está agindo fica destacada. **À direita:** velocidade 1x/2x, música, efeitos, "Registro" e "Sair da batalha".
+- **Embaixo:** placas da equipe (HP, Energy, recursos, Status e ação planejada) à esquerda, menu de comando do personagem selecionado no centro e botões da rodada à direita. Depois de cada ordem, o menu passa sozinho para o próximo personagem sem ação.
+- **Registro:** painel flutuante à direita, abaixo do topo, que pode ser fechado. O estado aberto/fechado fica salvo no navegador. Enquanto aberto, ele conta como área coberta e os personagens se acomodam no espaço que sobra.
+
+### Layout do campo e área segura
+
+- A camada do HUD (`.hud-layer`, em [styles.css](../../src/ui/styles.css)) não captura o mouse; só os painéis capturam. Por isso o clique chega ao canvas e os personagens continuam clicáveis para escolher alvo.
+- O canvas usa `Scale.RESIZE` ([createGame.ts](../../src/game/createGame.ts)): ele tem sempre o tamanho da tela, sem faixas e sem corte. Fundo, círculo rúnico e cut-in são desenhados para o tamanho atual e redesenhados quando a janela muda.
+- **Área segura:** o hook [useSafeArea.ts](../../src/ui/hooks/useSafeArea.ts) mede o que o HUD cobre (faixa superior, faixa inferior e Registro aberto) e envia a `bridge.setSafeArea`. Os personagens ficam só no espaço livre, com 12 px de folga.
+- [layout.ts](../../src/game/rendering/layout.ts) calcula as posições dos slots e a escala dos personagens (de 0,55 a 1,15) a partir do tamanho da tela e da área segura. É uma função pura, coberta por [battle-layout.test.ts](../../tests/battle-layout.test.ts). A formação é a mesma de antes: equipes espelhadas, com o slot 1 na ponta e os slots 0 e 2 acima e abaixo. Em telas muito baixas a escala mínima prevalece e o HUD pode cobrir parte do campo.
+- Quando a área segura muda por causa do Registro, os personagens deslizam para a nova posição (`RELAYOUT_MS`); com "reduzir movimento", mudam de lugar sem animação.
+- Topo responsivo: com 2020 px ou mais, a ordem de turno fica centralizada na mesma linha; entre 1760 e 2019 px ela ocupa o espaço entre o título e os controles; abaixo disso desce para uma segunda linha. Com altura de 880 px ou menos, as placas e o menu de comando ficam mais compactos.
+- O layout foi pensado para desktop. Um porte para dispositivos móveis (toque, orientação, HUD próprio) ainda não existe; a área segura e o layout calculado são a base para ele.
 
 ## Ritmo da resolução
 
@@ -40,7 +48,7 @@ Cada turno é reproduzido em etapas, para que o jogador consiga acompanhar:
 4. **Resultado:** números de dano golpe a golpe (e o total, em golpes múltiplos), cura, Status, perda de Energy causada por outro personagem.
 5. **Pausa** antes do próximo turno.
 
-Durante a resolução, um letreiro no topo do campo diz quem está agindo, sem antecipar o resultado. O registro recebe o turno só depois da animação.
+Durante a resolução, um letreiro logo abaixo do topo do HUD diz quem está agindo, sem antecipar o resultado. O registro recebe o turno só depois da animação.
 
 As durações-base ficam em `BEAT`, em [BattleScene.ts](../../src/game/scenes/BattleScene.ts):
 

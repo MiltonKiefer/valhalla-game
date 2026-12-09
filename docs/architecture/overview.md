@@ -32,11 +32,11 @@ src/
 │   ├── createGame.ts
 │   ├── scenes/BattleScene.ts   campo, ritmo e cut-in
 │   ├── objects/CharacterView.ts
-│   └── rendering/palette.ts    tokens visuais do campo
+│   └── rendering/              palette.ts (tokens visuais) e layout.ts (slots, escala e área segura)
 ├── ui/                         React
 │   ├── screens/                TeamSelectScreen, BattleScreen
 │   ├── components/             placas, menu de comando, ordem, registro...
-│   ├── hooks/useBattleController.ts
+│   ├── hooks/                  useBattleController.ts, useSafeArea.ts (mede o HUD para o campo)
 │   └── styles.css              tokens visuais da interface
 ├── audio/                      sound.ts (música e efeitos) e uiSounds.ts (botões)
 ├── assets/                     characterArt.ts + characters/<id>/, soundFiles.ts + sounds/
