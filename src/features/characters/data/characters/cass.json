@@ -1,0 +1,16 @@
+{
+  "id": "cass",
+  "name": "Cass",
+  "description": "A lone and wise Huntress that fights for herself while focusing on a single target. Her ambush skills are incredible and her aim is extremely precise. You'll never know what hit you.",
+  "class": "DAMAGE",
+  "complexity": "Complex",
+  "sortOrder": 6,
+  "stats": {
+    "hp": 80,
+    "energy": 15,
+    "power": 14,
+    "armor": 0.06,
+    "speed": { "min": 18.0, "max": 23.0 }
+  },
+  "skills": ["cass-basic", "cass-special"]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "kodiak-basic",
+  "name": "Bear Ax",
+  "description": "With his Battleaxe and his bearlike strength, Kodiak attacks the enemy dealing 90% POWER of damage.",
+  "category": "BS",
+  "targetType": "SingleEnemy",
+  "energyCost": 0,
+  "energyGain": 1,
+  "cooldown": 0,
+  "executor": "damage",
+  "parameters": { "powerMultiplier": 0.9 }
+}

@@ -1,0 +1,45 @@
+# Dano e Armor
+
+**Regra:** o dano de cada golpe é `ataque − ataque × armor`, arredondado conforme [Arredondamento](rounding.md). Armor é uma fração entre 0 e 1. Todos os modificadores de Armor são **somados em pontos percentuais**, nunca multiplicados. A penetração de Armor nunca deixa a Armor do alvo negativa.
+
+## Cálculo passo a passo
+
+1. **Ataque bruto:** `Power × (multiplicador + bônus por recurso) + Energy atual × dano fixo por Energy`.
+   - O bônus por recurso existe no Berserker do Alexandre (+0,1 por RAGE).
+   - O dano fixo por Energy existe no Thunder Strike do Jay (+1 por Energy).
+2. **Armor efetiva:** `max(0, Armor do alvo − penetração do atacante)`.
+   - A Armor do alvo já inclui os buffs ativos (ex.: base 15% + Squire of Solamnia 12% = 27%) e fica limitada ao intervalo de 0 a 1.
+3. **Dano do golpe:** `ataque − ataque × Armor efetiva`, arredondado. Habilidades com vários golpes repetem este passo para cada golpe.
+4. **Aplicação:** cada golpe tira no máximo o HP restante do alvo. Se o alvo morre, os golpes seguintes não acontecem.
+5. **Roubo de vida:** se o alvo tem uma marca do atacante com roubo de vida, o atacante cura `dano total causado × fração`, arredondado.
+
+## Exemplos
+
+| Situação | Conta | Dano |
+| --- | --- | --- |
+| Sora (Power 16) BS em alvo com 0% | 16 × 1,0 | 16 |
+| Sora BS em Kodiak (15%) | 16 − 16 × 0,15 = 13,6 | 14 |
+| Kodiak com Squire of Solamnia (15% + 12% = 27%) recebendo 16 | 16 − 16 × 0,27 = 11,68 | 12 |
+| Cass (Power 14) BS em Kodiak marcado por ela | Armor 15% − 15% = 0 → 14 × 0,9 = 12,6 | 13 |
+| Cass BS em Cass marcada (6%) | Armor 6% − 15% → 0, nunca −9% → 12,6 | 13 |
+| Cass BS em alvo marcado com 40% | Armor 40% − 15% = 25% → 12,6 × 0,75 = 9,45 | 9, e Cass cura 4,5 → 5 |
+
+## Decisão
+
+- **Fórmula:** veio do plano original e não mudou.
+- **Armor aditiva (fase 2):** na POC, Hunter's Mark reduzia 15% *do valor* da Armor (40% virava 34%). Agora a penetração subtrai 15 *pontos* (40% vira 25%; 15% vira 0). Assim, todos os modificadores de Armor se comportam do mesmo jeito e o resultado é fácil de prever.
+- **Sem Armor negativa:** a penetração existe para ignorar defesa, não para fazer o alvo receber mais dano que o ataque bruto.
+
+## Implementação
+
+- [`calculateFinalDamage` e `effectiveArmor`](../../src/features/characters/domain/damage.ts)
+- [`applyDamage`](../../src/features/skills/domain/effects.ts): ataque bruto, golpes, morte e roubo de vida.
+- [`Character.armor`](../../src/features/characters/domain/Character.ts): base + soma dos modificadores de Status, limitada entre 0 e 1.
+- [`getAttackerModifiers`](../../src/features/statuses/domain/Status.ts): soma penetração e roubo de vida das marcas aplicadas pelo próprio atacante.
+
+## Validado por
+
+- [tests/rounding-and-armor.test.ts](../../tests/rounding-and-armor.test.ts): "Armor aditiva".
+- [tests/damage-and-data.test.ts](../../tests/damage-and-data.test.ts): "fórmula de dano".
+- [tests/combat-core.test.ts](../../tests/combat-core.test.ts): "dano com armor" (HP nunca fica negativo).
+- [tests/characters-bot-simulation.test.ts](../../tests/characters-bot-simulation.test.ts): exemplos por personagem.

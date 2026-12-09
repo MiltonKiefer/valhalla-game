@@ -1,0 +1,26 @@
+{
+  "id": "alexandre-special",
+  "name": "Berserker",
+  "description": "Alexandre is consumed by a furious wave of Wrath and slashes the enemy for 120% POWER of damage + 10% per RAGE accumulated. Spends all RAGE.",
+  "category": "SS",
+  "targetType": "SingleEnemy",
+  "energyCost": 3,
+  "energyGain": 0,
+  "cooldown": 1,
+  "executor": "effects",
+  "parameters": {
+    "effects": [
+      {
+        "type": "damage",
+        "powerMultiplier": 1.2,
+        "multiplierPerResource": { "resource": "rage", "perPoint": 0.1 }
+      },
+      {
+        "type": "consumeResource",
+        "on": "self",
+        "resource": "rage",
+        "amount": "all"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "armor-boost",
+  "name": "Armor Boost",
+  "description": "Aumenta a ARMADURA pela intensidade aplicada.",
+  "polarity": "positive",
+  "stacking": "stack",
+  "modifiers": [{ "type": "stat", "stat": "armor" }]
+}

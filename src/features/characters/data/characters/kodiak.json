@@ -1,0 +1,16 @@
+{
+  "id": "kodiak",
+  "name": "Kodiak",
+  "description": "A Goliath that is strong and tough like a Bear, able to resist a strong amount of pain in battle. His hard skin helps him defend himself and attack his foes.",
+  "class": "TANK",
+  "complexity": "Simple",
+  "sortOrder": 2,
+  "stats": {
+    "hp": 120,
+    "energy": 5,
+    "power": 16,
+    "armor": 0.15,
+    "speed": { "min": 12.0, "max": 15.3 }
+  },
+  "skills": ["kodiak-basic", "kodiak-special"]
+}

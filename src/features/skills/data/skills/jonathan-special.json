@@ -1,0 +1,12 @@
+{
+  "id": "jonathan-special",
+  "name": "Godslayer",
+  "description": "Draws his automatic Rifle, Godslayer, and empties the magazine on all enemies. Fires 5 bullets at each enemy, dealing 30% POWER of damage per bullet.",
+  "category": "SS",
+  "targetType": "AllEnemies",
+  "energyCost": 6,
+  "energyGain": 0,
+  "cooldown": 0,
+  "executor": "damage",
+  "parameters": { "powerMultiplier": 0.3, "hits": 5 }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "alexandre",
+  "name": "Alexandre",
+  "description": "A Fighter based on pure Physical Strength and Rage. Alexandre wields a Greatsword that can store his Rage to increase his Damage, making him an unstoppable force.",
+  "class": "DAMAGE",
+  "complexity": "Simple",
+  "sortOrder": 3,
+  "stats": {
+    "hp": 100,
+    "energy": 6,
+    "power": 17,
+    "armor": 0.12,
+    "speed": { "min": 15.1, "max": 19.5 }
+  },
+  "skills": ["alexandre-basic", "alexandre-special"],
+  "resources": { "rage": { "max": 6 } }
+}

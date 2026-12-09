@@ -1,0 +1,22 @@
+{
+  "id": "kodiak-special",
+  "name": "Stone Resistance",
+  "description": "Hardens his already extremely hard skin, adding +4% ARMOR permanently (limit of 5 uses).",
+  "category": "SS",
+  "targetType": "Self",
+  "energyCost": 4,
+  "energyGain": 1,
+  "cooldown": 1,
+  "useLimit": 5,
+  "executor": "effects",
+  "parameters": {
+    "effects": [
+      {
+        "type": "applyStatus",
+        "statusId": "armor-boost",
+        "duration": null,
+        "intensity": 0.04
+      }
+    ]
+  }
+}

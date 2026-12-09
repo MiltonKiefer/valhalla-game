@@ -1,0 +1,16 @@
+{
+  "id": "cass-special",
+  "name": "Hunter's Mark",
+  "description": "Cass marks an opponent for 2 turns. While marked, she pierces 15% of the target's ARMOR and lifesteals 50% of the damage she deals to it.",
+  "category": "SS",
+  "targetType": "SingleEnemy",
+  "energyCost": 4,
+  "energyGain": 0,
+  "cooldown": 2,
+  "executor": "effects",
+  "parameters": {
+    "effects": [
+      { "type": "applyStatus", "statusId": "hunters-mark", "duration": 2 }
+    ]
+  }
+}

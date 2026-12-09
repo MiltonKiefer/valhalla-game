@@ -1,0 +1,16 @@
+{
+  "id": "jay-special",
+  "name": "Thunder Strike",
+  "description": "Jay discharges his electrical energy on all enemies. Deals 80% POWER of damage + 1 per ENERGY point he has left after paying the cost.",
+  "category": "SS",
+  "targetType": "AllEnemies",
+  "energyCost": 4,
+  "energyGain": 0,
+  "cooldown": 2,
+  "executor": "effects",
+  "parameters": {
+    "effects": [
+      { "type": "damage", "powerMultiplier": 0.8, "flatPerEnergy": 1 }
+    ]
+  }
+}

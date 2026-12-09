@@ -1,0 +1,1 @@
+{ "id": "hunters-mark", "name": "Hunter's Mark", "description": "Quem aplicou a marca penetra 15 pontos percentuais da ARMADURA do alvo (sem deixá-la negativa) e rouba 50% do dano causado.", "polarity": "negative", "stacking": "refresh", "modifiers": [{ "type": "attacker", "armorPierce": 0.15, "lifesteal": 0.5 }] }

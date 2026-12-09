@@ -1,0 +1,16 @@
+{
+  "id": "sora",
+  "name": "Sora Yamano",
+  "description": "A simple and balanced Warrior with plenty of combat experience. Sora is able to attack, defend and assist the team with her skills, while keeping herself in combat for longer than others.",
+  "class": "HYBRID",
+  "complexity": "Simple",
+  "sortOrder": 1,
+  "stats": {
+    "hp": 100,
+    "energy": 10,
+    "power": 16,
+    "armor": 0.12,
+    "speed": { "min": 15.0, "max": 18.0 }
+  },
+  "skills": ["sora-basic", "sora-special"]
+}

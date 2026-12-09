@@ -1,0 +1,12 @@
+{
+  "id": "sora-basic",
+  "name": "Sacred Weapon",
+  "description": "With her sacred sword, Sora slashes the enemy, dealing 100% POWER of damage.",
+  "category": "BS",
+  "targetType": "SingleEnemy",
+  "energyCost": 0,
+  "energyGain": 2,
+  "cooldown": 0,
+  "executor": "damage",
+  "parameters": { "powerMultiplier": 1.0 }
+}

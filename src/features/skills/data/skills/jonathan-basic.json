@@ -1,0 +1,12 @@
+{
+  "id": "jonathan-basic",
+  "name": "Golden Pistols",
+  "description": "With his Golden Pistols, Jonathan fires 6 bullets at a single target. Each bullet deals 50% POWER of damage.",
+  "category": "BS",
+  "targetType": "SingleEnemy",
+  "energyCost": 0,
+  "energyGain": 2,
+  "cooldown": 0,
+  "executor": "damage",
+  "parameters": { "powerMultiplier": 0.5, "hits": 6 }
+}

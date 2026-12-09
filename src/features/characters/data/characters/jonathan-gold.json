@@ -1,0 +1,16 @@
+{
+  "id": "jonathan-gold",
+  "name": "Jonathan Gold",
+  "description": "A precise and agile Gunslinger, able to fire a hail of bullets on his foes. His weapons were forged in Gold and his bullets were made with Silver. There is no target he can't hit.",
+  "class": "DAMAGE",
+  "complexity": "Regular",
+  "sortOrder": 5,
+  "stats": {
+    "hp": 85,
+    "energy": 8,
+    "power": 10,
+    "armor": 0.09,
+    "speed": { "min": 17.8, "max": 20.7 }
+  },
+  "skills": ["jonathan-basic", "jonathan-special"]
+}

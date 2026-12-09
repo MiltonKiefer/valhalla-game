@@ -1,0 +1,131 @@
+# Apresentação: interface, ritmo, arte e som
+
+Esta camada não tem regras de jogo. Ela mostra o estado e os eventos do núcleo e coleta os comandos do jogador.
+
+## Identidade visual
+
+Inspirada em menus de RPG japoneses como Persona: painéis inclinados, cortes diagonais e alto contraste, com identidade nórdica própria.
+
+| Token | Cor | Uso |
+| --- | --- | --- |
+| Noite | `#0F1733` | Fundo |
+| Runa | `#1E2C5E` | Painéis |
+| Ouro forjado | `#E8B53A` | Equipe do jogador, seleção, ações principais |
+| Sangue | `#C8252C` | Equipe inimiga, alvos, alertas |
+| Osso | `#F2EBDD` | Texto e barra de HP |
+| Cinza | `#7D879F` | Texto secundário |
+
+- **Fontes:** Big Shoulders Display (títulos, nomes, números) e Barlow Semi Condensed (texto).
+- **Cores de classe:** Tank `#1F9D61`, Damage `#C8252C`, Hybrid `#A9A9B3`, Support `#3E7BD6`.
+- Os tokens existem em dois lugares, que devem ficar iguais: [styles.css](../../src/ui/styles.css) (React) e [palette.ts](../../src/game/rendering/palette.ts) (Phaser).
+
+## Telas
+
+**Seleção:** grade de retratos à esquerda; à direita, o personagem em foco (ao passar o mouse ou focar pelo teclado) com retrato grande, barras de atributos (o maior valor do elenco enche a barra) e as duas habilidades. Embaixo, as três posições da equipe e "Iniciar batalha".
+
+**Batalha:**
+- Cabeçalho: rodada, situação, velocidade 1x/2x, botão do registro e "Sair da batalha".
+- Ordem de turno: fichas numeradas com o Speed sorteado. A ficha de quem está agindo fica destacada.
+- Campo (Phaser).
+- HUD: placas da equipe (HP, Energy, recursos, Status e ação planejada), menu de comando do personagem selecionado e botões da rodada. Depois de cada ordem, o menu passa sozinho para o próximo personagem sem ação.
+- Registro: painel lateral que pode ser fechado. O estado aberto/fechado fica salvo no navegador.
+
+## Ritmo da resolução
+
+Cada turno é reproduzido em etapas, para que o jogador consiga acompanhar:
+
+1. **Foco:** o personagem que age recebe um losango dourado e os demais escurecem.
+2. **Cut-in:** uma faixa diagonal atravessa o campo com o nome do personagem e da habilidade (ouro para o jogador, sangue para o inimigo).
+3. **Ação:** avanço até o alvo individual, ou um pequeno salto em habilidades de área e em si mesmo.
+4. **Resultado:** números de dano golpe a golpe (e o total, em golpes múltiplos), cura, Status, perda de Energy causada por outro personagem.
+5. **Pausa** antes do próximo turno.
+
+Durante a resolução, um letreiro no topo do campo diz quem está agindo, sem antecipar o resultado. O registro recebe o turno só depois da animação.
+
+As durações-base ficam em `BEAT`, em [BattleScene.ts](../../src/game/scenes/BattleScene.ts):
+
+| Etapa | Duração em 1x (ms) |
+| --- | --- |
+| Foco no turno | 450 |
+| Cut-in | 1050 |
+| Pausa após a habilidade | 150 |
+| Intervalo entre golpes | 170 |
+| Leitura do dano | 450 |
+| Cura | 600 |
+| Status aplicado | 650 |
+| Status expirado | 450 |
+| Perda de Energy causada por outro | 450 |
+| Morte (após a animação) | 400 |
+| Turno pulado ou cancelado | 800 |
+| Fim do turno | 500 |
+
+Em **2x** todas as durações caem pela metade. A escolha fica salva no navegador. Com a preferência do sistema "reduzir movimento", o cut-in vira um fade e investidas, tremores e escalas são desligados.
+
+## Arte dos personagens
+
+Duas imagens estáticas por personagem, encontradas pelo nome do arquivo:
+
+```
+src/assets/characters/<id>/portrait.png   seleção, HUD e ordem de turno
+src/assets/characters/<id>/battle.png     campo de batalha
+```
+
+- `portrait`: proporção 3:4 (ex.: 600×800). É recortada a partir do topo.
+- `battle`: PNG transparente, personagem olhando para a **direita**, ex.: 256×320. É escalada para cerca de 132 px de altura. Os inimigos usam a imagem espelhada.
+- Formatos aceitos: `.png`, `.webp`, `.jpg`.
+- Sem imagem, aparece um placeholder com a inicial sobre a cor da classe.
+
+Implementação: [characterArt.ts](../../src/assets/characterArt.ts), [Portrait.tsx](../../src/ui/components/Portrait.tsx) e [CharacterView.ts](../../src/game/objects/CharacterView.ts).
+
+## Som
+
+O jogo tem música de fundo e efeitos sonoros. Tudo passa por um único player (Web Audio) em [sound.ts](../../src/audio/sound.ts), usado pelo React e pelo Phaser. O Game Core não sabe que existe som: a cena reage aos mesmos `BattleEvent` das animações.
+
+**Música** ([App.tsx](../../src/app/App.tsx) escolhe pela tela; toca em loop, com 0,6 s de transição):
+
+| Momento | Música |
+| --- | --- |
+| Seleção de equipe | `music-select` |
+| Batalha, inclusive depois de "Jogar de novo" | `music-battle` |
+| Fim da batalha | a música para e toca `victory` ou `defeat` |
+
+**Interface** ([uiSounds.ts](../../src/audio/uiSounds.ts) cobre todos os botões; `data-sfx` troca ou silencia o som de um botão):
+
+| Momento | Som |
+| --- | --- |
+| Passar o mouse ou focar pelo teclado | `ui-hover` |
+| Clique comum | `ui-click` |
+| Voltar, cancelar, desfazer, fechar | `ui-back` |
+| Ordem aceita (menu, campo ou "Planejar o restante") | `ui-order` |
+| Ordem recusada ou equipe já completa | `ui-error` |
+| "Resolver rodada" | `ui-resolve` |
+| "Iniciar batalha" e "Jogar de novo" | `battle-start` |
+| Escolher um personagem | `select-<personagem>` (ou `select-add`) |
+| Remover um personagem | `select-remove` |
+
+**Batalha** ([BattleScene.ts](../../src/game/scenes/BattleScene.ts)):
+
+| Momento | Som |
+| --- | --- |
+| Cut-in | `cutin` |
+| Execução da habilidade | `skill-<habilidade>` (ou `skill-bs` / `skill-ss`) |
+| Cada golpe que acerta | `hit-<habilidade>` (ou `hit`), com leve variação de tom |
+| Cura | `heal` |
+| Status aplicado / expirado | `status-<status>` (ou `status`) / `status-expired` |
+| Perda de Energy causada por outro | `energy-drain` |
+| Turno pulado ou cancelado | `skip` |
+| Morte | `death` |
+| Fim da batalha | `victory` ou `defeat` |
+
+- Há dois botões, na seleção e na batalha: música e efeitos. Cada escolha fica salva no navegador.
+- A música toca mais baixa que os efeitos (0,4 contra 0,7), para não encobrir os golpes.
+- O navegador só libera áudio depois do primeiro clique ou tecla; antes disso o jogo é mudo.
+- A velocidade 2x aproxima os efeitos, mas não muda o tom nem a duração deles, nem a música.
+
+**Arquivos:** cada som é um arquivo encontrado pelo nome. Convenção de nomes, geração por script e uso de áudio externo: [Como adicionar conteúdo](../guidelines/adding-content.md#som).
+
+Implementação: [sound.ts](../../src/audio/sound.ts), [uiSounds.ts](../../src/audio/uiSounds.ts), [soundFiles.ts](../../src/assets/soundFiles.ts) e [SoundToggle.tsx](../../src/ui/components/SoundToggle.tsx).
+
+## Validação
+
+Esta camada não tem testes automatizados. Valide jogando: `npm run dev`, monte uma equipe e resolva algumas rodadas em 1x e 2x, com música e efeitos ligados.

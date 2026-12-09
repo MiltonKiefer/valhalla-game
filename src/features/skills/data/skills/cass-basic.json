@@ -1,0 +1,12 @@
+{
+  "id": "cass-basic",
+  "name": "Sharpshooting",
+  "description": "Cass shoots a precise arrow at a single opponent, dealing 90% POWER of damage.",
+  "category": "BS",
+  "targetType": "SingleEnemy",
+  "energyCost": 0,
+  "energyGain": 2,
+  "cooldown": 0,
+  "executor": "damage",
+  "parameters": { "powerMultiplier": 0.9 }
+}

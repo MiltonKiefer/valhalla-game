@@ -1,0 +1,17 @@
+{
+  "id": "jay-basic",
+  "name": "Shocking Grasp",
+  "description": "Jay produces electrical energy and shocks the opponent. The target takes 85% POWER of damage and loses 1 ENERGY.",
+  "category": "BS",
+  "targetType": "SingleEnemy",
+  "energyCost": 0,
+  "energyGain": 3,
+  "cooldown": 0,
+  "executor": "effects",
+  "parameters": {
+    "effects": [
+      { "type": "damage", "powerMultiplier": 0.85 },
+      { "type": "modifyEnergy", "amount": -1 }
+    ]
+  }
+}

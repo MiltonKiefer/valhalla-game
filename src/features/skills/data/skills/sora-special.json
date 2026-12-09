@@ -1,0 +1,21 @@
+{
+  "id": "sora-special",
+  "name": "Squire of Solamnia",
+  "description": "Sora uses her ancient magic to create sacred shields, adding 12% ARMOR to herself and her allies for 2 turns.",
+  "category": "SS",
+  "targetType": "AllAllies",
+  "energyCost": 7,
+  "energyGain": 0,
+  "cooldown": 3,
+  "executor": "effects",
+  "parameters": {
+    "effects": [
+      {
+        "type": "applyStatus",
+        "statusId": "armor-boost",
+        "duration": 2,
+        "intensity": 0.12
+      }
+    ]
+  }
+}

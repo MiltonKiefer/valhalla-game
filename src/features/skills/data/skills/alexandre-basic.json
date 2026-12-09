@@ -1,0 +1,17 @@
+{
+  "id": "alexandre-basic",
+  "name": "Reckless Attack",
+  "description": "Wielding his Greatsword, Alexandre recklessly slashes the enemy for 100% POWER of damage. Alexandre gains 1 RAGE (max 6).",
+  "category": "BS",
+  "targetType": "SingleEnemy",
+  "energyCost": 0,
+  "energyGain": 1,
+  "cooldown": 0,
+  "executor": "effects",
+  "parameters": {
+    "effects": [
+      { "type": "damage", "powerMultiplier": 1.0 },
+      { "type": "gainResource", "on": "self", "resource": "rage", "amount": 1 }
+    ]
+  }
+}
