@@ -9,7 +9,7 @@ Guia para trabalhar neste repositório: regras do projeto, onde procurar e os fl
 **O jogo tem som:** música de fundo na seleção e na batalha e efeitos nos menus, na escolha de personagens e no combate. Os arquivos são encontrados pelo nome (`music-battle`, `hit-<habilidade>`...), gerados por script ou adicionados de fora. Leve isso em conta em qualquer tela, botão, evento, personagem ou habilidade nova.
 
 ```bash
-npm run dev        # jogo em http://localhost:5173
+npm run dev        # jogo em http://localhost:3000
 npm test           # testes do Game Core (Vitest)
 npm run typecheck  # checagem de tipos
 npm run build      # typecheck + build de produção

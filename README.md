@@ -6,7 +6,7 @@ RPG tático 2D por turnos, com combate 3 contra 3 contra um bot. Stack: TypeScri
 
 ```bash
 npm install
-npm run dev        # jogo em http://localhost:5173
+npm run dev        # jogo em http://localhost:3000
 npm test           # testes do Game Core (sem interface)
 npm run typecheck  # checagem de tipos
 npm run build      # typecheck + build de produção
