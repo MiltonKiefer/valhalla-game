@@ -39,7 +39,7 @@ Sempre nesta ordem:
 
 ## Executores
 
-- **`damage`**: só dano. `parameters: { powerMultiplier, hits? }`.
+- **`damage`**: só dano. `parameters: { powerMultiplier, hits? }`. `hits` é o número de Acertos por alvo (1 se omitido); uma habilidade com efeito `damage` sobre inimigos é um Ataque (veja [Ataques e Acertos](../../game-rules/attacks-and-hits.md)).
 - **`effects`**: lista ordenada de efeitos em `parameters.effects`.
 - Comportamentos únicos podem registrar um executor próprio com `registerSkillExecutor`. Nenhuma habilidade atual precisa disso.
 

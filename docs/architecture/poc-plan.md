@@ -280,7 +280,7 @@ uma cena Phaser.
     os personagens empatados.
 -   As ações são resolvidas seguindo a ordem definida.
 -   A fórmula de dano é
-    `finalDamage = attackDamage - (attackDamage * armor)`. O valor de
+    `finalDamage = hitDamage - (hitDamage * armor)`. O valor de
     `armor` é uma fração entre `0` e `1` (por exemplo, `0.25` representa
     25% de redução). O dano final não pode ser inferior a zero.
 -   Modificadores de Armor são somados em pontos percentuais; a
@@ -342,7 +342,7 @@ executada após a morte do usuário.
 -   Atributos HP, Energy, Power, Armor e Speed.
 -   Speed aleatório dentro do intervalo configurado; em caso de empate,
     a ordem entre os personagens empatados é sorteada aleatoriamente.
--   Fórmula de dano: `damage = attackDamage - (attackDamage * armor)`. O
+-   Fórmula de dano: `damage = hitDamage - (hitDamage * armor)`. O
     valor de `armor` será representado como fração entre `0` e `1` (por
     exemplo, `0.25` equivale a 25%).
 -   Cooldowns são reduzidos no final do turno posterior à ativação da
@@ -515,7 +515,7 @@ implementação:
 O dano final será calculado pela fórmula:
 
 ``` ts
-const finalDamage = attackDamage - (attackDamage * armor);
+const finalDamage = hitDamage - (hitDamage * armor);
 ```
 
 `armor` será armazenado como uma fração entre `0` e `1`. Por exemplo,
@@ -527,8 +527,8 @@ implementação deve limitar o dano mínimo a zero.
 Dano, cura, HP e Energy são sempre inteiros. Um valor quebrado é
 arredondado para cima quando a primeira casa decimal é 5 ou mais, e para
 baixo nos demais casos (14,3 → 14; 14,5 → 15). Um valor maior que zero
-nunca é arredondado para zero (0,3 → 1). Habilidades com vários golpes
-arredondam cada golpe separadamente. Detalhes em
+nunca é arredondado para zero (0,3 → 1). Ataques de vários Acertos
+arredondam cada Acerto separadamente. Detalhes em
 [rounding.md](../game-rules/rounding.md).
 
 ### Armor aditiva e penetração
@@ -564,7 +564,7 @@ ordem de combate. Entretanto, seu contador de duração não diminui na
 aplicação. A duração só é reduzida no **final** de cada turno do
 personagem que aplicou o Status, em rodadas subsequentes. Uma duração N
 cobre N turnos completos do aplicador: a Hunter's Mark (2) garante dois
-ataques marcados da Cass.
+turnos marcados da Cass.
 
 ### Status de aplicador morto
 
@@ -599,7 +599,7 @@ individual selecionado tiver morrido antes da ação ser resolvida, a ação
 Todo o código será escrito em inglês: nomes de classes, variáveis,
 propriedades, métodos, funções, arquivos, identificadores de Status e
 tipos de alvo. Por exemplo: `Character`, `Skill`, `Status`, `Death`,
-`SingleAlly`, `SingleEnemy`, `AllAllies`, `AllEnemies`, `attackDamage` e
+`SingleAlly`, `SingleEnemy`, `AllAllies`, `AllEnemies`, `hitDamage` e
 `finalDamage`.
 
 A documentação do projeto pode continuar em português. Esses padrões
@@ -613,12 +613,14 @@ jogo. Decisões tomadas:
 
 | Tema | Decisão | Documento |
 | --- | --- | --- |
-| Números | Dano, cura, HP e Energy inteiros; arredondamento meio para cima; positivo nunca vira zero; arredondamento por golpe. | [rounding.md](../game-rules/rounding.md) |
+| Números | Dano, cura, HP e Energy inteiros; arredondamento meio para cima; positivo nunca vira zero; arredondamento por Acerto. | [rounding.md](../game-rules/rounding.md) |
 | Armor | Modificadores somados; penetração subtrai pontos e não deixa a Armor negativa (Hunter's Mark: 10 pontos; já foi 15% do valor e depois 15 pontos). | [damage-and-armor.md](../game-rules/damage-and-armor.md) |
 | Energy | Todos começam com 0. O custo é pago antes dos efeitos e o ganho vem depois; Thunder Strike conta a Energy restante após o custo. | [energy.md](../game-rules/energy.md) |
 | Balanceamento (dez. 2026) | Após testes de jogo, as SS de Sora e Kodiak chegavam tarde demais. Sora SS: custo 7 → 6. Kodiak SS: custo 4 → 3 (custo real 2, pois devolve 1). Cass: BS 90% → 100% do Power e Hunter's Mark 15 → 10 pontos de penetração. | [characters.md](../features/characters/characters.md), [energy.md](../game-rules/energy.md) |
+| Ataques e Acertos | **Ataque** é o uso de uma habilidade que causa dano a um oponente; **Acerto** é cada golpe dele (a BS do Jonathan é um Ataque de até 6 Acertos). `hitDamage` é o dano de um Acerto e `attackDamage` o total do Ataque. Prepara a Esquiva e o Crítico, sorteados por Acerto. | [attacks-and-hits.md](../game-rules/attacks-and-hits.md) |
+| Energy por foco | A partir do segundo Ataque de oponentes que o acerta na mesma rodada, o personagem ganha 1 de Energy por Ataque, até +2 por rodada, para que ser focado não o deixe sem chegar à SS. Antes o bônus era único; o teto vale para futuros modos com equipes maiores ou PVE. Exige sofrer dano de um Acerto: habilidades sem dano e dano passivo não contam. | [energy.md](../game-rules/energy.md#energy-por-foco), [targeting.md](../game-rules/targeting.md) |
 | Alvos | Tipo `Self` adicionado. | [targeting.md](../game-rules/targeting.md) |
-| Status | A duração cai no **final** do turno do aplicador (antes caía no início, e a Hunter's Mark rendia um só ataque marcado). Status de aplicador morto expira uma vez por rodada. | [status-duration.md](../game-rules/status-duration.md) |
+| Status | A duração cai no **final** do turno do aplicador (antes caía no início, e a Hunter's Mark rendia um só turno marcado). Status de aplicador morto expira uma vez por rodada. | [status-duration.md](../game-rules/status-duration.md) |
 | Interface | Identidade visual inspirada em menus de RPG japoneses (Persona), com paleta nórdica: noite, ouro e sangue. Seleção com painel de destaque; batalha com placas da equipe e menu de comando. | [presentation.md](presentation.md) |
 | Ritmo | Resolução mais lenta, em etapas (foco, cut-in, ação, resultado, pausa), com velocidade 1x/2x salva no navegador e suporte a "reduzir movimento". | [presentation.md](presentation.md#ritmo-da-resolução) |
 | Arte | Duas imagens estáticas por personagem (`portrait` e `battle`), encontradas pelo nome do arquivo, sem alterar JSON ou código. | [presentation.md](presentation.md#arte-dos-personagens) |

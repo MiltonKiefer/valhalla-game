@@ -6,6 +6,7 @@ import type { BattleTeams } from '@/features/teams';
 import { opposingTeam, type BattleEvent, type TeamId, type TurnOrderEntry } from '@/shared/types';
 import type { Rng } from '@/shared/utils/random';
 import { ActionQueue, type PlannedAction } from './ActionQueue';
+import { FOCUS_ENERGY_GAIN, FocusTracker } from './FocusTracker';
 import { TurnManager } from './TurnManager';
 
 /** idle: aguardando nova rodada · planning: jogadores planejam · resolving: turnos em execução. */
@@ -35,6 +36,7 @@ export class Battle {
   readonly queue = new ActionQueue();
   readonly statuses: StatusManager;
   private readonly turns: TurnManager;
+  private readonly focus = new FocusTracker();
 
   constructor(
     readonly teams: BattleTeams,
@@ -74,6 +76,7 @@ export class Battle {
   startRound(): BattleEvent[] {
     if (this.phase !== 'idle') throw new Error(`Cannot start a round during phase "${this.phase}".`);
     this.queue.clear();
+    this.focus.reset();
     const order = this.turns.rollRound(this.characters);
     const events: BattleEvent[] = this.expiredToEvents(this.statuses.tickOrphaned(this.characters, this.round));
     events.push({ type: 'roundStarted', round: this.round, order });
@@ -184,8 +187,30 @@ export class Battle {
       emit({ type: 'actionCancelled', actorId: actor.instanceId, skillId: skill.id, reason: 'targetInvalid' });
       return undefined;
     }
-    executeSkill(skill, { user: actor, targets, round: this.round, statusManager: this.statuses, emit });
+    if (!skill.isAttack) {
+      executeSkill(skill, { user: actor, targets, round: this.round, statusManager: this.statuses, emit });
+      return skill.id;
+    }
+
+    // Ataque: guarda quem sofreu dano de pelo menos um Acerto deste uso (Energy por foco).
+    const wounded = new Set<string>();
+    const trackedEmit = (event: BattleEvent): void => {
+      emit(event);
+      if (event.type === 'damage' && event.sourceId === actor.instanceId && event.total > 0) wounded.add(event.targetId);
+    };
+    executeSkill(skill, { user: actor, targets, round: this.round, statusManager: this.statuses, emit: trackedEmit });
+    this.grantFocusEnergy(wounded, emit);
     return skill.id;
+  }
+
+  /** A partir do 2º Ataque que fere o mesmo personagem na rodada, cada um lhe dá Energy, até o teto. */
+  private grantFocusEnergy(woundedIds: ReadonlySet<string>, emit: (event: BattleEvent) => void): void {
+    for (const id of woundedIds) {
+      const target = this.getCharacter(id);
+      if (!target?.isAlive || !this.focus.registerWound(id)) continue;
+      const delta = target.changeEnergy(FOCUS_ENERGY_GAIN);
+      if (delta !== 0) emit({ type: 'energyChanged', characterId: id, delta, energyAfter: target.energy, reason: 'focus' });
+    }
   }
 
   private cancelActionsOfDead(emit: (event: BattleEvent) => void): void {

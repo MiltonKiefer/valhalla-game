@@ -15,7 +15,7 @@ describe('habilidades dos seis personagens', () => {
     expect(b.getCharacter('player:sora')!.energy).toBe(2);
   });
 
-  it('Jonathan: BS são 6 golpes de 50%; SS são 5 golpes de 30% em cada inimigo', () => {
+  it('Jonathan: BS são 6 Acertos de 50%; SS são 5 Acertos de 30% em cada inimigo', () => {
     const b = duel('jonathan-gold');
     const basic = eventsOfType(playRound(b, [['player:jonathan-gold', 'jonathan-basic', 'enemy:dummy-a']]), 'damage');
     expect(basic).toHaveLength(1);

@@ -29,7 +29,7 @@ describe('duração de Status', () => {
     expect(kodiak.armor).toBeCloseTo(baseArmor);
   });
 
-  it('expira no FINAL do turno do aplicador: Hunter\'s Mark (2) rende dois ataques marcados', () => {
+  it('expira no FINAL do turno do aplicador: Hunter\'s Mark (2) vale por dois turnos marcados', () => {
     const b = makeBattle(['cass', 'sora', 'jay'], ['kodiak', 'alexandre', 'jonathan-gold']);
     const cass = b.getCharacter('player:cass')!;
     const kodiak = b.getCharacter('enemy:kodiak')!;

@@ -15,7 +15,7 @@ const RELAYOUT_MS = 180;
 
 /**
  * Durações-base (velocidade 1x), em ms. A resolução foi deixada propositalmente
- * lenta para que cada golpe possa ser lido; o jogador pode acelerar para 2x.
+ * lenta para que cada Acerto possa ser lido; o jogador pode acelerar para 2x.
  */
 const BEAT = {
   turnFocus: 450,
@@ -27,6 +27,7 @@ const BEAT = {
   status: 650,
   statusExpired: 450,
   energyDrain: 450,
+  energyGain: 450,
   death: 400,
   skipped: 800,
   endTurn: 500,
@@ -144,7 +145,7 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
       case 'damage': {
         const target = this.views.get(event.targetId);
         if (!target) return;
-        // Cada golpe aparece separado, em sequência, para que golpes múltiplos sejam legíveis.
+        // Cada Acerto aparece separado, em sequência, para que Ataques de vários Acertos sejam legíveis.
         const many = event.hits.length > 1;
         for (let i = 0; i < event.hits.length; i++) {
           target.floatText(`${event.hits[i]}`, COLORS.damageText, {
@@ -155,7 +156,7 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
             hold: many ? 500 + (event.hits.length - i) * BEAT.hitGap : 700,
           });
           void target.hitShake();
-          // Pequena variação de tom para golpes seguidos não soarem idênticos.
+          // Pequena variação de tom para Acertos seguidos não soarem idênticos.
           playSound([`hit-${event.skillId}`, 'hit'], { detune: Math.random() * 160 - 80 });
           if (this.speed === 1 && !this.reducedMotion && !many) this.cameras.main.shake(this.timing.ms(120), 0.004);
           if (i < event.hits.length - 1) await this.wait(BEAT.hitGap);
@@ -174,8 +175,12 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
         return;
       }
       case 'energyChanged':
-        // A energia do próprio ator aparece na barra; drenos em outros personagens ganham destaque.
-        if (event.delta < 0 && event.characterId !== this.actorId) {
+        // A energia do próprio ator aparece na barra; drenos em outros personagens e o ganho por foco ganham destaque.
+        if (event.reason === 'focus') {
+          playSound('energy-gain');
+          this.views.get(event.characterId)?.floatText(`+${event.delta} Energy`, COLORS.healText, { size: 22, offsetY: 30 });
+          await this.wait(BEAT.energyGain);
+        } else if (event.delta < 0 && event.characterId !== this.actorId) {
           playSound('energy-drain');
           this.views.get(event.characterId)?.floatText(`${event.delta} Energy`, COLORS.infoText, { size: 22, offsetY: 30 });
           await this.wait(BEAT.energyDrain);

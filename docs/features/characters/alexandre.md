@@ -16,7 +16,7 @@ RAGE começa em 0 e vai até 6. Só a Reckless Attack gera RAGE, e só a Berserk
 | --- | --- | --- | --- |
 | Um inimigo | 0 | +1 | 0 |
 
-Causa 100% do Power em um inimigo e depois ganha 1 RAGE. A RAGE é ganha mesmo que o golpe derrube o alvo.
+Causa 100% do Power em um inimigo e depois ganha 1 RAGE. A RAGE é ganha mesmo que o Ataque derrube o alvo.
 
 ## SS: Berserker
 

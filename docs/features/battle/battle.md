@@ -20,7 +20,7 @@ A batalha conduz o ciclo **rodada → planejamento → resolução** até uma eq
 ## Turno de um personagem
 
 1. Se ele morreu antes da vez, o turno é pulado.
-2. Atordoado: perde a vez. Sem ação: perde a vez. Caso contrário, a ação é validada de novo e executada (ou cancelada, se a habilidade ficou indisponível ou o alvo morreu).
+2. Atordoado: perde a vez. Sem ação: perde a vez. Caso contrário, a ação é validada de novo e executada (ou cancelada, se a habilidade ficou indisponível ou o alvo morreu). Se a habilidade é um Ataque, quem sofreu dano dele é registrado e, a partir do segundo Ataque da rodada contra o mesmo personagem, cada um lhe dá Energy, até o teto ([Energy por foco](../../game-rules/energy.md#energy-por-foco)).
 3. **Fim do turno:** os Status que **ele** aplicou em rodadas anteriores perdem 1 de duração ([Duração de Status](../../game-rules/status-duration.md)).
 4. Os cooldowns dele diminuem, exceto o da habilidade usada neste turno.
 5. As ações planejadas de quem morreu são canceladas.
@@ -30,7 +30,7 @@ A batalha conduz o ciclo **rodada → planejamento → resolução** até uma eq
 
 O núcleo descreve tudo o que acontece como eventos. A interface usa os eventos para animar o campo e escrever o registro. Nenhuma regra depende deles.
 
-`roundStarted`, `turnStarted`, `turnSkipped`, `actionCancelled`, `skillUsed`, `damage` (com a lista de golpes), `heal`, `energyChanged`, `resourceChanged`, `statusApplied`, `statusExpired`, `characterDied` e `battleEnded`.
+`roundStarted`, `turnStarted`, `turnSkipped`, `actionCancelled`, `skillUsed`, `damage` (um Ataque contra um alvo, com a lista de Acertos; veja [Ataques e Acertos](../../game-rules/attacks-and-hits.md)), `heal`, `energyChanged` (com `reason: 'focus'` no ganho por foco), `resourceChanged`, `statusApplied`, `statusExpired`, `characterDied` e `battleEnded`.
 
 ## Snapshot
 
@@ -40,7 +40,7 @@ O núcleo descreve tudo o que acontece como eventos. A interface usa os eventos 
 
 - [Battle.ts](../../../src/features/battle/domain/Battle.ts): fases, planejamento e turno.
 - [BattleManager.ts](../../../src/features/battle/domain/BattleManager.ts): fachada usada pela interface (inclui o bot).
-- [TurnManager.ts](../../../src/features/battle/domain/TurnManager.ts), [ActionQueue.ts](../../../src/features/battle/domain/ActionQueue.ts), [BattleSnapshot.ts](../../../src/features/battle/domain/BattleSnapshot.ts)
+- [TurnManager.ts](../../../src/features/battle/domain/TurnManager.ts), [ActionQueue.ts](../../../src/features/battle/domain/ActionQueue.ts), [BattleSnapshot.ts](../../../src/features/battle/domain/BattleSnapshot.ts), [FocusTracker.ts](../../../src/features/battle/domain/FocusTracker.ts) (contador da Energy por foco, zerado a cada rodada)
 - Eventos: [BattleEvent.ts](../../../src/shared/types/BattleEvent.ts)
 
 ## Validado por
@@ -48,3 +48,4 @@ O núcleo descreve tudo o que acontece como eventos. A interface usa os eventos 
 - [tests/combat-core.test.ts](../../../tests/combat-core.test.ts)
 - [tests/status-death-targets.test.ts](../../../tests/status-death-targets.test.ts)
 - [tests/characters-bot-simulation.test.ts](../../../tests/characters-bot-simulation.test.ts): "batalha completa".
+- [tests/attacks-and-focus.test.ts](../../../tests/attacks-and-focus.test.ts): Ataques e Energy por foco.

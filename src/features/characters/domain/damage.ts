@@ -1,13 +1,13 @@
 import { roundGameValue } from '@/shared/utils/rounding';
 
 /**
- * finalDamage = attackDamage - (attackDamage * armor), arredondado para inteiro.
- * `armor` é uma fração entre 0 e 1; o resultado nunca é negativo e um golpe
- * com dano positivo nunca é arredondado para zero.
+ * Dano final de UM Acerto: finalDamage = hitDamage - (hitDamage * armor), arredondado
+ * para inteiro. `armor` é uma fração entre 0 e 1; o resultado nunca é negativo e um
+ * Acerto com dano positivo nunca é arredondado para zero.
  */
-export function calculateFinalDamage(attackDamage: number, armor: number): number {
+export function calculateFinalDamage(hitDamage: number, armor: number): number {
   const clampedArmor = Math.min(1, Math.max(0, armor));
-  return roundGameValue(attackDamage - attackDamage * clampedArmor);
+  return roundGameValue(hitDamage - hitDamage * clampedArmor);
 }
 
 /**

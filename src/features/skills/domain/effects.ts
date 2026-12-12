@@ -12,7 +12,7 @@ export interface DamageEffect extends EffectBase {
   type: 'damage';
   /** Fração do Power (1 = 100%). */
   powerMultiplier: number;
-  /** Golpes por alvo; cada golpe aplica Armor separadamente. */
+  /** Acertos por alvo; cada Acerto aplica Armor separadamente. */
   hits?: number;
   /** Dano fixo somado por ponto de Energy atual do usuário. */
   flatPerEnergy?: number;
@@ -98,25 +98,27 @@ function applyDamage(effect: DamageEffect, target: Character, ctx: SkillContext,
   const resourceBonus = effect.multiplierPerResource
     ? user.getResource(effect.multiplierPerResource.resource) * effect.multiplierPerResource.perPoint
     : 0;
-  const attackDamage = user.power * (effect.powerMultiplier + resourceBonus) + user.energy * (effect.flatPerEnergy ?? 0);
+  // Dano bruto de UM Acerto; o Ataque todo soma os Acertos (attackDamage, abaixo).
+  const hitDamage = user.power * (effect.powerMultiplier + resourceBonus) + user.energy * (effect.flatPerEnergy ?? 0);
 
-  // Status do alvo aplicados por quem ataca (ex.: Hunter's Mark) alteram o golpe.
+  // Status do alvo aplicados por quem ataca (ex.: Hunter's Mark) alteram cada Acerto.
   const modifiers = getAttackerModifiers(target.statuses, user.instanceId);
-  // Penetração subtrai pontos de Armor (15% - 15% = 0), sem deixá-la negativa.
-  const finalDamage = calculateFinalDamage(attackDamage, effectiveArmor(target.armor, modifiers.armorPierce));
+  // Penetração subtrai pontos de Armor (10% - 10% = 0), sem deixá-la negativa.
+  const finalDamage = calculateFinalDamage(hitDamage, effectiveArmor(target.armor, modifiers.armorPierce));
 
   const hits: number[] = [];
   for (let i = 0; i < (effect.hits ?? 1) && target.isAlive; i++) hits.push(target.takeDamage(finalDamage));
-  const total = hits.reduce((sum, hit) => sum + hit, 0);
-  emit({ type: 'damage', sourceId: user.instanceId, targetId: target.instanceId, skillId, hits, total, hpAfter: target.hp });
+  // Dano total do Ataque contra este alvo: a soma de todos os Acertos que causaram dano.
+  const attackDamage = hits.reduce((sum, hit) => sum + hit, 0);
+  emit({ type: 'damage', sourceId: user.instanceId, targetId: target.instanceId, skillId, hits, total: attackDamage, hpAfter: target.hp });
 
   if (target.hp <= 0) {
     ctx.statusManager.markDead(target, ctx.round);
     emit({ type: 'characterDied', characterId: target.instanceId });
   }
 
-  if (modifiers.lifesteal > 0 && total > 0 && user.isAlive) {
-    const amount = user.heal(roundGameValue(total * modifiers.lifesteal));
+  if (modifiers.lifesteal > 0 && attackDamage > 0 && user.isAlive) {
+    const amount = user.heal(roundGameValue(attackDamage * modifiers.lifesteal));
     if (amount > 0) emit({ type: 'heal', sourceId: user.instanceId, targetId: user.instanceId, amount, hpAfter: user.hp });
   }
 }

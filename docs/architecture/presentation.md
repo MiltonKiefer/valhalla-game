@@ -45,7 +45,7 @@ Cada turno é reproduzido em etapas, para que o jogador consiga acompanhar:
 1. **Foco:** o personagem que age recebe um losango dourado e os demais escurecem.
 2. **Cut-in:** uma faixa diagonal atravessa o campo com o nome do personagem e da habilidade (ouro para o jogador, sangue para o inimigo).
 3. **Ação:** avanço até o alvo individual, ou um pequeno salto em habilidades de área e em si mesmo.
-4. **Resultado:** números de dano golpe a golpe (e o total, em golpes múltiplos), cura, Status, perda de Energy causada por outro personagem.
+4. **Resultado:** números de dano Acerto a Acerto (e o total, em Ataques de vários Acertos), cura, Status, perda de Energy causada por outro personagem e ganho de Energy por foco.
 5. **Pausa** antes do próximo turno.
 
 Durante a resolução, um letreiro logo abaixo do topo do HUD diz quem está agindo, sem antecipar o resultado. O registro recebe o turno só depois da animação.
@@ -57,12 +57,13 @@ As durações-base ficam em `BEAT`, em [BattleScene.ts](../../src/game/scenes/Ba
 | Foco no turno | 450 |
 | Cut-in | 1050 |
 | Pausa após a habilidade | 150 |
-| Intervalo entre golpes | 170 |
+| Intervalo entre Acertos | 170 |
 | Leitura do dano | 450 |
 | Cura | 600 |
 | Status aplicado | 650 |
 | Status expirado | 450 |
 | Perda de Energy causada por outro | 450 |
+| Ganho de Energy por foco | 450 |
 | Morte (após a animação) | 400 |
 | Turno pulado ou cancelado | 800 |
 | Fim do turno | 500 |
@@ -117,10 +118,11 @@ O jogo tem música de fundo e efeitos sonoros. Tudo passa por um único player (
 | --- | --- |
 | Cut-in | `cutin` |
 | Execução da habilidade | `skill-<habilidade>` (ou `skill-bs` / `skill-ss`) |
-| Cada golpe que acerta | `hit-<habilidade>` (ou `hit`), com leve variação de tom |
+| Cada Acerto que causa dano | `hit-<habilidade>` (ou `hit`), com leve variação de tom |
 | Cura | `heal` |
 | Status aplicado / expirado | `status-<status>` (ou `status`) / `status-expired` |
 | Perda de Energy causada por outro | `energy-drain` |
+| Ganho de Energy por foco (+1 Energy no personagem focado) | `energy-gain` |
 | Turno pulado ou cancelado | `skip` |
 | Morte | `death` |
 | Fim da batalha | `victory` ou `defeat` |

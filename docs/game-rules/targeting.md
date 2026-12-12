@@ -16,6 +16,12 @@ O alvo é verificado de novo quando a ação é executada. Se o alvo individual 
 
 Na interface, o alvo pode ser escolhido nos botões do menu de comando ou clicando no personagem destacado em campo.
 
+## Alvo de vários Ataques
+
+Ser alvo repetido de Ataques na mesma rodada tem uma compensação: o personagem que é **acertado** por Ataques de oponentes ganha, a partir do segundo, 1 de Energy por Ataque, até +2 por rodada. É uma mecânica de balanceamento para que focar um único alvo não o deixe sem chegar à SS. Os vários Acertos de um mesmo Ataque contam como um Ataque só, e habilidades que não causam dano (como a Hunter's Mark) não são Ataques. A regra completa, com exemplos, está em [Energy](energy.md#energy-por-foco); as definições de Ataque e Acerto, em [Ataques e Acertos](attacks-and-hits.md).
+
+Em habilidades `AllEnemies`, cada inimigo vivo recebe o seu próprio Ataque: o Godslayer conta como um Ataque em cada um deles.
+
 ## Exemplos
 
 - Hunter's Mark (Cass) e todas as BS atuais são `SingleEnemy`.
@@ -40,3 +46,4 @@ Os quatro tipos vêm do plano original. `Self` foi adicionado na implementação
 
 - [tests/status-death-targets.test.ts](../../tests/status-death-targets.test.ts): "alvos", "cancela a ação quando o alvo individual morreu" e "personagens mortos não são alvos válidos".
 - [tests/combat-core.test.ts](../../tests/combat-core.test.ts): "exige alvo para habilidades individuais e valida o lado do alvo".
+- [tests/attacks-and-focus.test.ts](../../tests/attacks-and-focus.test.ts): "Energy por foco" (vários Ataques no mesmo alvo e habilidades em todos os inimigos).

@@ -70,10 +70,10 @@ Minúsculas com hífen, em inglês, no formato `<grupo>-<id>`. O `<id>` é o mes
 | `ui-<ação>` | Menus e botões | Silêncio |
 | `select-<personagem>` | Escolher o personagem | `select-add` |
 | `skill-<habilidade>` | Execução da habilidade | `skill-bs` ou `skill-ss` |
-| `hit-<habilidade>` | Cada golpe que acerta | `hit` |
+| `hit-<habilidade>` | Cada Acerto que causa dano | `hit` |
 | `status-<status>` | Status aplicado | `status` |
 
-Nomes sem grupo são momentos fixos: `battle-start`, `cutin`, `heal`, `energy-drain`, `skip`, `death`, `victory` e `defeat`. Completam a lista `select-remove` e `status-expired`.
+Nomes sem grupo são momentos fixos: `battle-start`, `cutin`, `heal`, `energy-drain`, `energy-gain`, `skip`, `death`, `victory` e `defeat`. Completam a lista `select-remove` e `status-expired`.
 
 Atenção ao id: o personagem é `jonathan-gold` (`select-jonathan-gold`), mas as habilidades são `jonathan-basic` e `jonathan-special` (`hit-jonathan-basic`). Um nome errado não gera erro: o jogo usa o genérico ou fica em silêncio.
 

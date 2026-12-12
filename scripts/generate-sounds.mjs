@@ -160,6 +160,7 @@ const SOUNDS = {
   'status-hunters-mark': [0.5, notes([NOTE.E6, NOTE.E6], { step: 0.14, dur: 0.1, wave: 'square', vol: 0.4 })],
   'status-stun': [0.5, notes([NOTE.A5, NOTE.E5, NOTE.A5, NOTE.E5], { step: 0.09, dur: 0.12, wave: 'triangle' })],
   'status-expired': [0.25, [tone({ freq: 700, to: 350, dur: 0.2 })]],
+  'energy-gain': [0.45, [tone({ freq: 500, to: 1250, dur: 0.28, wave: 'triangle', vol: 0.45, attack: 0.04, curve: 1.5 }), ...notes([NOTE.E6, NOTE.A5 * 2], { step: 0.08, at: 0.18, dur: 0.14, wave: 'square', vol: 0.18 })]],
   'energy-drain': [0.45, [tone({ freq: 1100, to: 180, dur: 0.3, wave: 'square', vol: 0.4, vibrato: 0.08, curve: 2 })]],
 
   // Habilidades: `skill-*` é a execução (arma, conjuração); `hit-*` é cada golpe que acerta.

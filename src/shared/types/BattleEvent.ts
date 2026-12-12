@@ -30,7 +30,14 @@ export type BattleEvent =
       hpAfter: number;
     }
   | { type: 'heal'; sourceId: string; targetId: string; amount: number; hpAfter: number }
-  | { type: 'energyChanged'; characterId: string; delta: number; energyAfter: number }
+  | {
+      type: 'energyChanged';
+      characterId: string;
+      delta: number;
+      energyAfter: number;
+      /** `focus`: ganho por ter sido ferido por dois ou mais Ataques na rodada. Ausente nas demais mudanças. */
+      reason?: 'focus';
+    }
   | { type: 'resourceChanged'; characterId: string; resource: string; delta: number; valueAfter: number }
   | { type: 'statusApplied'; targetId: string; sourceId: string; statusId: string; duration: number | null; intensity: number }
   | { type: 'statusExpired'; characterId: string; statusId: string }

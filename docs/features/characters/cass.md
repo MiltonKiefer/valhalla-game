@@ -20,12 +20,12 @@ Causa 100% do Power em um inimigo.
 | --- | --- | --- | --- |
 | Um inimigo | 4 | 0 | 2 |
 
-Não causa dano. Aplica o Status **Hunter's Mark** no alvo, com duração 2 contada nos turnos da Cass. Enquanto a marca estiver ativa, **só os ataques da Cass** contra aquele alvo:
+Não causa dano e, por isso, **não é um Ataque** (veja [Ataques e Acertos](../../game-rules/attacks-and-hits.md)): ela não conta para a Energy por foco do alvo. Aplica o Status **Hunter's Mark** no alvo, com duração 2 contada nos turnos da Cass. Enquanto a marca estiver ativa, **só os ataques da Cass** contra aquele alvo:
 
 - penetram 10 pontos de Armor, sem deixá-la negativa (veja [Dano e Armor](../../game-rules/damage-and-armor.md));
 - curam a Cass em 50% do dano causado, arredondado.
 
-A marca dura **dois ataques da Cass**: aplicada na rodada R, vale nos turnos dela nas rodadas R+1 e R+2 e é removida no fim do turno da rodada R+2 (veja [Duração de Status](../../game-rules/status-duration.md)). Remarcar o mesmo alvo renova a marca em vez de acumular.
+A marca dura **dois turnos da Cass**: aplicada na rodada R, vale nos turnos dela nas rodadas R+1 e R+2 e é removida no fim do turno da rodada R+2 (veja [Duração de Status](../../game-rules/status-duration.md)). Remarcar o mesmo alvo renova a marca em vez de acumular.
 
 ## Exemplos
 
@@ -47,5 +47,5 @@ A marca dura **dois ataques da Cass**: aplicada na rodada R, vale nos turnos del
 ## Validado por
 
 - [characters-bot-simulation.test.ts](../../../tests/characters-bot-simulation.test.ts): "Cass: Hunter's Mark subtrai 10 pontos de Armor e rouba 50% do dano, só para quem marcou".
-- [status-death-targets.test.ts](../../../tests/status-death-targets.test.ts): "Hunter's Mark (2) rende dois ataques marcados".
+- [status-death-targets.test.ts](../../../tests/status-death-targets.test.ts): "Hunter's Mark (2) vale por dois turnos marcados".
 - [rounding-and-armor.test.ts](../../../tests/rounding-and-armor.test.ts): "Cass marcada contra Kodiak reduz a armadura de 15% para 5%" e "penetração maior que a Armor não aumenta o dano".

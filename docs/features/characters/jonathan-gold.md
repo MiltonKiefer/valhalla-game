@@ -42,5 +42,5 @@ Cinco tiros de 30% do Power em cada inimigo, com o mesmo arredondamento por tiro
 
 ## Validado por
 
-- [characters-bot-simulation.test.ts](../../../tests/characters-bot-simulation.test.ts): "Jonathan: BS são 6 golpes de 50%; SS são 5 golpes de 30% em cada inimigo".
+- [characters-bot-simulation.test.ts](../../../tests/characters-bot-simulation.test.ts): "Jonathan: BS são 6 Acertos de 50%; SS são 5 Acertos de 30% em cada inimigo".
 - [rounding-and-armor.test.ts](../../../tests/rounding-and-armor.test.ts): "Jonathan contra 9% de Armor".

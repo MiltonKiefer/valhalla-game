@@ -21,7 +21,7 @@ Regra do plano original. Remover os Status do morto evita efeitos que continuari
 ## Implementação
 
 - [`StatusManager.markDead`](../../src/features/statuses/domain/StatusManager.ts)
-- [`applyDamage`](../../src/features/skills/domain/effects.ts): detecta a morte no golpe que zera o HP.
+- [`applyDamage`](../../src/features/skills/domain/effects.ts): detecta a morte no Acerto que zera o HP.
 - [`Battle.cancelActionsOfDead` e `checkVictory`](../../src/features/battle/domain/Battle.ts)
 - [`Team.isDefeated`](../../src/features/teams/domain/Team.ts)
 

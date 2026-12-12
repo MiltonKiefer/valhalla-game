@@ -45,6 +45,8 @@ export function formatEvent(event: BattleEvent, names: EventNames): string | nul
         : `${names.character(event.targetId)} sofre ${event.total} de dano.`;
     case 'heal':
       return `${names.character(event.targetId)} recupera ${event.amount} HP.`;
+    case 'energyChanged':
+      return event.reason === 'focus' ? `${names.character(event.characterId)} ganha ${event.delta} de Energy por ser focado.` : null;
     case 'statusApplied':
       return `${names.character(event.targetId)} recebe ${names.status(event.statusId)}.`;
     case 'statusExpired':
