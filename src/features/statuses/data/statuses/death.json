@@ -1,7 +1,7 @@
 {
   "id": "death",
   "name": "Death",
-  "description": "O personagem foi derrotado e não pode agir.",
+  "description": "The character has been defeated and cannot act.",
   "polarity": "negative",
   "stacking": "refresh",
   "modifiers": [{ "type": "flag", "flag": "dead" }]

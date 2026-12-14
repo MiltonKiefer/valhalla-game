@@ -61,9 +61,10 @@ Calculado com as regras atuais. "Kodiak" é um alvo com 15% de Armor sem buffs.
 ## Pontos em aberto
 
 - A classe `SUPPORT` existe, mas nenhum personagem a usa ainda. Ela será usada por personagens futuros.
-- Os nomes e as descrições dos personagens e das habilidades estão em inglês nos JSONs. Os textos de Status estão em português.
 
 ## Implementação
+
+Nomes e descrições são escritos em inglês nos JSONs; a tradução das descrições está em [Idiomas e tradução](../../architecture/localization.md).
 
 - [`Character`](../../../src/features/characters/domain/Character.ts) e [`CharacterStats.ts`](../../../src/features/characters/domain/CharacterStats.ts)
 - Dados: [`src/features/characters/data/characters/`](../../../src/features/characters/data/characters/)

@@ -4,6 +4,8 @@ Um Status é uma condição que fica no personagem por um tempo, ao contrário d
 
 ## Definição (JSON)
 
+`name` e `description` são escritos em inglês. A descrição em português fica em `pt-BR.json`; o nome não é traduzido (veja [Idiomas e tradução](../../architecture/localization.md)).
+
 | Campo | Significado |
 | --- | --- |
 | `polarity` | `positive` ou `negative`. Define a cor do chip na interface. |

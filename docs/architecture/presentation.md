@@ -21,7 +21,9 @@ Inspirada em menus de RPG japoneses como Persona: painéis inclinados, cortes di
 
 ## Telas
 
-**Seleção:** grade de retratos à esquerda; à direita, o personagem em foco (ao passar o mouse ou focar pelo teclado) com retrato grande, barras de atributos (o maior valor do elenco enche a barra) e as duas habilidades. Embaixo, as três posições da equipe e "Iniciar batalha".
+**Seleção:** grade de retratos à esquerda; à direita, o personagem em foco (ao passar o mouse ou focar pelo teclado) com retrato grande, barras de atributos (o maior valor do elenco enche a barra) e as duas habilidades. Embaixo, as três posições da equipe e "Iniciar batalha". No topo, à direita, o seletor de idioma **EN | PT** e os botões de música e efeitos.
+
+Os textos citados neste documento aparecem aqui em português; no jogo eles seguem o idioma escolhido (veja [Idiomas e tradução](localization.md)).
 
 **Batalha:** o campo (Phaser) ocupa a tela inteira e o HUD (React) fica por cima, nos cantos.
 - **Topo, à esquerda:** rodada e situação. **No centro:** ordem de turno, com fichas numeradas e o Speed sorteado; a ficha de quem está agindo fica destacada. **À direita:** velocidade 1x/2x, música, efeitos, "Registro" e "Sair da batalha".
@@ -138,4 +140,4 @@ Implementação: [sound.ts](../../src/audio/sound.ts), [uiSounds.ts](../../src/a
 
 ## Validação
 
-Esta camada não tem testes automatizados. Valide jogando: `npm run dev`, monte uma equipe e resolva algumas rodadas em 1x e 2x, com música e efeitos ligados.
+Só as traduções têm teste automatizado ([i18n.test.ts](../../tests/i18n.test.ts)). O resto se valida jogando: `npm run dev`, monte uma equipe e resolva algumas rodadas em 1x e 2x, com música e efeitos ligados, nos dois idiomas.

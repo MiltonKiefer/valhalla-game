@@ -6,7 +6,7 @@
 
 - Kodiak (12,0–15,3) contra Cass (18,0–23,0): Cass sempre age antes, porque as faixas não se sobrepõem.
 - Sora (15,0–18,0) contra Alexandre (15,1–19,5): qualquer um dos dois pode agir primeiro em cada rodada.
-- A interface mostra o Speed sorteado com uma casa decimal (ex.: 17,8).
+- A interface mostra o Speed sorteado com até uma casa decimal, no formato do idioma (17.8 em inglês, 17,8 em português).
 
 ## Decisão
 

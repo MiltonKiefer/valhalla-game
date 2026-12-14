@@ -17,13 +17,13 @@ Cada personagem tem exatamente uma **BS** (Basic Skill) e uma **SS** (Special Sk
 
 A habilidade pode ser usada se todas as condições abaixo forem atendidas. Quando não pode, a interface mostra o **primeiro** motivo desta lista:
 
-| Ordem | Motivo | Texto na interface |
-| --- | --- | --- |
-| 1 | Personagem morto | Derrotado |
-| 2 | Personagem atordoado | Atordoado |
-| 3 | Limite de usos atingido | Limite de usos atingido |
-| 4 | Cooldown ativo | Em recarga (turnos restantes) |
-| 5 | Energy menor que o custo | Energia insuficiente |
+| Ordem | Motivo | Texto em inglês | Texto em português |
+| --- | --- | --- | --- |
+| 1 | Personagem morto | Defeated | Fora de combate |
+| 2 | Personagem atordoado | Stunned | Atordoamento |
+| 3 | Limite de usos atingido | Use limit reached | Limite de usos atingido |
+| 4 | Cooldown ativo | On cooldown (turnos restantes) | Em recarga (turnos restantes) |
+| 5 | Energy menor que o custo | Not enough Energy | Energia insuficiente |
 
 A disponibilidade é verificada no planejamento e **de novo na execução**. Se algo mudou no meio (ex.: o Jay drenou Energy antes da vez do personagem), a ação é cancelada com "habilidade indisponível".
 

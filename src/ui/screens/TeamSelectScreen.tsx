@@ -1,8 +1,11 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { playSound } from '@/audio/sound';
 import { TEAM_SIZE } from '@/shared/constants';
 import type { GameContent } from '@/features/gameData';
+import { contentDescription } from '@/i18n/content';
 import { ClassBadge } from '../components/ClassBadge';
+import { LanguageToggle } from '../components/LanguageToggle';
 import { Portrait } from '../components/Portrait';
 import { SoundToggle } from '../components/SoundToggle';
 import { fmt, percent } from '../format';
@@ -10,6 +13,7 @@ import { fmt, percent } from '../format';
 interface Props { content: GameContent; initialSelection?: string[]; onStart(playerIds: string[]): void }
 
 export function TeamSelectScreen({ content, initialSelection = [], onStart }: Props) {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<string[]>(initialSelection);
   const characters = content.characters.list();
   const byId = new Map(characters.map((c) => [c.id, c]));
@@ -38,23 +42,26 @@ export function TeamSelectScreen({ content, initialSelection = [], onStart }: Pr
   const [bs, ss] = focused.skills.map((id) => content.skills.get(id));
   const focusedIndex = selected.indexOf(focused.id);
   const stats = [
-    { label: 'HP', value: String(focused.stats.hp), ratio: focused.stats.hp / maxStat.hp },
-    { label: 'Energy', value: String(focused.stats.energy), ratio: focused.stats.energy / maxStat.energy },
-    { label: 'Power', value: String(focused.stats.power), ratio: focused.stats.power / maxStat.power },
-    { label: 'Armor', value: percent(focused.stats.armor), ratio: maxStat.armor > 0 ? focused.stats.armor / maxStat.armor : 0 },
-    { label: 'Speed', value: `${fmt(focused.stats.speed.min)}–${fmt(focused.stats.speed.max)}`, ratio: focused.stats.speed.max / maxStat.speed },
+    { label: t('stat.hp'), value: String(focused.stats.hp), ratio: focused.stats.hp / maxStat.hp },
+    { label: t('stat.energy'), value: String(focused.stats.energy), ratio: focused.stats.energy / maxStat.energy },
+    { label: t('stat.power'), value: String(focused.stats.power), ratio: focused.stats.power / maxStat.power },
+    { label: t('stat.armor'), value: percent(focused.stats.armor), ratio: maxStat.armor > 0 ? focused.stats.armor / maxStat.armor : 0 },
+    { label: t('stat.speed'), value: `${fmt(focused.stats.speed.min)}–${fmt(focused.stats.speed.max)}`, ratio: focused.stats.speed.max / maxStat.speed },
   ];
 
   return (
     <main className="app select">
       <header className="select-top">
         <h1 className="brand">Valhalla</h1>
-        <p>Escolha 3 guerreiros. A ordem da escolha define as posições em campo.</p>
-        <SoundToggle />
+        <p>{t('select.intro', { size: TEAM_SIZE })}</p>
+        <div className="select-options">
+          <LanguageToggle />
+          <SoundToggle />
+        </div>
       </header>
 
       <div className="select-grid">
-        <ul className="roster" aria-label="Personagens">
+        <ul className="roster" aria-label={t('select.roster')}>
           {characters.map((c) => {
             const index = selected.indexOf(c.id);
             const isSelected = index >= 0;
@@ -76,7 +83,7 @@ export function TeamSelectScreen({ content, initialSelection = [], onStart }: Pr
                     <span className="tile-name">{c.name}</span>
                     <ClassBadge characterClass={c.class} />
                   </span>
-                  {isSelected && <span className="tile-pos" aria-label={`Posição ${index + 1}`}>{index + 1}</span>}
+                  {isSelected && <span className="tile-pos" aria-label={t('select.position', { position: index + 1 })}>{index + 1}</span>}
                 </button>
               </li>
             );
@@ -90,10 +97,10 @@ export function TeamSelectScreen({ content, initialSelection = [], onStart }: Pr
               <h2 className="detail-name">{focused.name}</h2>
               <span className="detail-tags">
                 <ClassBadge characterClass={focused.class} />
-                <span className="complexity">{focused.complexity}</span>
+                <span className="complexity">{t(`complexity.${focused.complexity}`)}</span>
               </span>
             </header>
-            <p className="detail-desc">{focused.description}</p>
+            <p className="detail-desc">{contentDescription('characters', focused.id, focused.description)}</p>
             <dl className="stat-bars">
               {stats.map((s) => (
                 <div key={s.label} className="stat-bar">
@@ -108,18 +115,18 @@ export function TeamSelectScreen({ content, initialSelection = [], onStart }: Pr
             {[bs, ss].filter(Boolean).map((skill) => (
               <section key={skill.id} className={`detail-skill cat-${skill.category}`}>
                 <h3><span className="skill-cat">{skill.category}</span>{skill.name}</h3>
-                <p>{skill.definition.description}</p>
+                <p>{contentDescription('skills', skill.id, skill.definition.description)}</p>
               </section>
             ))}
             <button type="button" data-sfx="none" className={`btn ${focusedIndex >= 0 ? '' : 'primary'}`} disabled={focusedIndex < 0 && selected.length >= TEAM_SIZE} onClick={() => toggle(focused.id)}>
-              {focusedIndex >= 0 ? `Remover da posição ${focusedIndex + 1}` : selected.length >= TEAM_SIZE ? 'Equipe completa' : `Escolher ${focused.name}`}
+              {focusedIndex >= 0 ? t('select.removeFromPosition', { position: focusedIndex + 1 }) : selected.length >= TEAM_SIZE ? t('select.teamFull') : t('select.pick', { name: focused.name })}
             </button>
           </div>
         </article>
       </div>
 
       <footer className="team-bar">
-        <ol className="team-slots" aria-label="Sua equipe">
+        <ol className="team-slots" aria-label={t('common.yourTeam')}>
           {Array.from({ length: TEAM_SIZE }, (_, i) => {
             const c = byId.get(selected[i]);
             return (
@@ -131,14 +138,14 @@ export function TeamSelectScreen({ content, initialSelection = [], onStart }: Pr
                     <span className="slot-name">{c.name}</span>
                   </>
                 ) : (
-                  <span className="slot-empty">Vazia</span>
+                  <span className="slot-empty">{t('select.emptySlot')}</span>
                 )}
               </li>
             );
           })}
         </ol>
         <button type="button" className="btn primary big" data-sfx="battle-start" disabled={selected.length !== TEAM_SIZE} onClick={() => onStart(selected)}>
-          Iniciar batalha
+          {t('select.start')}
         </button>
       </footer>
     </main>

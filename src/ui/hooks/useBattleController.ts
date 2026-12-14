@@ -2,9 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playSound } from '@/audio/sound';
 import { BattleManager, type BattleSnapshot, type PlanFailureReason, type SkillSnapshot } from '@/features/battle';
 import type { GameContent } from '@/features/gameData';
+import type { UnusableReason } from '@/features/skills';
 import type { GameBridge, PlaybackSpeed } from '@/game/bridge';
+import { t } from '@/i18n';
 import type { BattleEvent } from '@/shared/types';
-import { UNUSABLE_LABEL, formatEvent } from '../format';
+import { formatEvent, unusableLabel } from '../format';
 
 export interface LogEntry { id: number; text: string; round: number }
 
@@ -14,15 +16,10 @@ function loadSpeed(): PlaybackSpeed {
 }
 export interface Picking { actorId: string; skill: SkillSnapshot }
 
-const PLAN_ERRORS: Record<PlanFailureReason, string> = {
-  wrongPhase: 'Não é possível planejar agora.',
-  unknownCharacter: 'Personagem desconhecido.',
-  unknownSkill: 'Habilidade desconhecida.',
-  actorCannotAct: 'Este personagem não pode agir.',
-  skillUnavailable: 'Habilidade indisponível.',
-  targetRequired: 'Escolha um alvo.',
-  invalidTarget: 'Alvo inválido.',
-};
+function planErrorText(reason: PlanFailureReason, detail?: UnusableReason): string {
+  const message = t(`planError.${reason}`);
+  return detail ? t('planError.withDetail', { message, detail: unusableLabel(detail) }) : message;
+}
 
 /**
  * Liga o Game Core à interface: planejamento, resolução turno a turno e sincronização
@@ -97,7 +94,7 @@ export function useBattleController(content: GameContent, playerIds: string[], e
     (actorId: string, skillId: string, targetId?: string) => {
       const result = manager.planAction(actorId, skillId, targetId);
       playSound(result.ok ? 'ui-order' : 'ui-error'); // também cobre o clique no alvo em campo
-      setNotice(result.ok ? null : `${PLAN_ERRORS[result.reason]}${result.detail ? ` (${UNUSABLE_LABEL[result.detail]})` : ''}`);
+      setNotice(result.ok ? null : planErrorText(result.reason, result.detail));
       refresh();
     },
     [manager, refresh],

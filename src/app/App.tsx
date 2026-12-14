@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { playMusic } from '@/audio/sound';
 import { BattleManager } from '@/features/battle';
 import { GameDataError, loadDefaultGameContent, type GameContent } from '@/features/gameData';
@@ -18,6 +19,7 @@ function useContent(): { content?: GameContent; error?: string } {
 }
 
 export function App() {
+  const { t } = useTranslation();
   const { content, error } = useContent();
   const [screen, setScreen] = useState<Screen>({ name: 'select' });
   const [lastTeam, setLastTeam] = useState<string[]>([]);
@@ -28,7 +30,7 @@ export function App() {
   if (!content) {
     return (
       <main className="app">
-        <h1 className="brand small">Dados inválidos</h1>
+        <h1 className="brand small">{t('app.invalidData')}</h1>
         <pre className="error">{error}</pre>
       </main>
     );

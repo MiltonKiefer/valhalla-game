@@ -10,7 +10,7 @@ Crie `src/features/characters/data/characters/<id>.json`:
 {
   "id": "novo",
   "name": "Novo",
-  "description": "Texto mostrado na seleção.",
+  "description": "Text shown on the selection screen.",
   "class": "DAMAGE",
   "complexity": "Simple",
   "sortOrder": 7,
@@ -44,6 +44,18 @@ Efeitos disponíveis e parâmetros: [skills](../features/skills/skills.md). Para
 ## Status
 
 Crie `src/features/statuses/data/statuses/<id>.json` com `polarity`, `stacking` e `modifiers` (`stat`, `flag` ou `attacker`). Veja [statuses](../features/statuses/statuses.md).
+
+## Textos e tradução
+
+Nomes e descrições nos JSONs são escritos em **inglês**. A descrição em português de cada personagem, habilidade e Status novo entra em `src/i18n/locales/pt-BR.json`, pelo mesmo id:
+
+```json
+"content": { "skills": { "novo-basic": { "description": "Texto em português." } } }
+```
+
+- Use os mesmos números do texto em inglês; `npm test` compara os dois e acusa tradução faltando.
+- Um recurso próprio novo pede o nome em `resource.<id>`, no `en.json` e no `pt-BR.json`.
+- Regras de escrita e glossário: [Idiomas e tradução](../architecture/localization.md).
 
 ## Arte
 
