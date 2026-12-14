@@ -4,7 +4,7 @@
   "description": "Sora uses her ancient magic to create sacred shields, adding 12% ARMOR to herself and her allies for 2 turns.",
   "category": "SS",
   "targetType": "AllAllies",
-  "energyCost": 7,
+  "energyCost": 6,
   "energyGain": 0,
   "cooldown": 3,
   "executor": "effects",

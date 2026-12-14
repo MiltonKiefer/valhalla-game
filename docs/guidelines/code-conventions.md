@@ -15,7 +15,7 @@
 ## Comandos
 
 ```bash
-npm run dev        # jogo em http://localhost:5173
+npm run dev        # jogo em http://localhost:3000
 npm test           # testes do Game Core
 npm run typecheck  # checagem de tipos
 npm run build      # typecheck + build de produção

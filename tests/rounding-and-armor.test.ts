@@ -39,18 +39,19 @@ describe('dano inteiro', () => {
 
 describe('Armor aditiva', () => {
   it('penetração subtrai pontos e não deixa a Armor negativa', () => {
-    expect(effectiveArmor(0.15, 0.15)).toBe(0);
-    expect(effectiveArmor(0.06, 0.15)).toBe(0);
-    expect(effectiveArmor(0.4, 0.15)).toBeCloseTo(0.25);
+    expect(effectiveArmor(0.1, 0.1)).toBe(0);
+    expect(effectiveArmor(0.06, 0.1)).toBe(0);
+    expect(effectiveArmor(0.15, 0.1)).toBeCloseTo(0.05);
+    expect(effectiveArmor(0.4, 0.1)).toBeCloseTo(0.3);
   });
 
-  it("Cass marcada contra Kodiak ignora toda a armadura (15 - 15 = 0)", () => {
+  it("Cass marcada contra Kodiak reduz a armadura de 15% para 5% (15 - 10)", () => {
     const b = makeBattle(['cass', 'sora', 'jay'], ['kodiak', 'alexandre', 'jonathan-gold']);
     const cass = b.getCharacter('player:cass')!;
     cass.energy = 4;
     playRound(b, [['player:cass', 'cass-special', 'enemy:kodiak']]);
     const [hit] = eventsOfType(playRound(b, [['player:cass', 'cass-basic', 'enemy:kodiak']]), 'damage');
-    expect(hit.total).toBe(13); // 14 × 0.9 = 12.6 → 13, sem redução
+    expect(hit.total).toBe(13); // 14 × 1.0 × 0.95 = 13.3 → 13 (sem marca: 11.9 → 12)
   });
 
   it('penetração maior que a Armor não aumenta o dano além do bruto', () => {
@@ -60,7 +61,7 @@ describe('Armor aditiva', () => {
     cass.energy = 4;
     playRound(b, [['player:cass', 'cass-special', 'enemy:soft']]);
     const [hit] = eventsOfType(playRound(b, [['player:cass', 'cass-basic', 'enemy:soft']]), 'damage');
-    expect(hit.total).toBe(13);
+    expect(hit.total).toBe(14); // Armor 6% - 10% → 0: dano bruto (14 × 1.0)
   });
 
   it('buffs de Armor somam (Kodiak 15% + Squire 12% = 27%)', () => {

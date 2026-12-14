@@ -8,6 +8,7 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  server: { port: 3000 },
   build: { chunkSizeWarningLimit: 1500 },
   test: {
     environment: 'node',

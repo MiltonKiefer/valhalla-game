@@ -19,8 +19,8 @@ O buff protege desde a aplicação até o fim do turno da Sora duas rodadas depo
 | Momento | Marca |
 | --- | --- |
 | Rodada 1, turno da Cass | Aplicada, contador 2. |
-| Rodada 2, turno da Cass | Ataque marcado. No fim do turno, contador 1. |
-| Rodada 3, turno da Cass | Ataque marcado. No fim do turno, contador 0: removida. |
+| Rodada 2, turno da Cass | Turno marcado: os Ataques dela ao alvo são marcados. No fim do turno, contador 1. |
+| Rodada 3, turno da Cass | Turno marcado. No fim do turno, contador 0: removida. |
 | Rodada 4 | Sem marca. |
 
 **Stone Resistance (Kodiak):** duração `null`, o +4% nunca expira. Cada uso acumula outro +4%, porque Armor Boost é do tipo `stack`.
@@ -31,7 +31,7 @@ O buff protege desde a aplicação até o fim do turno da Sora duas rodadas depo
 
 Contar pelo aplicador vem do plano original: quem aplica controla o ritmo do próprio efeito. A regra dos aplicadores mortos foi decidida na implementação, para evitar Status eternos.
 
-**Fase 2 (fim do turno):** antes, o contador caía no **início** do turno do aplicador. Com isso, a Hunter's Mark de duração 2 expirava antes do segundo ataque da Cass e rendia um único ataque marcado. A regra passou a contar no **final** do turno, para que uma duração N signifique N turnos completos do aplicador. Ela vale para qualquer Status com duração.
+**Fase 2 (fim do turno):** antes, o contador caía no **início** do turno do aplicador. Com isso, a Hunter's Mark de duração 2 expirava antes do segundo turno da Cass e rendia um único turno marcado. A regra passou a contar no **final** do turno, para que uma duração N signifique N turnos completos do aplicador. Ela vale para qualquer Status com duração.
 
 ## Implementação
 
@@ -40,4 +40,4 @@ Contar pelo aplicador vem do plano original: quem aplica controla o ritmo do pr�
 
 ## Validado por
 
-- [tests/status-death-targets.test.ts](../../tests/status-death-targets.test.ts): "duração de Status", incluindo "expira no FINAL do turno do aplicador: Hunter's Mark (2) rende dois ataques marcados".
+- [tests/status-death-targets.test.ts](../../tests/status-death-targets.test.ts): "duração de Status", incluindo "expira no FINAL do turno do aplicador: Hunter's Mark (2) vale por dois turnos marcados".

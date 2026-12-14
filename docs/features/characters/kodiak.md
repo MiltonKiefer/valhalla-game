@@ -18,9 +18,9 @@ Causa 90% do Power em um inimigo.
 
 | Alvo | Custo | Ganho | Recarga | Limite |
 | --- | --- | --- | --- | --- |
-| Ele mesmo | 4 | +1 | 1 | 5 usos por batalha |
+| Ele mesmo | 3 | +1 | 1 | 5 usos por batalha |
 
-Aplica **Armor Boost +4% permanente** (sem duração) no próprio Kodiak. Cada uso acumula outro +4%. Como devolve 1 de Energy, o custo real é 3.
+Aplica **Armor Boost +4% permanente** (sem duração) no próprio Kodiak. Cada uso acumula outro +4%. Como devolve 1 de Energy, o custo real é 2. São necessárias 3 BS (+1 cada) para a primeira SS; com a Energy exata, ele termina o uso com 1.
 
 ## Exemplos
 

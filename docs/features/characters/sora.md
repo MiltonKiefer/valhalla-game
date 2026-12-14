@@ -18,7 +18,7 @@ Causa 100% do Power em um inimigo.
 
 | Alvo | Custo | Ganho | Recarga |
 | --- | --- | --- | --- |
-| Todos os aliados, incluindo ela | 7 | 0 | 3 |
+| Todos os aliados, incluindo ela | 6 | 0 | 3 |
 
 Aplica **Armor Boost +12%** em toda a equipe viva, com duração 2 contada nos turnos da Sora. O buff vale desde a aplicação até o fim do turno da Sora duas rodadas depois (veja [Duração de Status](../../game-rules/status-duration.md)). Vários Armor Boost se somam.
 
@@ -27,7 +27,7 @@ Aplica **Armor Boost +12%** em toda a equipe viva, com duração 2 contada nos t
 - Sacred Weapon: 16 de dano em alvo com 0%; 14 em Kodiak (16 × 0,85 = 13,6).
 - Squire of Solamnia deixa a equipe com: Sora 24%, Kodiak 27%, Jay 12%.
 - Reckless Attack (Alexandre, 17) na Sora: 15 sem o buff (14,96), 13 com o buff (12,92).
-- São necessárias 4 BS para juntar os 7 de Energy da SS.
+- São necessárias 3 BS para juntar os 6 de Energy da SS.
 
 ## Implementação
 

@@ -26,6 +26,7 @@ Esta pasta descreve as regras, as mecânicas e a arquitetura **como estão imple
 
 **Regras do jogo**
 - [Arredondamento](game-rules/rounding.md)
+- [Ataques e Acertos](game-rules/attacks-and-hits.md)
 - [Dano e Armor](game-rules/damage-and-armor.md)
 - [Energy](game-rules/energy.md)
 - [Speed e ordem de turno](game-rules/speed-and-turn-order.md)

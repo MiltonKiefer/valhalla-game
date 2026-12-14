@@ -1,5 +1,6 @@
-import type { BattleSnapshot } from '@/features/battle';
-import type { BattleEvent } from '@/shared/types';
+import type { BattleSnapshot } from "@/features/battle";
+import type { BattleEvent } from "@/shared/types";
+import type { SafeArea } from "./rendering/layout";
 
 export type PlaybackSpeed = 1 | 2;
 
@@ -10,6 +11,7 @@ export interface BattleRenderer {
   playEvents(events: BattleEvent[], after: BattleSnapshot): Promise<void>;
   highlight(characterIds: string[]): void;
   setPlaybackSpeed(speed: PlaybackSpeed): void;
+  setSafeArea(safe: SafeArea): void;
 }
 
 /**
@@ -21,11 +23,13 @@ export class GameBridge {
   private latest?: BattleSnapshot;
   private highlighted: string[] = [];
   private speed: PlaybackSpeed = 1;
+  private safeArea?: SafeArea;
   private clickListener?: (characterId: string) => void;
 
   attach(renderer: BattleRenderer): void {
     this.renderer = renderer;
     renderer.setPlaybackSpeed(this.speed);
+    if (this.safeArea) renderer.setSafeArea(this.safeArea);
     if (this.latest) renderer.sync(this.latest);
     renderer.highlight(this.highlighted);
   }
@@ -36,7 +40,10 @@ export class GameBridge {
     this.latest = snapshot;
     this.renderer?.sync(snapshot);
   }
-  async playEvents(events: BattleEvent[], after: BattleSnapshot): Promise<void> {
+  async playEvents(
+    events: BattleEvent[],
+    after: BattleSnapshot,
+  ): Promise<void> {
     this.latest = after;
     if (this.renderer) await this.renderer.playEvents(events, after);
   }
@@ -48,6 +55,16 @@ export class GameBridge {
     this.speed = speed;
     this.renderer?.setPlaybackSpeed(speed);
   }
-  onCharacterClick(listener: ((characterId: string) => void) | undefined): void { this.clickListener = listener; }
-  emitCharacterClick(characterId: string): void { this.clickListener?.(characterId); }
+  setSafeArea(safe: SafeArea): void {
+    this.safeArea = safe;
+    this.renderer?.setSafeArea(safe);
+  }
+  onCharacterClick(
+    listener: ((characterId: string) => void) | undefined,
+  ): void {
+    this.clickListener = listener;
+  }
+  emitCharacterClick(characterId: string): void {
+    this.clickListener?.(characterId);
+  }
 }

@@ -9,7 +9,7 @@ Guia para trabalhar neste repositório: regras do projeto, onde procurar e os fl
 **O jogo tem som:** música de fundo na seleção e na batalha e efeitos nos menus, na escolha de personagens e no combate. Os arquivos são encontrados pelo nome (`music-battle`, `hit-<habilidade>`...), gerados por script ou adicionados de fora. Leve isso em conta em qualquer tela, botão, evento, personagem ou habilidade nova.
 
 ```bash
-npm run dev        # jogo em http://localhost:5173
+npm run dev        # jogo em http://localhost:3000
 npm test           # testes do Game Core (Vitest)
 npm run typecheck  # checagem de tipos
 npm run build      # typecheck + build de produção
@@ -28,6 +28,7 @@ npm run sounds     # recria as músicas e os efeitos sintetizados
 6. **Aleatoriedade só pelo `Rng` injetado.** Nunca use `Math.random()` no Core.
 7. **Toda mudança de regra vem com teste e documento.** Teste em `tests/`, documento em `docs/`. Os documentos descrevem o que o código faz hoje; se divergirem, corrija o documento junto com o código.
 8. **Não quebre o contrato de eventos sem atualizar quem consome.** Os `BattleEvent` são lidos pelo registro (`src/ui/format.ts`) e pela cena (`src/game/scenes/BattleScene.ts`).
+9. **Comentários curtos e diretos, de no máximo 2 a 3 linhas.** Só passe disso quando um módulo do código precisar mesmo de uma explicação melhor.
 
 ## Onde olhar
 
@@ -37,6 +38,7 @@ npm run sounds     # recria as músicas e os efeitos sintetizados
 | --- | --- |
 | Visão geral e índice | `docs/README.md` |
 | Uma regra de combate (dano, Energy, turnos, cooldown, Status, alvos, morte) | `docs/game-rules/<regra>.md` |
+| O que é Ataque e Acerto, e em qual nível cada mecânica age | `docs/game-rules/attacks-and-hits.md` |
 | Como funciona uma feature | `docs/features/<pasta>/`, com o mesmo nome de `src/features/<pasta>` |
 | Atributos e habilidades de um personagem | `docs/features/characters/<id>.md` e as tabelas de `characters.md` |
 | Camadas, pastas e fluxo de dados | `docs/architecture/overview.md` |
@@ -56,8 +58,9 @@ npm run sounds     # recria as músicas e os efeitos sintetizados
 | Personagem: estado, HP, Energy, cooldowns | `src/features/characters/domain/Character.ts` |
 | Fórmula de dano e Armor | `src/features/characters/domain/damage.ts` |
 | Executar uma habilidade (custo, efeitos, ganho) | `src/features/skills/domain/SkillExecutor.ts` |
+| Energy por foco (a partir do 2º Ataque que fere o alvo na rodada, com teto) | `src/features/battle/domain/FocusTracker.ts` e `Battle.executePlanned` |
 | Efeitos (dano, cura, Status, Energy, recursos) | `src/features/skills/domain/effects.ts` |
-| Disponibilidade de habilidade | `src/features/skills/domain/Skill.ts` (`canUse`) |
+| Disponibilidade de habilidade e se ela é um Ataque | `src/features/skills/domain/Skill.ts` (`canUse`, `isAttack`) |
 | Alvos | `src/features/skills/domain/targeting.ts` |
 | Status: aplicar, expirar, morte | `src/features/statuses/domain/StatusManager.ts` |
 | Bot | `src/features/bot/domain/BotPlayer.ts` |
