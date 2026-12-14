@@ -3,6 +3,7 @@ import type { BattleSnapshot, CharacterSnapshot } from '@/features/battle';
 import type { BattleEvent } from '@/shared/types';
 import { listBattleArt } from '@/assets/characterArt';
 import { playSound, stopMusic } from '@/audio/sound';
+import { t } from '@/i18n';
 import type { BattleRenderer, GameBridge, PlaybackSpeed } from '../bridge';
 import { CharacterView, slanted, type Timing } from '../objects/CharacterView';
 import { computeFieldLayout, type FieldLayout, type SafeArea } from '../rendering/layout';
@@ -120,12 +121,12 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
         return;
       case 'turnSkipped':
         playSound('skip');
-        this.views.get(event.actorId)?.floatText(event.reason === 'stunned' ? 'Atordoado' : 'Sem ação', COLORS.infoText, { size: 24 });
+        this.views.get(event.actorId)?.floatText(t(`field.${event.reason}`), COLORS.infoText, { size: 24 });
         await this.wait(BEAT.skipped);
         return;
       case 'actionCancelled':
         playSound('skip');
-        this.views.get(event.actorId)?.floatText('Cancelado', COLORS.infoText, { size: 24 });
+        this.views.get(event.actorId)?.floatText(t('field.cancelled'), COLORS.infoText, { size: 24 });
         await this.wait(BEAT.skipped);
         return;
       case 'skillUsed': {
@@ -178,11 +179,11 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
         // A energia do próprio ator aparece na barra; drenos em outros personagens e o ganho por foco ganham destaque.
         if (event.reason === 'focus') {
           playSound('energy-gain');
-          this.views.get(event.characterId)?.floatText(`+${event.delta} Energy`, COLORS.healText, { size: 22, offsetY: 30 });
+          this.views.get(event.characterId)?.floatText(t('field.energyChange', { delta: `+${event.delta}` }), COLORS.healText, { size: 22, offsetY: 30 });
           await this.wait(BEAT.energyGain);
         } else if (event.delta < 0 && event.characterId !== this.actorId) {
           playSound('energy-drain');
-          this.views.get(event.characterId)?.floatText(`${event.delta} Energy`, COLORS.infoText, { size: 22, offsetY: 30 });
+          this.views.get(event.characterId)?.floatText(t('field.energyChange', { delta: String(event.delta) }), COLORS.infoText, { size: 22, offsetY: 30 });
           await this.wait(BEAT.energyDrain);
         }
         return;
@@ -193,7 +194,7 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
         return;
       case 'statusExpired':
         playSound('status-expired');
-        this.views.get(event.characterId)?.floatText(`${names[`status:${event.statusId}`] ?? event.statusId} terminou`, '#9aa3ba', { size: 18 });
+        this.views.get(event.characterId)?.floatText(t('field.statusEnded', { status: names[`status:${event.statusId}`] ?? event.statusId }), '#9aa3ba', { size: 18 });
         await this.wait(BEAT.statusExpired);
         return;
       case 'characterDied': {

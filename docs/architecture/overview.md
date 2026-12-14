@@ -15,8 +15,9 @@ React (telas, HUD) ────────────────────�
 | Camada | Pasta | Responsabilidade | Pode importar |
 | --- | --- | --- | --- |
 | Game Core | `src/features/` | Regras, estado da batalha, dados | `src/shared/` |
-| Interface | `src/ui/`, `src/app/` | Telas, HUD, comandos do jogador | Game Core, `GameBridge`, arte, som |
-| Campo | `src/game/` | Desenhar o estado e animar eventos | Tipos do Game Core, arte, som |
+| Interface | `src/ui/`, `src/app/` | Telas, HUD, comandos do jogador | Game Core, `GameBridge`, arte, som, textos |
+| Campo | `src/game/` | Desenhar o estado e animar eventos | Tipos do Game Core, arte, som, textos |
+| Textos | `src/i18n/` | Inglês e português, e o idioma escolhido | — |
 | Som | `src/audio/` | Tocar música e efeitos e guardar as opções de mudo | Arquivos de `src/assets/` |
 | Arte e sons | `src/assets/` | Imagens dos personagens, músicas e efeitos | — |
 
@@ -38,11 +39,12 @@ src/
 │   ├── components/             placas, menu de comando, ordem, registro...
 │   ├── hooks/                  useBattleController.ts, useSafeArea.ts (mede o HUD para o campo)
 │   └── styles.css              tokens visuais da interface
+├── i18n/                       index.ts, content.ts e locales/ (en, pt-BR)
 ├── audio/                      sound.ts (música e efeitos) e uiSounds.ts (botões)
 ├── assets/                     characterArt.ts + characters/<id>/, soundFiles.ts + sounds/
 └── shared/                     tipos de evento, constantes, Rng, arredondamento
 scripts/                        generate-sounds.mjs (`npm run sounds`)
-tests/                          Vitest, só Game Core
+tests/                          Vitest: Game Core e traduções
 docs/                           esta documentação
 ```
 
@@ -57,6 +59,7 @@ docs/                           esta documentação
 
 - **Núcleo independente:** nenhum arquivo em `src/features/` importa React ou Phaser. Isso permite testar todas as regras sem abrir o jogo.
 - **Eventos em vez de chamadas visuais:** o núcleo descreve o que aconteceu (`damage`, `statusApplied`...). A cena decide como mostrar, então mudar uma animação nunca exige mudar testes de regra.
+- **Textos fora do núcleo:** o núcleo entrega ids e códigos, e a interface e o campo os transformam em frases com `src/i18n/`. Veja [Idiomas e tradução](localization.md).
 - **Aleatoriedade injetável (`Rng`):** testes usam sementes fixas.
 - **Arte e som fora do núcleo:** `src/assets/` e `src/audio/` só são usados pela interface e pelo Phaser. Há um único player de áudio para os dois.
 

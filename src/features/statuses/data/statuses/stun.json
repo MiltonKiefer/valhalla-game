@@ -1,7 +1,7 @@
 {
   "id": "stun",
   "name": "Stun",
-  "description": "O personagem perde as ações dos turnos em que estiver atordoado.",
+  "description": "The character loses their actions on any turn spent stunned.",
   "polarity": "negative",
   "stacking": "refresh",
   "modifiers": [{ "type": "flag", "flag": "stun" }]

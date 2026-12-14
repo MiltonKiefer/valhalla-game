@@ -1,0 +1,217 @@
+{
+  "app": {
+    "invalidData": "Dados inválidos"
+  },
+  "common": {
+    "yourTeam": "Sua equipe"
+  },
+  "language": {
+    "group": "Idioma"
+  },
+  "sound": {
+    "group": "Som",
+    "musicOn": "Música ligada",
+    "musicOff": "Música desligada",
+    "effectsOn": "Efeitos ligados",
+    "effectsOff": "Efeitos desligados"
+  },
+  "stat": {
+    "hp": "HP",
+    "energy": "Energia",
+    "power": "Poder",
+    "armor": "Armadura",
+    "speed": "Velocidade"
+  },
+  "class": {
+    "TANK": "TANQUE",
+    "DAMAGE": "DANO",
+    "SUPPORT": "SUPORTE",
+    "HYBRID": "HÍBRIDO"
+  },
+  "complexity": {
+    "Simple": "Simples",
+    "Regular": "Regular",
+    "Complex": "Complexo"
+  },
+  "resource": {
+    "rage": "Fúria"
+  },
+  "select": {
+    "intro": "Escolha {{size}} guerreiros.",
+    "roster": "Personagens",
+    "position": "Posição {{position}}",
+    "removeFromPosition": "Remover da posição {{position}}",
+    "teamFull": "Equipe completa",
+    "pick": "Escolher {{name}}",
+    "emptySlot": "Vazia",
+    "start": "Iniciar batalha"
+  },
+  "battle": {
+    "round": "Rodada {{round}}",
+    "finished": "Batalha encerrada",
+    "resolving": "Resolvendo a rodada",
+    "giveOrders": "Dê ordens: {{names}}",
+    "ready": "Equipe pronta",
+    "speed": "Velocidade das animações",
+    "log": "Registro",
+    "leave": "Sair da batalha",
+    "field": "Campo de batalha",
+    "turnOrder": "Ordem de ação da rodada",
+    "speedRoll": "Velocidade {{value}}",
+    "idleFinished": "A batalha terminou.",
+    "idleBusy": "Acompanhe a rodada no campo.",
+    "idlePlanned": "Todos os personagens já têm ordens. Resolva a rodada.",
+    "autoPlan": "Planejar o restante",
+    "resolve": "Preparar!"
+  },
+  "command": {
+    "label": "Comando",
+    "labelFor": "Comando de {{name}}",
+    "stunned": "Atordoamento: perde este turno.",
+    "cost": "Custo {{cost}}",
+    "energyGain": "+{{amount}} de Energia",
+    "cooldown": "Recarga {{turns}}",
+    "usesLeft_one": "{{count}} uso",
+    "usesLeft_other": "{{count}} usos",
+    "targetOf": "Alvo de {{skill}}",
+    "chooseTarget": "Escolha o alvo de {{skill}}, aqui ou no campo",
+    "cancel": "Cancelar",
+    "planTarget": "{{skill}} em {{target}}",
+    "planAllAllies": "{{skill}} em toda a equipe",
+    "planAllEnemies": "{{skill}} em todos os inimigos",
+    "planSelf": "{{skill}} para si",
+    "undo": "Desfazer"
+  },
+  "plate": {
+    "defeated": "Fora de combate",
+    "stunned": "Atordoamento",
+    "waiting": "Aguardando ordem",
+    "statusTooltip": "{{description}} Aplicado por {{source}}."
+  },
+  "unusable": {
+    "dead": "Fora de combate",
+    "stunned": "Atordoamento",
+    "notEnoughEnergy": "Energia insuficiente",
+    "onCooldown": "Em recarga",
+    "onCooldownTurns": "Em recarga ({{turns}})",
+    "useLimitReached": "Limite de usos atingido"
+  },
+  "planError": {
+    "wrongPhase": "Não é possível planejar agora.",
+    "unknownCharacter": "Personagem desconhecido.",
+    "unknownSkill": "Habilidade desconhecida.",
+    "actorCannotAct": "Este personagem não pode agir.",
+    "skillUnavailable": "Habilidade indisponível.",
+    "targetRequired": "Escolha um alvo.",
+    "invalidTarget": "Alvo inválido.",
+    "withDetail": "{{message}} ({{detail}})"
+  },
+  "log": {
+    "label": "Registro da batalha",
+    "title": "Registro",
+    "close": "Fechar",
+    "roundStarted": "Rodada {{round}}. Ordem: {{order}}.",
+    "skippedStunned": "{{name}} perde o turno por atordoamento.",
+    "skippedNoAction": "{{name}} não tinha ação planejada.",
+    "cancelledActorDied": "A ação de {{name}} foi cancelada: {{name}} caiu.",
+    "cancelledTargetInvalid": "A ação de {{name}} foi cancelada: o alvo já tinha caído.",
+    "cancelledSkillUnavailable": "A ação de {{name}} foi cancelada: habilidade indisponível.",
+    "skillUsed": "{{name}} usa {{skill}}.",
+    "damage": "{{name}} sofre {{total}} de dano.",
+    "damageHits": "{{name}} sofre {{total}} de dano ({{hits}}).",
+    "heal": "{{name}} recupera {{amount}} HP.",
+    "focusEnergy": "{{name}} ganha {{amount}} de Energia por ser alvo de foco.",
+    "statusApplied": "{{name}} recebe {{status}}.",
+    "statusExpired": "{{status}} termina em {{name}}.",
+    "died": "{{name}} caiu!",
+    "victory": "Vitória! A equipe inimiga foi derrotada.",
+    "defeat": "Derrota. Sua equipe foi derrotada."
+  },
+  "field": {
+    "stunned": "Atordoamento",
+    "noAction": "Sem ação",
+    "cancelled": "Ação cancelada",
+    "energyChange": "{{delta}} de Energia",
+    "statusEnded": "{{status}} terminou"
+  },
+  "result": {
+    "victory": "Vitória",
+    "defeat": "Derrota",
+    "victoryText": "A equipe inimiga caiu. Valhalla espera por vocês.",
+    "defeatText": "Todos os seus personagens caíram.",
+    "rematch": "Jogar de novo",
+    "changeTeam": "Trocar equipe"
+  },
+  "content": {
+    "characters": {
+      "alexandre": {
+        "description": "Um Lutador movido a pura Força Física e Fúria. Alexandre empunha uma Espada Grande capaz de armazenar sua Fúria para aumentar o Dano, tornando-o uma força imparável."
+      },
+      "cass": {
+        "description": "Uma Caçadora solitária e sábia, que luta por si enquanto se concentra em um único alvo. Suas habilidades de emboscada são incríveis e sua mira é extremamente precisa. Você nunca vai saber o que te atingiu."
+      },
+      "jay": {
+        "description": "Um jovem Feiticeiro que manipula Raios e Energia a seu favor. Sua natureza elétrica faz dele um alvo difícil de acertar e uma verdadeira ameaça quando está com a carga completa."
+      },
+      "jonathan-gold": {
+        "description": "Um Pistoleiro preciso e ágil, capaz de disparar uma chuva de balas nos inimigos. Suas armas foram forjadas em Ouro e suas balas, feitas de Prata. Não há alvo que ele não acerte."
+      },
+      "kodiak": {
+        "description": "Um Golias forte e resistente como um Urso, capaz de suportar muita dor em batalha. Sua pele dura ajuda na própria defesa e no ataque aos inimigos."
+      },
+      "sora": {
+        "description": "Uma Guerreira simples e equilibrada, com muita experiência em combate. Sora consegue atacar, defender e auxiliar a equipe com suas habilidades, mantendo-se em combate por mais tempo que os demais."
+      }
+    },
+    "skills": {
+      "alexandre-basic": {
+        "description": "Empunhando sua Espada Grande, Alexandre golpeia o inimigo de forma imprudente, causando 100% do PODER de dano. Alexandre ganha 1 de FÚRIA (máx. 6)."
+      },
+      "alexandre-special": {
+        "description": "Alexandre é consumido por uma onda furiosa de Ira e golpeia o inimigo, causando 120% do PODER de dano + 10% por FÚRIA acumulada. Gasta toda a FÚRIA."
+      },
+      "cass-basic": {
+        "description": "Cass dispara uma flecha precisa em um único oponente, causando 100% do PODER de dano."
+      },
+      "cass-special": {
+        "description": "Cass marca um oponente por 2 turnos. Enquanto a marca durar, ela penetra 10% da ARMADURA do alvo e rouba como vida 50% do dano que causa nele."
+      },
+      "jay-basic": {
+        "description": "Jay produz energia elétrica e dá um choque no oponente. O alvo sofre 85% do PODER de dano e perde 1 de ENERGIA."
+      },
+      "jay-special": {
+        "description": "Jay descarrega sua energia elétrica em todos os inimigos. Causa 80% do PODER de dano + 1 por ponto de ENERGIA que restar depois de pagar o custo."
+      },
+      "jonathan-basic": {
+        "description": "Com suas Pistolas Douradas, Jonathan dispara 6 balas em um único alvo. Cada bala causa 50% do PODER de dano."
+      },
+      "jonathan-special": {
+        "description": "Saca seu Rifle automático, Godslayer, e descarrega o pente em todos os inimigos. Dispara 5 balas em cada inimigo, causando 30% do PODER de dano por bala."
+      },
+      "kodiak-basic": {
+        "description": "Com seu Machado de Batalha e sua força de urso, Kodiak ataca o inimigo, causando 90% do PODER de dano."
+      },
+      "kodiak-special": {
+        "description": "Endurece ainda mais sua pele já extremamente dura, ganhando +4% de ARMADURA permanentemente (limite de 5 usos)."
+      },
+      "sora-basic": {
+        "description": "Com sua espada sagrada, Sora golpeia o inimigo, causando 100% do PODER de dano."
+      },
+      "sora-special": {
+        "description": "Sora usa sua magia antiga para criar escudos sagrados, concedendo 12% de ARMADURA a si e aos aliados por 2 turnos."
+      }
+    },
+    "statuses": {
+      "armor-boost": {
+        "description": "Aumenta a ARMADURA pela intensidade aplicada."
+      },
+      "death": { "description": "O personagem caiu e não pode agir." },
+      "hunters-mark": {
+        "description": "Quem aplicou a marca penetra 10 pontos percentuais da ARMADURA do alvo (sem deixá-la negativa) e rouba 50% do dano causado."
+      },
+      "stun": {
+        "description": "O personagem perde as ações dos turnos em que durar o atordoamento."
+      }
+    }
+  }
+}

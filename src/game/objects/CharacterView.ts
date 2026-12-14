@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import type { CharacterSnapshot } from '@/features/battle';
+import { resourceName } from '@/i18n/content';
 import { bodyColorFor, CLASS_COLORS, COLORS, FONT_BODY, FONT_DISPLAY, TEAM_COLORS, TOKENS } from '../rendering/palette';
 
 const BAR_W = 68;
@@ -111,7 +112,7 @@ export class CharacterView extends Phaser.GameObjects.Container {
     this.maxHp = s.maxHp;
     this.setHp(s.hp, animate);
     this.tweenRatio('energyRatio', s.maxEnergy > 0 ? s.energy / s.maxEnergy : 0, animate);
-    const resources = s.resources.map((r) => `${r.name.toUpperCase()} ${r.value}/${r.max}`).join('  ');
+    const resources = s.resources.map((r) => `${resourceName(r.name).toUpperCase()} ${r.value}/${r.max}`).join('  ');
     this.statusLabel.setText(
       [resources, ...s.statuses.map((st) => (st.remaining === null ? st.name : `${st.name} ${st.remaining}`))].filter(Boolean).join('\n'),
     );

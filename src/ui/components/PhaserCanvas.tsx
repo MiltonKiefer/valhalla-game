@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { GameBridge } from '@/game/bridge';
 
 /** Garante que o Phaser desenhe textos já com as fontes do jogo. */
@@ -14,6 +15,7 @@ async function loadFonts(): Promise<void> {
 
 /** Monta o Phaser dentro de um div. O código do Phaser é carregado sob demanda. */
 export function PhaserCanvas({ bridge }: { bridge: GameBridge }) {
+  const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,5 +31,5 @@ export function PhaserCanvas({ bridge }: { bridge: GameBridge }) {
     };
   }, [bridge]);
 
-  return <div className="stage" ref={ref} role="img" aria-label="Campo de batalha" />;
+  return <div className="stage" ref={ref} role="img" aria-label={t('battle.field')} />;
 }
