@@ -32,7 +32,8 @@ export function formatEvent(event: BattleEvent, names: EventNames): string | nul
       return t('log.skillUsed', { name: names.character(event.actorId), skill: names.skill(event.skillId) });
     case 'damage': {
       const values = { name: names.character(event.targetId), total: event.total };
-      return event.hits.length > 1 ? t('log.damageHits', { ...values, hits: event.hits.join(' + ') }) : t('log.damage', values);
+      // Provisório até a Etapa 4: Acertos desviados aparecem como 0.
+      return event.hits.length > 1 ? t('log.damageHits', { ...values, hits: event.hits.map((hit) => hit.damage).join(' + ') }) : t('log.damage', values);
     }
     case 'heal':
       return t('log.heal', { name: names.character(event.targetId), amount: event.amount });

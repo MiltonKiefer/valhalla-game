@@ -37,12 +37,14 @@ export class Battle {
   readonly statuses: StatusManager;
   private readonly turns: TurnManager;
   private readonly focus = new FocusTracker();
+  private readonly rng: Rng;
 
   constructor(
     readonly teams: BattleTeams,
     readonly content: GameContent,
     rng: Rng,
   ) {
+    this.rng = rng;
     this.turns = new TurnManager(rng);
     this.statuses = new StatusManager((id) => content.statuses.get(id));
   }
@@ -188,7 +190,7 @@ export class Battle {
       return undefined;
     }
     if (!skill.isAttack) {
-      executeSkill(skill, { user: actor, targets, round: this.round, statusManager: this.statuses, emit });
+      executeSkill(skill, { user: actor, targets, round: this.round, statusManager: this.statuses, rng: this.rng, emit });
       return skill.id;
     }
 
@@ -198,7 +200,7 @@ export class Battle {
       emit(event);
       if (event.type === 'damage' && event.sourceId === actor.instanceId && event.total > 0) wounded.add(event.targetId);
     };
-    executeSkill(skill, { user: actor, targets, round: this.round, statusManager: this.statuses, emit: trackedEmit });
+    executeSkill(skill, { user: actor, targets, round: this.round, statusManager: this.statuses, rng: this.rng, emit: trackedEmit });
     this.grantFocusEnergy(wounded, emit);
     return skill.id;
   }

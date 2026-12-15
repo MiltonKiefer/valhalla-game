@@ -149,7 +149,8 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
         // Cada Acerto aparece separado, em sequência, para que Ataques de vários Acertos sejam legíveis.
         const many = event.hits.length > 1;
         for (let i = 0; i < event.hits.length; i++) {
-          target.floatText(`${event.hits[i]}`, COLORS.damageText, {
+          // Provisório até a Etapa 4 (animação de desvio e Parry): desvio aparece como 0.
+          target.floatText(`${event.hits[i].damage}`, COLORS.damageText, {
             size: many ? 26 : 40,
             stroke: COLORS.damageStroke,
             offsetX: many ? ((i % 3) - 1) * 26 : 0,

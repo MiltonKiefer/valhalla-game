@@ -4,4 +4,4 @@ export function opposingTeam(teamId: TeamId): TeamId {
   return teamId === 'player' ? 'enemy' : 'player';
 }
 
-export type { BattleEvent, TurnOrderEntry } from './BattleEvent';
+export type { BattleEvent, HitOutcome, HitResult, TurnOrderEntry } from './BattleEvent';
