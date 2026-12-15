@@ -6,8 +6,6 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Damage | Regular | 85 | 8 | 10 | 9% | 12% | 8,2–10,2 |
 
-> **Em transição (Esquiva):** Evasion e Speed já são os valores definidos para a Esquiva. Até a etapa de Model, o JSON ainda usa a Speed 17,8–20,7 e não tem Evasion. Veja [Personagens](characters.md#hp-efetivo).
-
 ## BS: Golden Pistols
 
 | Alvo | Custo | Ganho | Recarga |

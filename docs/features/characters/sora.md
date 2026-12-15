@@ -6,8 +6,6 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Hybrid | Simple | 100 | 10 | 16 | 12% | 10% | 6,0–8,5 |
 
-> **Em transição (Esquiva):** Evasion e Speed já são os valores definidos para a Esquiva. Até a etapa de Model, o JSON ainda usa a Speed 15,0–18,0 e não tem Evasion. Veja [Personagens](characters.md#hp-efetivo).
-
 ## BS: Sacred Weapon
 
 | Alvo | Custo | Ganho | Recarga |

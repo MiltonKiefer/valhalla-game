@@ -1,4 +1,4 @@
-export type StatName = 'power' | 'armor' | 'speed';
+export type StatName = 'power' | 'armor' | 'speed' | 'evasion';
 export type StatusPolarity = 'positive' | 'negative';
 export type StatusStacking = 'stack' | 'refresh';
 export type StatusFlag = 'stun' | 'dead';

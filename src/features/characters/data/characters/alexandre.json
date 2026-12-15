@@ -10,7 +10,8 @@
     "energy": 6,
     "power": 17,
     "armor": 0.12,
-    "speed": { "min": 15.1, "max": 19.5 }
+    "evasion": 6,
+    "speed": { "min": 6.3, "max": 9.5 }
   },
   "skills": ["alexandre-basic", "alexandre-special"],
   "resources": { "rage": { "max": 6 } }

@@ -1,5 +1,6 @@
 import { EFFECT_TYPES, getSkillEffects, isKnownExecutor, type SkillDefinition } from '@/features/skills';
 import { DEATH_STATUS_ID } from '@/features/statuses';
+import { EVASION_MAX, EVASION_MIN } from '@/features/characters';
 
 export interface RawGameData {
   characters: unknown[];
@@ -13,7 +14,7 @@ const CATEGORIES = ['BS', 'SS'];
 const TARGET_TYPES = ['SingleAlly', 'SingleEnemy', 'AllAllies', 'AllEnemies', 'Self'];
 const POLARITIES = ['positive', 'negative'];
 const STACKINGS = ['stack', 'refresh'];
-const STAT_NAMES = ['power', 'armor', 'speed'];
+const STAT_NAMES = ['power', 'armor', 'speed', 'evasion'];
 const FLAGS = ['stun', 'dead'];
 
 type Obj = Record<string, unknown>;
@@ -127,6 +128,9 @@ function validateCharacter(c: Obj, label: string, err: (m: string) => void): voi
     if (isNum(stats[field]) && !Number.isInteger(stats[field])) err(`${label}: stats.${field} must be an integer`);
   }
   if (!isNum(stats.armor) || stats.armor < 0 || stats.armor > 1) err(`${label}: stats.armor must be a fraction between 0 and 1`);
+  if (!isNum(stats.evasion) || !Number.isInteger(stats.evasion) || stats.evasion < EVASION_MIN || stats.evasion > EVASION_MAX) {
+    err(`${label}: stats.evasion must be an integer between ${EVASION_MIN} and ${EVASION_MAX}`);
+  }
   const speed = stats.speed;
   if (!isObj(speed) || !isNum(speed.min) || !isNum(speed.max) || speed.min > speed.max) err(`${label}: stats.speed needs min <= max`);
 }

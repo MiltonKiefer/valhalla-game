@@ -12,11 +12,11 @@ export const testSkills: SkillDefinition[] = [
   { id: 'test-special', name: 'Big Hit', description: '', category: 'SS', targetType: 'SingleEnemy', energyCost: 2, energyGain: 0, cooldown: 1, executor: 'damage', parameters: { powerMultiplier: 2 } },
 ];
 
-/** Personagem de teste com valores fixos (Speed sem variação). */
+/** Personagem de teste com valores fixos (Speed sem variação, Evasion 0). */
 export function fixture(id: string, overrides: Partial<CharacterConfig['stats']> = {}): CharacterConfig {
   return {
     id, name: id, description: '', class: 'DAMAGE', complexity: 'Simple',
-    stats: { hp: 100, energy: 10, power: 10, armor: 0, speed: { min: 10, max: 10 }, ...overrides },
+    stats: { hp: 100, energy: 10, power: 10, armor: 0, evasion: 0, speed: { min: 10, max: 10 }, ...overrides },
     skills: ['test-basic', 'test-special'],
   };
 }

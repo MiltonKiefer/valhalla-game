@@ -6,8 +6,6 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Damage | Regular | 65 | 12 | 16 | 0% | 18% | 8,5–10,9 |
 
-> **Em transição (Esquiva):** Evasion e Speed já são os valores definidos para a Esquiva. Até a etapa de Model, o JSON ainda usa a Speed 18,2–21,5 e não tem Evasion. Veja [Personagens](characters.md#hp-efetivo).
-
 ## BS: Shocking Grasp
 
 | Alvo | Custo | Ganho | Recarga |

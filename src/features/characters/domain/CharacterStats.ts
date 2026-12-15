@@ -1,17 +1,21 @@
-export type CharacterClass = 'TANK' | 'DAMAGE' | 'SUPPORT' | 'HYBRID';
-export type Complexity = 'Simple' | 'Regular' | 'Complex';
+export type CharacterClass = "TANK" | "DAMAGE" | "SUPPORT" | "HYBRID";
+export type Complexity = "Simple" | "Regular" | "Complex";
 
 export interface SpeedRange {
   min: number;
   max: number;
 }
 
-/** Atributos-base. `armor` é uma fração entre 0 e 1 (0.12 = 12%). */
+/**
+ * Atributos-base. HP, ENERGY, POWER, ARMOR, EVASION e SPEED.
+ * Valores inteiros, exceto ARMOR (0–1).
+ */
 export interface CharacterStats {
   hp: number;
   energy: number;
   power: number;
   armor: number;
+  evasion: number;
   speed: SpeedRange;
 }
 
