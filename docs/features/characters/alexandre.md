@@ -2,9 +2,11 @@
 
 > A Fighter based on pure Physical Strength and Rage. Alexandre wields a Greatsword that can store his Rage to increase his Damage, making him an unstoppable force.
 
-| Classe | Complexidade | HP | Energy máx. | Power | Armor | Speed | Recurso |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Damage | Simple | 100 | 6 | 17 | 12% | 15,1–19,5 | RAGE (máx. 6) |
+| Classe | Complexidade | HP | Energy máx. | Power | Armor | Evasion | Speed | Recurso |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Damage | Simple | 100 | 6 | 17 | 12% | 6% | 6,3–9,5 | RAGE (máx. 6) |
+
+> **Em transição (Esquiva):** Evasion e Speed já são os valores definidos para a Esquiva. Até a etapa de Model, o JSON ainda usa a Speed 15,1–19,5 e não tem Evasion. Veja [Personagens](characters.md#hp-efetivo).
 
 ## Mecânica própria: RAGE
 

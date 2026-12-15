@@ -2,9 +2,11 @@
 
 > A lone and wise Huntress that fights for herself while focusing on a single target. Her ambush skills are incredible and her aim is extremely precise. You'll never know what hit you.
 
-| Classe | Complexidade | HP | Energy máx. | Power | Armor | Speed |
-| --- | --- | --- | --- | --- | --- | --- |
-| Damage | Complex | 80 | 15 | 14 | 6% | 18,0–23,0 |
+| Classe | Complexidade | HP | Energy máx. | Power | Armor | Evasion | Speed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Damage | Complex | 80 | 15 | 14 | 6% | 18% | 8,0–11,5 |
+
+> **Em transição (Esquiva):** Evasion e Speed já são os valores definidos para a Esquiva. Até a etapa de Model, o JSON ainda usa a Speed 18,0–23,0 e não tem Evasion. Veja [Personagens](characters.md#hp-efetivo).
 
 ## BS: Sharpshooting
 
@@ -36,7 +38,7 @@ A marca dura **dois turnos da Cass**: aplicada na rodada R, vale nos turnos dela
 | Kodiak + Squire (27%) | 10 (10,22) | 12 (Armor 17%; 11,62) | 6 |
 | Alvo com 40% | 8 (8,40) | 10 (Armor 30%; 9,80) | 5 |
 
-- É a personagem mais rápida: costuma agir primeiro na rodada.
+- Tem a Speed máxima mais alta do elenco (11,5), mas também a faixa mais larga do trio rápido: a média (9,75) fica praticamente empatada com a do Jay (9,7), e ela pode sair atrás do Jonathan. Com a Speed atual do JSON (18,0–23,0), é a mais rápida e costuma agir primeiro.
 - Com recarga 2, a Hunter's Mark volta a ficar disponível na rodada R+3, logo depois de a marca anterior expirar.
 
 ## Implementação

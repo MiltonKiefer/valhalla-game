@@ -2,9 +2,11 @@
 
 > A precise and agile Gunslinger, able to fire a hail of bullets on his foes. His weapons were forged in Gold and his bullets were made with Silver. There is no target he can't hit.
 
-| Classe | Complexidade | HP | Energy máx. | Power | Armor | Speed |
-| --- | --- | --- | --- | --- | --- | --- |
-| Damage | Regular | 85 | 8 | 10 | 9% | 17,8–20,7 |
+| Classe | Complexidade | HP | Energy máx. | Power | Armor | Evasion | Speed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Damage | Regular | 85 | 8 | 10 | 9% | 12% | 8,2–10,2 |
+
+> **Em transição (Esquiva):** Evasion e Speed já são os valores definidos para a Esquiva. Até a etapa de Model, o JSON ainda usa a Speed 17,8–20,7 e não tem Evasion. Veja [Personagens](characters.md#hp-efetivo).
 
 ## BS: Golden Pistols
 

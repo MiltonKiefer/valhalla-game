@@ -2,9 +2,11 @@
 
 > A simple and balanced Warrior with plenty of combat experience. Sora is able to attack, defend and assist the team with her skills, while keeping herself in combat for longer than others.
 
-| Classe | Complexidade | HP | Energy máx. | Power | Armor | Speed |
-| --- | --- | --- | --- | --- | --- | --- |
-| Hybrid | Simple | 100 | 10 | 16 | 12% | 15,0–18,0 |
+| Classe | Complexidade | HP | Energy máx. | Power | Armor | Evasion | Speed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Hybrid | Simple | 100 | 10 | 16 | 12% | 10% | 6,0–8,5 |
+
+> **Em transição (Esquiva):** Evasion e Speed já são os valores definidos para a Esquiva. Até a etapa de Model, o JSON ainda usa a Speed 15,0–18,0 e não tem Evasion. Veja [Personagens](characters.md#hp-efetivo).
 
 ## BS: Sacred Weapon
 

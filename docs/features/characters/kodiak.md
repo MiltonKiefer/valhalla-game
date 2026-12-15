@@ -2,9 +2,11 @@
 
 > A Goliath that is strong and tough like a Bear, able to resist a strong amount of pain in battle. His hard skin helps him defend himself and attack his foes.
 
-| Classe | Complexidade | HP | Energy máx. | Power | Armor | Speed |
-| --- | --- | --- | --- | --- | --- | --- |
-| Tank | Simple | 120 | 5 | 16 | 15% | 12,0–15,3 |
+| Classe | Complexidade | HP | Energy máx. | Power | Armor | Evasion | Speed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Tank | Simple | 120 | 5 | 16 | 15% | 4% | 4,0–7,0 |
+
+> **Em transição (Esquiva):** Evasion e Speed já são os valores definidos para a Esquiva. Até a etapa de Model, o JSON ainda usa a Speed 12,0–15,3 e não tem Evasion. Veja [Personagens](characters.md#hp-efetivo).
 
 ## BS: Bear Ax
 
@@ -27,7 +29,7 @@ Aplica **Armor Boost +4% permanente** (sem duração) no próprio Kodiak. Cada u
 - Bear Ax: 14 em alvo com 0% (14,4); 13 na Sora, com 12% (12,67).
 - Armor após cada uso da Stone Resistance: 19%, 23%, 27%, 31% e 35%. Com Squire of Solamnia ativa, chega a 47%.
 - Reckless Attack (Alexandre, 17) no Kodiak: 14 com a Armor base; 11 com 35%.
-- É o personagem mais lento. Só passa à frente de alguém quando a Sora ou o Alexandre sorteiam Speed abaixo de 15,3, onde as faixas se sobrepõem.
+- É o personagem mais lento. Só passa à frente de alguém quando a Sora ou o Alexandre sorteiam Speed abaixo de 7,0, onde as faixas se sobrepõem (abaixo de 15,3 com a Speed atual do JSON).
 
 ## Implementação
 
