@@ -100,10 +100,14 @@ export function useBattleController(content: GameContent, playerIds: string[], e
     [manager, refresh],
   );
 
+  const cancelPicking = useCallback(() => setPicking(null), []);
+
   const chooseSkill = useCallback(
     (actorId: string, skill: SkillSnapshot) => {
       if (busy) return;
-      if (skill.requiresTarget) {
+      if (picking?.actorId === actorId && picking.skill.id === skill.id) {
+        cancelPicking(); // segundo clique na mesma habilidade
+      } else if (skill.requiresTarget) {
         setPicking({ actorId, skill });
         setNotice(null);
       } else {
@@ -111,7 +115,7 @@ export function useBattleController(content: GameContent, playerIds: string[], e
         plan(actorId, skill.id);
       }
     },
-    [busy, plan],
+    [busy, picking, plan, cancelPicking],
   );
 
   const chooseTarget = useCallback(
@@ -123,11 +127,23 @@ export function useBattleController(content: GameContent, playerIds: string[], e
     [picking, validTargetIds, plan],
   );
 
-  // Clique direto no personagem em campo também escolhe o alvo.
+  // O alvo é escolhido clicando no personagem em campo.
   useEffect(() => {
     bridge.onCharacterClick(chooseTarget);
     return () => bridge.onCharacterClick(undefined);
   }, [bridge, chooseTarget]);
+
+  // Esc desiste da escolha de alvo.
+  useEffect(() => {
+    if (!picking) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      playSound('ui-back');
+      cancelPicking();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [picking, cancelPicking]);
 
   const clearAction = useCallback(
     (actorId: string) => {
@@ -140,6 +156,7 @@ export function useBattleController(content: GameContent, playerIds: string[], e
 
   const autoPlan = useCallback(() => {
     manager.autoPlanPlayer();
+    setPicking(null);
     setNotice(null);
     refresh();
   }, [manager, refresh]);
@@ -175,11 +192,9 @@ export function useBattleController(content: GameContent, playerIds: string[], e
   }, [busy, manager, bridge, appendLog, refresh, names]);
 
   return {
-    snapshot, log, busy, notice, picking, validTargetIds, currentActorId, currentLine,
+    snapshot, log, busy, notice, picking, currentActorId, currentLine,
     playbackSpeed, setPlaybackSpeed,
     canResolve: !busy && snapshot.phase === 'planning' && manager.canResolve,
-    chooseSkill, chooseTarget,
-    cancelPicking: () => setPicking(null),
-    clearAction, autoPlan, resolve,
+    chooseSkill, cancelPicking, clearAction, autoPlan, resolve,
   };
 }

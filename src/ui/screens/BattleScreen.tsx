@@ -8,6 +8,7 @@ import { PartyPlate } from '../components/PartyPlate';
 import { PhaserCanvas } from '../components/PhaserCanvas';
 import { ResultOverlay } from '../components/ResultOverlay';
 import { SoundToggle } from '../components/SoundToggle';
+import { TargetPrompt } from '../components/TargetPrompt';
 import { TurnOrderStrip } from '../components/TurnOrderStrip';
 import { useBattleController } from '../hooks/useBattleController';
 import { useSafeArea } from '../hooks/useSafeArea';
@@ -46,6 +47,10 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
   const [selectedId, setSelectedId] = useState<string | undefined>();
   const commandId = selectedId && canAct(selectedId) ? selectedId : pending[0]?.id;
   const commandChar = players.find((c) => c.id === commandId);
+  const selectCharacter = (id: string) => {
+    setSelectedId(id);
+    if (battle.picking?.actorId !== id) battle.cancelPicking(); // a escolha de alvo era de outro personagem
+  };
   const plannedCount = snapshot.plannedActions.length;
   const lastCount = useRef(plannedCount);
   useEffect(() => {
@@ -90,6 +95,7 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
 
         <div className="hud-middle">
           {battle.busy && battle.currentLine && <p className="ticker" aria-hidden="true">{battle.currentLine}</p>}
+          {planning && battle.picking && <TargetPrompt skillName={battle.picking.skill.name} onCancel={battle.cancelPicking} />}
           {logOpen && <aside className="battle-side" ref={sideRef}><BattleLog entries={battle.log} onClose={() => toggleLog(false)} /></aside>}
         </div>
 
@@ -103,7 +109,7 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
                 selected={planning && c.id === commandId}
                 acting={battle.currentActorId === c.id}
                 canSelect={planning && canAct(c.id)}
-                onSelect={setSelectedId}
+                onSelect={selectCharacter}
               />
             ))}
           </ol>
@@ -112,11 +118,8 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
             character={planning ? commandChar : undefined}
             snapshot={snapshot}
             picking={battle.picking}
-            validTargetIds={battle.validTargetIds}
             disabled={!planning}
             onChooseSkill={battle.chooseSkill}
-            onChooseTarget={battle.chooseTarget}
-            onCancelPicking={battle.cancelPicking}
             onClear={battle.clearAction}
             idleText={finished ? t('battle.idleFinished') : battle.busy ? t('battle.idleBusy') : t('battle.idlePlanned')}
           />

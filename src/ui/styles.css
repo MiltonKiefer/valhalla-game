@@ -379,6 +379,21 @@ img { display: block; }
   text-align: center;
   pointer-events: none;
 }
+/* Escolha de Alvo de uma Skill. Só o botão captura o mouse. */
+.target-prompt {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: max-content;
+  color: var(--gold);
+  animation: fade-in 0.15s ease-out;
+}
+
+.target-prompt .link-btn {
+  color: var(--bone);
+  font-size: 14px;
+  pointer-events: auto;
+}
 
 /* HUD inferior: equipe | comando | rodada */
 .hud-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto; gap: 14px; align-items: end; }
@@ -461,6 +476,7 @@ img { display: block; }
 .skill-btn .skill-cat { margin-top: 4px; }
 .skill-btn:hover:not(:disabled) { background: rgba(42, 58, 114, 0.95); transform: translateX(4px); }
 .skill-btn.is-selected { background: var(--gold); color: var(--ink); }
+.skill-btn.is-selected:hover:not(:disabled) { background: var(--gold-hi); }
 .skill-btn.is-selected .skill-desc, .skill-btn.is-selected .skill-meta { color: rgba(5, 7, 15, 0.75); }
 .skill-btn.is-selected .skill-cat { background: var(--ink); color: var(--gold); }
 .skill-btn:disabled { opacity: 0.5; }
@@ -473,11 +489,6 @@ img { display: block; }
 .skill-reason { color: #ff8f87; }
 .skill-btn.is-selected .skill-reason { color: var(--blood); }
 
-.targets { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: rgba(232, 181, 58, 0.1); border-left: 3px solid var(--gold); }
-.targets-title { font-size: 14px; color: var(--gold); font-weight: 600; }
-.targets-list { display: flex; gap: 4px; flex-wrap: wrap; }
-.target-btn { background: var(--blood); }
-.target-btn:hover:not(:disabled) { background: #e0333b; }
 .plan { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; color: var(--gold); }
 .note.warn { color: var(--gold-hi); font-weight: 600; }
 

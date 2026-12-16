@@ -28,6 +28,7 @@ Os textos citados neste documento aparecem aqui em português; no jogo eles segu
 **Batalha:** o campo (Phaser) ocupa a tela inteira e o HUD (React) fica por cima, nos cantos.
 - **Topo, à esquerda:** rodada e situação. **No centro:** ordem de turno, com fichas numeradas e o Speed sorteado; a ficha de quem está agindo fica destacada. **À direita:** velocidade 1x/2x, música, efeitos, "Registro" e "Sair da batalha".
 - **Embaixo:** placas da equipe (HP, Energy, recursos, Status e ação planejada) à esquerda, menu de comando do personagem selecionado no centro e botões da rodada à direita. Depois de cada ordem, o menu passa sozinho para o próximo personagem sem ação.
+- **Escolha de alvo:** uma faixa sobre o campo, logo abaixo do topo do HUD, pede o alvo da habilidade ([TargetPrompt.tsx](../../src/ui/components/TargetPrompt.tsx)), e o jogador clica em um dos personagens destacados. Para cancelar: o botão da faixa, `Esc` ou um segundo clique na habilidade. Trocar de personagem e "Planejar o restante" também encerram a escolha. A faixa fica fora da área segura e não muda o tamanho dos personagens. O alvo só pode ser escolhido com mouse ou toque.
 - **Registro:** painel flutuante à direita, abaixo do topo, que pode ser fechado. O estado aberto/fechado fica salvo no navegador. Enquanto aberto, ele conta como área coberta e os personagens se acomodam no espaço que sobra.
 
 ### Layout do campo e área segura
@@ -50,7 +51,7 @@ Cada turno é reproduzido em etapas, para que o jogador consiga acompanhar:
 4. **Resultado:** números de dano Acerto a Acerto (e o total, em Ataques de vários Acertos), [desvios e Parry](#desvio-e-parry), cura, Status, perda de Energy causada por outro personagem e ganho de Energy por foco.
 5. **Pausa** antes do próximo turno.
 
-Durante a resolução, um letreiro logo abaixo do topo do HUD diz quem está agindo, sem antecipar o resultado. O registro recebe o turno só depois da animação.
+Durante a resolução, um letreiro logo abaixo do topo do HUD (o mesmo lugar do pedido de alvo) diz quem está agindo, sem antecipar o resultado. O registro recebe o turno só depois da animação.
 
 As durações-base ficam em `BEAT`, em [BattleScene.ts](../../src/game/scenes/BattleScene.ts):
 
