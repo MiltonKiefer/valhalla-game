@@ -16,6 +16,10 @@ const BAR_W = 68;
 const FIGURE_H = 132;
 /** Inclinação das placas (px de deslocamento horizontal por altura). */
 const SLANT = 8;
+/** Área de clique, a partir dos pés: cobre a moldura de alvo e a placa de nome inteiras. */
+const CLICK_HALF_W = 70;
+const CLICK_TOP = -FIGURE_H - 6;
+const CLICK_BOTTOM = 58;
 const GLOW_NAME = "parry-glow";
 
 export interface Timing {
@@ -146,9 +150,13 @@ export class CharacterView extends Phaser.GameObjects.Container {
       this.statusLabel,
       this.marker,
     ]);
-    this.setSize(124, FIGURE_H + 64);
     this.setInteractive(
-      new Phaser.Geom.Rectangle(-62, -FIGURE_H - 8, 124, FIGURE_H + 64),
+      new Phaser.Geom.Rectangle(
+        -CLICK_HALF_W,
+        CLICK_TOP,
+        CLICK_HALF_W * 2,
+        CLICK_BOTTOM - CLICK_TOP,
+      ),
       Phaser.Geom.Rectangle.Contains,
     );
     if (this.input) this.input.cursor = "pointer";

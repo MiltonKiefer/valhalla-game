@@ -32,7 +32,7 @@ Os textos citados neste documento aparecem aqui em português; no jogo eles segu
 
 ### Layout do campo e área segura
 
-- A camada do HUD (`.hud-layer`, em [styles.css](../../src/ui/styles.css)) não captura o mouse; só os painéis capturam. Por isso o clique chega ao canvas e os personagens continuam clicáveis para escolher alvo.
+- A camada do HUD (`.hud-layer`, em [styles.css](../../src/ui/styles.css)) não captura o mouse; só os painéis capturam. Por isso o clique chega ao canvas e os personagens continuam clicáveis para escolher alvo. A área de clique de cada um cobre a moldura de alvo e a placa de nome inteiras (`CLICK_*`, em [CharacterView.ts](../../src/game/objects/CharacterView.ts)). Se dois personagens se sobrepõem, em telas muito baixas, vale o que está desenhado na frente.
 - O canvas usa `Scale.RESIZE` ([createGame.ts](../../src/game/createGame.ts)): ele tem sempre o tamanho da tela, sem faixas e sem corte. Fundo, círculo rúnico e cut-in são desenhados para o tamanho atual e redesenhados quando a janela muda.
 - **Área segura:** o hook [useSafeArea.ts](../../src/ui/hooks/useSafeArea.ts) mede o que o HUD cobre (faixa superior, faixa inferior e Registro aberto) e envia a `bridge.setSafeArea`. Os personagens ficam só no espaço livre, com 12 px de folga.
 - [layout.ts](../../src/game/rendering/layout.ts) calcula as posições dos slots e a escala dos personagens (de 0,55 a 1,15) a partir do tamanho da tela e da área segura. É uma função pura, coberta por [battle-layout.test.ts](../../tests/battle-layout.test.ts). A formação é a mesma de antes: equipes espelhadas, com o slot 1 na ponta e os slots 0 e 2 acima e abaixo. Em telas muito baixas a escala mínima prevalece e o HUD pode cobrir parte do campo.
