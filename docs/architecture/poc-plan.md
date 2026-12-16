@@ -542,11 +542,10 @@ A penetração subtrai pontos:
 
 A penetração nunca deixa a Armor negativa: o objetivo é ignorar defesa, não reduzi-la abaixo de zero. Detalhes em [damage-and-armor.md](../game-rules/damage-and-armor.md).
 
-### Esquiva (`EVASION`) --- em implementação
+### Esquiva (`EVASION`)
 
-Decisões fechadas no planejamento da Esquiva (dez. 2026). O código ainda
-não as implementa; o andamento está em "Próximas implementações
-planejadas" (seção 14).
+Decisões fechadas em dez. 2026 e já implementadas. A regra completa, com
+exemplos, está em [evasion.md](../game-rules/evasion.md).
 
 - **Valor:** inteiro em pontos percentuais, de 0 a 99 (`"evasion": 18`
   = 18%), diferente da Armor, que é fração. A Evasion efetiva é a base
@@ -661,10 +660,10 @@ jogo. Decisões tomadas:
 | Armor                      | Modificadores somados; penetração subtrai pontos e não deixa a Armor negativa (Hunter's Mark: 10 pontos; já foi 15% do valor e depois 15 pontos).                                                                                                                                                                                                        | [damage-and-armor.md](../game-rules/damage-and-armor.md)                                         |
 | Energy                     | Todos começam com 0. O custo é pago antes dos efeitos e o ganho vem depois; Thunder Strike conta a Energy restante após o custo.                                                                                                                                                                                                                         | [energy.md](../game-rules/energy.md)                                                             |
 | Balanceamento (dez. 2026)  | Após testes de jogo, as SS de Sora e Kodiak chegavam tarde demais. Sora SS: custo 7 → 6. Kodiak SS: custo 4 → 3 (custo real 2, pois devolve 1). Cass: BS 90% → 100% do Power e Hunter's Mark 15 → 10 pontos de penetração.                                                                                                                               | [characters.md](../features/characters/characters.md), [energy.md](../game-rules/energy.md)      |
-| Ataques e Acertos          | **Ataque** é o uso de uma habilidade que causa dano a um oponente; **Acerto** é cada golpe dele (a BS do Jonathan é um Ataque de até 6 Acertos). `hitDamage` é o dano de um Acerto e `attackDamage` o total do Ataque. Prepara a Esquiva e o Crítico, sorteados por Acerto.                                                                              | [attacks-and-hits.md](../game-rules/attacks-and-hits.md)                                         |
-| Esquiva (em implementação) | `EVASION` inteira de 0 a 99, somada como a Armor. Cada Acerto sorteia 1–100: acima da Evasion acerta, abaixo desvia, igual é Parry (+1 Energy, +5 HP, sem limite). Efeitos e ganho de Energy do Ataque exigem acerto; custos são pagos na ativação. Valores: Kodiak 4, Alexandre 6, Sora 10, Jonathan 12, Cass 18, Jay 18.                                              | Seção 13 (Esquiva); [characters.md](../features/characters/characters.md#hp-efetivo)             |
-| Speed (em implementação)   | A escala de Speed cai de 12,0–23,0 para 4,0–11,5, com novas faixas por personagem: Kodiak 4,0–7,0; Sora 6,0–8,5; Alexandre 6,3–9,5; Jonathan 8,2–10,2; Jay 8,5–10,9; Cass 8,0–11,5. Continua decimal e sorteada por rodada.                                                                                                                              | [characters.md](../features/characters/characters.md)                                            |
-| Tipos de dano (planejados) | Separar dano em `PHYSICAL` e `MAGICAL`; `ARMOR` defenderá contra dano físico e `MAGIC RESISTANCE` contra dano mágico. Será implementado depois da Esquiva.                                                                                                                                                                                               | Próximas implementações planejadas, abaixo.                                                      |
+| Ataques e Acertos          | **Ataque** é o uso de uma habilidade que causa dano a um oponente; **Acerto** é cada golpe dele (a BS do Jonathan é um Ataque de até 6 Acertos). `hitDamage` é o dano de um Acerto e `attackDamage` o total do Ataque. A Esquiva é sorteada por Acerto, e o Crítico também será.                                                                              | [attacks-and-hits.md](../game-rules/attacks-and-hits.md)                                         |
+| Esquiva (dez. 2026)        | `EVASION` inteira de 0 a 99, somada como a Armor. Cada Acerto sorteia 1–100: acima da Evasion acerta, abaixo desvia, igual é Parry (+1 Energy, +5 HP, sem limite). Efeitos e ganho de Energy do Ataque exigem acerto; custos são pagos na ativação. Valores: Kodiak 4, Alexandre 6, Sora 10, Jonathan 12, Cass 18, Jay 18.                                              | [evasion.md](../game-rules/evasion.md)                                                           |
+| Speed (dez. 2026)          | A escala de Speed caiu de 12,0–23,0 para 4,0–11,5, com novas faixas por personagem: Kodiak 4,0–7,0; Sora 6,0–8,5; Alexandre 6,3–9,5; Jonathan 8,2–10,2; Jay 8,5–10,9; Cass 8,0–11,5. Continua decimal e sorteada por rodada.                                                                                                                             | [speed-and-turn-order.md](../game-rules/speed-and-turn-order.md)                                 |
+| Tipos de dano (planejados) | Separar dano em `PHYSICAL` e `MAGICAL`; `ARMOR` defenderá contra dano físico e `MAGIC RESISTANCE` contra dano mágico. É a próxima etapa.                                                                                                                                                                                                                 | Próximas implementações planejadas, abaixo.                                                      |
 | Crítico (futuro)           | `CRIT CHANCE` não faz parte das próximas etapas; será considerado futuramente.                                                                                                                                                                                                                                                                           | Evolução futura.                                                                                 |
 | Energy por foco            | A partir do segundo Ataque de oponentes que o acerta na mesma rodada, o personagem ganha 1 de Energy por Ataque, até +2 por rodada, para que ser focado não o deixe sem chegar à SS. Antes o bônus era único; o teto vale para futuros modos com equipes maiores ou PVE. Exige sofrer dano de um Acerto: habilidades sem dano e dano passivo não contam. | [energy.md](../game-rules/energy.md#energy-por-foco), [targeting.md](../game-rules/targeting.md) |
 | Alvos                      | Tipo `Self` adicionado.                                                                                                                                                                                                                                                                                                                                  | [targeting.md](../game-rules/targeting.md)                                                       |
@@ -683,72 +682,20 @@ ordem. Os valores numéricos e o balanceamento ainda deverão ser definidos
 com testes; esta seção registra as regras e o escopo acordados, não valores
 finais.
 
-#### Etapa 1 --- Esquiva (`EVASION`)
+#### Etapa 1 --- Esquiva (`EVASION`), implementada
 
-As regras fechadas estão na seção 13 (Esquiva). A implementação é feita
-em camadas, uma de cada vez, junto com o ajuste de Speed:
+A Esquiva, o Parry e as novas faixas de Speed estão no jogo, com regra em
+[evasion.md](../game-rules/evasion.md), testes em `tests/evasion.test.ts`
+e animações, textos e sons em [presentation.md](presentation.md#desvio-e-parry).
 
-1. **Planejamento (concluída):** decisões registradas na seção 13;
-   Evasion, Speed e HP efetivo de cada personagem em
-   [characters.md](../features/characters/characters.md) e nos
-   documentos de cada um.
-2. **Model:** `evasion` em `CharacterStats`, nos JSONs e na validação;
-   novas faixas de Speed nos JSONs; `Character.evasion` com
-   modificadores somados e limite 0--99.
-3. **Core:** sorteio por Acerto em `applyDamage`, Parry, efeitos que
-   exigem acerto (dreno do Shocking Grasp, RAGE, roubo de vida),
-   estrutura para golpes não desviáveis e resultado de cada Acerto no
-   evento `damage`.
-4. **UI:** animação, texto e som para desvio e Parry; Evasion no menu
-   dos personagens; textos em inglês e português.
-5. **Documentação:** regras de combate (`attacks-and-hits.md`,
-   `damage-and-armor.md`, `speed-and-turn-order.md`, `energy.md`) e
-   exemplos numéricos afetados.
-
-Escopo original:
-
-- Adicionar `EVASION` aos atributos dos personagens, representado como
-  uma porcentagem. A chance configurada será a probabilidade de um
-  Acerto ser desviado.
-- Realizar uma rolagem independente para cada **Acerto** de um Ataque.
-  Portanto, um Ataque com vários Acertos pode ter resultados parciais:
-  alguns golpes podem acertar e outros podem ser desviados.
-- Não realizar uma única rolagem para o Ataque inteiro. Essa distinção
-  é importante para habilidades multi-hit, como a BS de até seis
-  Acertos do Jonathan Gold.
-- Permitir que uma habilidade configure seus Acertos como não
-  desviáveis. Essa exceção será definida na configuração/comportamento
-  da habilidade, para contemplar casos como uma habilidade da Cass que
-  sempre acerta.
-- Exibir feedback adequado quando um Acerto for desviado e garantir
-  que o resultado seja refletido corretamente no dano total do Ataque.
-- Manter a rolagem e a regra no Game Core, sem depender de React ou
-  Phaser; a camada visual apenas apresenta o resultado.
-
-**Testes e critérios de conclusão:**
-
-- Testar que cada Acerto gera sua própria rolagem de Esquiva.
-- Testar que um Ataque multi-hit pode combinar Acertos normais e
-  desviados.
-- Testar que uma habilidade configurada como não desviável ignora a
-  rolagem de `EVASION`.
-- Testar os limites da porcentagem (0% nunca desvia nem sorteia; 99%,
-  o teto, só deixa acertar com a rolagem 100), usando RNG controlável
-  nos testes.
-- Testar o Parry (rolagem igual à Evasion): +1 Energy, +5 HP, mais de
-  um no mesmo Ataque, e que não conta para a Energy por foco.
-- Testar que efeitos do Ataque só valem com acerto e que custos e
-  recursos consumidos são pagos mesmo quando todos os Acertos são
-  desviados.
-- Confirmar que Acertos desviados não causam dano e que o cálculo do
-  restante do Ataque permanece correto.
-- Revisar o balanceamento, especialmente de personagens e habilidades
-  com vários Acertos, antes de considerar a etapa concluída.
+Falta a revisão de balanceamento com partidas reais: a recompensa do Parry
+e a Evasion de quem ataca com um golpe só, que perde o ganho de Energy ao
+errar. Uma primeira simulação entre bots está em
+[evasion.md](../game-rules/evasion.md#efeito-no-balanceamento).
 
 #### Etapa 2 --- Tipos de dano e resistência mágica
 
-Esta etapa começa somente depois que a Esquiva estiver implementada e
-estável.
+É a próxima etapa, depois da revisão de balanceamento da Esquiva.
 
 - Introduzir os tipos de dano `PHYSICAL` e `MAGICAL`.
 - Manter `ARMOR` como atributo defensivo contra dano `PHYSICAL`.

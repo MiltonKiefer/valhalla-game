@@ -30,7 +30,7 @@ A batalha conduz o ciclo **rodada → planejamento → resolução** até uma eq
 
 O núcleo descreve tudo o que acontece como eventos. A interface usa os eventos para animar o campo e escrever o registro. Nenhuma regra depende deles.
 
-`roundStarted`, `turnStarted`, `turnSkipped`, `actionCancelled`, `skillUsed`, `damage` (um Ataque contra um alvo, com a lista de Acertos; veja [Ataques e Acertos](../../game-rules/attacks-and-hits.md)), `heal`, `energyChanged` (com `reason: 'focus'` no ganho por foco), `resourceChanged`, `statusApplied`, `statusExpired`, `characterDied` e `battleEnded`.
+`roundStarted`, `turnStarted`, `turnSkipped`, `actionCancelled`, `skillUsed`, `damage` (um Ataque contra um alvo, com o resultado de cada Acerto; veja [Ataques e Acertos](../../game-rules/attacks-and-hits.md)), `parry` (um por [Parry](../../game-rules/evasion.md#parry), depois do `damage`), `heal`, `energyChanged` (com `reason: 'focus'` no ganho por foco), `resourceChanged`, `statusApplied`, `statusExpired`, `characterDied` e `battleEnded`.
 
 ## Snapshot
 

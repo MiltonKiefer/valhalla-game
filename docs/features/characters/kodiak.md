@@ -20,13 +20,14 @@ Causa 90% do Power em um inimigo.
 | --- | --- | --- | --- | --- |
 | Ele mesmo | 3 | +1 | 1 | 5 usos por batalha |
 
-Aplica **Armor Boost +4% permanente** (sem duração) no próprio Kodiak. Cada uso acumula outro +4%. Como devolve 1 de Energy, o custo real é 2. São necessárias 3 BS (+1 cada) para a primeira SS; com a Energy exata, ele termina o uso com 1.
+Aplica **Armor Boost +4% permanente** (sem duração) no próprio Kodiak. Cada uso acumula outro +4%. Como devolve 1 de Energy, o custo real é 2. São necessárias 3 BS acertadas (+1 cada) para a primeira SS; com a Energy exata, ele termina o uso com 1.
 
 ## Exemplos
 
 - Bear Ax: 14 em alvo com 0% (14,4); 13 na Sora, com 12% (12,67).
 - Armor após cada uso da Stone Resistance: 19%, 23%, 27%, 31% e 35%. Com Squire of Solamnia ativa, chega a 47%.
 - Reckless Attack (Alexandre, 17) no Kodiak: 14 com a Armor base; 11 com 35%.
+- Tem a menor [Evasion](../../game-rules/evasion.md) do elenco (4%): defende-se com HP e Armor. A Stone Resistance não é um Ataque, então sempre funciona e sempre devolve 1 de Energy.
 - É o personagem mais lento. Só passa à frente de alguém quando a Sora ou o Alexandre sorteiam Speed abaixo de 7,0, onde as faixas se sobrepõem.
 
 ## Implementação

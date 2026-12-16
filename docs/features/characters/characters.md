@@ -16,7 +16,7 @@ Ajustar o balanceamento é editar o JSON. A classe `Character` só muda quando s
 | Power | inteiro | Base dos cálculos de dano. Pode receber modificadores de Status (nenhum atual altera Power). |
 | Armor | fração de 0 a 1 | `0.15` = 15%. Base somada aos buffs ativos, limitada entre 0 e 1. Veja [Dano e Armor](../../game-rules/damage-and-armor.md). |
 | Speed | faixa `min`–`max` | Sorteada a cada rodada. Veja [Speed e ordem de turno](../../game-rules/speed-and-turn-order.md). |
-| Evasion | inteiro de 0 a 99 (pontos) | `18` = 18% de chance de desviar de cada Acerto. Base somada aos modificadores (Status com `"stat": "evasion"`), arredondada e limitada entre 0 e 99. **O sorteio por Acerto ainda está em implementação**: hoje todo Acerto acerta. Veja [poc-plan.md, Etapa 1 --- Esquiva](../../architecture/poc-plan.md#etapa-1-----esquiva-evasion). |
+| Evasion | inteiro de 0 a 99 (pontos) | `18` = 18% de chance de desviar de cada Acerto. Base somada aos modificadores (Status com `"stat": "evasion"`), arredondada e limitada entre 0 e 99. Veja [Esquiva e Parry](../../game-rules/evasion.md). |
 
 **Recursos próprios** (`resources`): contadores extras declarados no JSON, como a RAGE do Alexandre (`{ "rage": { "max": 6 } }`). Começam em 0, ficam entre 0 e o máximo e só mudam por efeitos de habilidade.
 
@@ -48,7 +48,7 @@ Ajustar o balanceamento é editar o JSON. A classe `Character` só muda quando s
 
 ### HP efetivo
 
-Quanto dano médio o personagem aguenta antes de morrer, sem buffs: `HP ÷ ((1 − Armor) × (1 − Evasion))`, arredondado. A Evasion protege na média, mas com variância: um Acerto é desviado inteiro ou não é. A coluna "Sem Evasion" é o valor de antes da Esquiva, e "Com Evasion" vale quando o sorteio estiver implementado.
+Quanto dano médio o personagem aguenta antes de morrer, sem buffs: `HP ÷ ((1 − Armor) × (1 − Evasion))`, arredondado. A Evasion protege na média, mas com variância: um Acerto é desviado inteiro ou não é. A coluna "Sem Evasion" serve de comparação e mostra só o efeito da Armor. A conta não inclui a cura do Parry.
 
 | Personagem | HP | Armor | Evasion | Sem Evasion | Com Evasion | Ganho |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Recalcule esta tabela quando mudarem HP, Armor ou Evasion.
 
 ### Dano da BS (por alvo)
 
-Calculado com as regras atuais. "Kodiak" é um alvo com 15% de Armor sem buffs.
+Calculado com as regras atuais, com todos os Acertos acertando. "Kodiak" é um alvo com 15% de Armor sem buffs.
 
 | Personagem | vs 0% | vs Kodiak (15%) |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Calculado com as regras atuais. "Kodiak" é um alvo com 15% de Armor sem buffs.
 Nomes e descrições são escritos em inglês nos JSONs; a tradução das descrições está em [Idiomas e tradução](../../architecture/localization.md).
 
 - [`Character`](../../../src/features/characters/domain/Character.ts) e [`CharacterStats.ts`](../../../src/features/characters/domain/CharacterStats.ts)
-- [`evasion.ts`](../../../src/features/characters/domain/evasion.ts): limites da Evasion (`EVASION_MIN`, `EVASION_MAX`).
+- [`evasion.ts`](../../../src/features/characters/domain/evasion.ts): limites da Evasion (`EVASION_MIN`, `EVASION_MAX`), sorteio e recompensa do Parry.
 - Dados: [`src/features/characters/data/characters/`](../../../src/features/characters/data/characters/)
 - [`CharacterRepository`](../../../src/features/characters/data/characterRepository.ts): lista os personagens pela ordem de `sortOrder`.
 

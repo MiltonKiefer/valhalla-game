@@ -33,7 +33,7 @@ React (menus, HUD, comandos) → Game Core ← JSON
 
 Regras, mecânicas e decisões ficam em [docs/](docs/README.md) e refletem o que está implementado:
 
-- [Regras do jogo](docs/README.md#índice): arredondamento, dano e Armor, Energy, Speed, cooldowns, Status, alvos, morte.
+- [Regras do jogo](docs/README.md#índice): arredondamento, dano e Armor, Esquiva e Parry, Energy, Speed, cooldowns, Status, alvos, morte.
 - [Personagens](docs/features/characters/characters.md): elenco, atributos e habilidades.
 - [Como adicionar conteúdo](docs/guidelines/adding-content.md): personagens, habilidades, Status, arte e som.
 - [Apresentação](docs/architecture/presentation.md): interface, ritmo da batalha, arte e som.

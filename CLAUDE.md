@@ -39,7 +39,7 @@ npm run sounds     # recria as músicas e os efeitos sintetizados
 | Preciso de... | Arquivo |
 | --- | --- |
 | Visão geral e índice | `docs/README.md` |
-| Uma regra de combate (dano, Energy, turnos, cooldown, Status, alvos, morte) | `docs/game-rules/<regra>.md` |
+| Uma regra de combate (dano, Esquiva, Energy, turnos, cooldown, Status, alvos, morte) | `docs/game-rules/<regra>.md` |
 | O que é Ataque e Acerto, e em qual nível cada mecânica age | `docs/game-rules/attacks-and-hits.md` |
 | Como funciona uma feature | `docs/features/<pasta>/`, com o mesmo nome de `src/features/<pasta>` |
 | Atributos e habilidades de um personagem | `docs/features/characters/<id>.md` e as tabelas de `characters.md` |
@@ -60,6 +60,7 @@ npm run sounds     # recria as músicas e os efeitos sintetizados
 | Ordem de Speed | `src/features/battle/domain/TurnManager.ts` |
 | Personagem: estado, HP, Energy, cooldowns | `src/features/characters/domain/Character.ts` |
 | Fórmula de dano e Armor | `src/features/characters/domain/damage.ts` |
+| Esquiva: sorteio por Acerto, limites e recompensa do Parry | `src/features/characters/domain/evasion.ts` (`rollHit`) |
 | Executar uma habilidade (custo, efeitos, ganho) | `src/features/skills/domain/SkillExecutor.ts` |
 | Energy por foco (a partir do 2º Ataque que fere o alvo na rodada, com teto) | `src/features/battle/domain/FocusTracker.ts` e `Battle.executePlanned` |
 | Efeitos (dano, cura, Status, Energy, recursos) | `src/features/skills/domain/effects.ts` |
@@ -78,13 +79,13 @@ npm run sounds     # recria as músicas e os efeitos sintetizados
 | Arte dos personagens | `src/assets/characterArt.ts` e `src/assets/characters/<id>/` |
 | Player de música e efeitos; som dos botões | `src/audio/sound.ts` e `src/audio/uiSounds.ts` |
 | Arquivos de som e síntese | `src/assets/soundFiles.ts`, `src/assets/sounds/` e `scripts/generate-sounds.mjs` |
-| Testes e utilitários de teste | `tests/` e `tests/helpers.ts` (`makeBattle`, `playRound`, `fixture`, `contentWith`) |
+| Testes e utilitários de teste | `tests/` e `tests/helpers.ts` (`makeBattle`, `playRound`, `fixture`, `contentWith`, `rollsRng`). Os helpers zeram a Evasion dos personagens reais, salvo com `keepEvasion` |
 
 ## Fluxos comuns
 
 ### Adicionar um personagem
 1. Crie as duas habilidades em `src/features/skills/data/skills/` (uma BS, uma SS).
-2. Crie `src/features/characters/data/characters/<id>.json`. `hp` e `energy` são inteiros e `armor` é uma fração (`0.12` = 12%). Defina `sortOrder` e declare em `resources` qualquer recurso próprio.
+2. Crie `src/features/characters/data/characters/<id>.json`. `hp` e `energy` são inteiros, `armor` é uma fração (`0.12` = 12%) e `evasion` é obrigatória, inteira, de 0 a 99 (`12` = 12%). Defina `sortOrder` e declare em `resources` qualquer recurso próprio.
 3. Se precisar de um Status novo, crie-o em `src/features/statuses/data/statuses/`.
 4. Rode `npm test`. O teste de dados JSON espera a lista oficial de personagens em `tests/damage-and-data.test.ts`; atualize-a.
 5. Adicione um teste do comportamento das habilidades em `tests/characters-bot-simulation.test.ts`.
