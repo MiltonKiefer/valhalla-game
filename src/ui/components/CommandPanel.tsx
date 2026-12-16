@@ -9,11 +9,8 @@ interface Props {
   character?: CharacterSnapshot;
   snapshot: BattleSnapshot;
   picking: Picking | null;
-  validTargetIds: string[];
   disabled: boolean;
   onChooseSkill(actorId: string, skill: SkillSnapshot): void;
-  onChooseTarget(targetId: string): void;
-  onCancelPicking(): void;
   onClear(actorId: string): void;
   /** Texto exibido quando não há personagem para comandar. */
   idleText: string;
@@ -22,10 +19,10 @@ interface Props {
 // Habilidades sem escolha de alvo têm uma frase própria cada uma.
 const PLAN_KEY = { AllAllies: 'command.planAllAllies', AllEnemies: 'command.planAllEnemies', Self: 'command.planSelf' } as const satisfies Partial<Record<TargetType, string>>;
 
-/** Menu de comando do personagem escolhido: habilidades, alvo e ação planejada. */
+/** Menu de comando do personagem escolhido: habilidades e ação planejada. O alvo é escolhido no campo. */
 export function CommandPanel(props: Props) {
   const { t } = useTranslation();
-  const { character: c, snapshot, picking, validTargetIds, disabled } = props;
+  const { character: c, snapshot, picking, disabled } = props;
   if (!c) {
     return (
       <section className="command is-empty" aria-label={t('command.label')}>
@@ -37,7 +34,7 @@ export function CommandPanel(props: Props) {
   const nameOf = (id: string) => snapshot.characters.find((x) => x.id === id)?.name ?? id;
   const planned = snapshot.plannedActions.find((a) => a.actorId === c.id);
   const plannedSkill = planned ? c.skills.find((s) => s.id === planned.skillId) : undefined;
-  const isPicking = picking?.actorId === c.id;
+  const pickingSkillId = picking?.actorId === c.id ? picking.skill.id : undefined;
 
   const planText = () => {
     if (!planned || !plannedSkill) return '';
@@ -55,7 +52,8 @@ export function CommandPanel(props: Props) {
       ) : (
         <div className="skills">
           {c.skills.map((skill) => {
-            const selected = planned?.skillId === skill.id || (isPicking && picking?.skill.id === skill.id);
+            const isPicking = pickingSkillId === skill.id;
+            const selected = (pickingSkillId ?? planned?.skillId) === skill.id;
             const reason = !skill.unusableReason
               ? ''
               : skill.unusableReason === 'onCooldown'
@@ -68,7 +66,8 @@ export function CommandPanel(props: Props) {
                 className={`skill-btn cat-${skill.category} ${selected ? 'is-selected' : ''}`}
                 aria-pressed={selected}
                 // Sem alvo a escolher, o clique já dá a ordem e quem toca é o controlador.
-                data-sfx={skill.requiresTarget ? undefined : 'none'}
+                // Clicar de novo na habilidade que espera o alvo cancela a escolha.
+                data-sfx={isPicking ? 'ui-back' : skill.requiresTarget ? undefined : 'none'}
                 disabled={disabled || !skill.usable}
                 onClick={() => props.onChooseSkill(c.id, skill)}
               >
@@ -90,19 +89,7 @@ export function CommandPanel(props: Props) {
         </div>
       )}
 
-      {isPicking && picking && (
-        <div className="targets" role="group" aria-label={t('command.targetOf', { skill: picking.skill.name })}>
-          <span className="targets-title">{t('command.chooseTarget', { skill: picking.skill.name })}</span>
-          <div className="targets-list">
-            {validTargetIds.map((id) => (
-              <button key={id} type="button" className="btn small target-btn" data-sfx="none" onClick={() => props.onChooseTarget(id)}>{nameOf(id)}</button>
-            ))}
-            <button type="button" className="btn small ghost" data-sfx="ui-back" onClick={props.onCancelPicking}>{t('command.cancel')}</button>
-          </div>
-        </div>
-      )}
-
-      {!c.stunned && !isPicking && planned && plannedSkill && (
+      {!c.stunned && planned && plannedSkill && (
         <p className="plan">
           <span>{planText()}</span>
           {!disabled && <button type="button" className="link-btn" data-sfx="ui-back" onClick={() => props.onClear(c.id)}>{t('command.undo')}</button>}

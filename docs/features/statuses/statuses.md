@@ -18,7 +18,7 @@ A **duração** e a **intensidade** não ficam no Status: vêm do efeito `applyS
 
 | Tipo | Efeito |
 | --- | --- |
-| `stat` | Soma ao atributo (`power`, `armor` ou `speed`) o `value` fixo ou, sem ele, a intensidade aplicada. |
+| `stat` | Soma ao atributo (`power`, `armor`, `speed` ou `evasion`) o `value` fixo ou, sem ele, a intensidade aplicada. |
 | `flag` | `stun`: o personagem perde a ação. `dead`: o personagem está fora de jogo. |
 | `attacker` | `armorPierce` e `lifesteal`: valem **só para os ataques de quem aplicou o Status** contra o portador. |
 

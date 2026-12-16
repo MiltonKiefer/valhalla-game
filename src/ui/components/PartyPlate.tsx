@@ -39,6 +39,7 @@ export function PartyPlate({ character: c, snapshot, selected, acting, canSelect
           <span className="plate-stats">
             <span>{t('stat.power')} {c.power}</span>
             <span>{t('stat.armor')} {percent(c.armor)}</span>
+            <span>{t('stat.evasion')} {c.evasion}%</span>
           </span>
           {c.statuses.length > 0 && (
             <span className="chips">

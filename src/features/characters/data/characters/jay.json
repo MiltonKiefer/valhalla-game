@@ -10,7 +10,8 @@
     "energy": 12,
     "power": 16,
     "armor": 0,
-    "speed": { "min": 18.2, "max": 21.5 }
+    "evasion": 18,
+    "speed": { "min": 8.5, "max": 10.9 }
   },
   "skills": ["jay-basic", "jay-special"]
 }

@@ -1,8 +1,10 @@
 # Dano e Armor
 
-**Regra:** o dano de cada Acerto é `hitDamage − hitDamage × armor`, arredondado conforme [Arredondamento](rounding.md). Ataque e Acerto têm sentido preciso: veja [Ataques e Acertos](attacks-and-hits.md). Armor é uma fração entre 0 e 1. Todos os modificadores de Armor são **somados em pontos percentuais**, nunca multiplicados. A penetração de Armor nunca deixa a Armor do alvo negativa.
+**Regra:** o dano de cada Acerto que não é [desviado](evasion.md) é `hitDamage − hitDamage × armor`, arredondado conforme [Arredondamento](rounding.md). Ataque e Acerto têm sentido preciso: veja [Ataques e Acertos](attacks-and-hits.md). Armor é uma fração entre 0 e 1. Todos os modificadores de Armor são **somados em pontos percentuais**, nunca multiplicados. A penetração de Armor nunca deixa a Armor do alvo negativa.
 
 ## Cálculo passo a passo
+
+Antes de tudo, cada Acerto sorteia a [Esquiva](evasion.md). Desvio e Parry causam 0 de dano e pulam os passos 3 e 4. Os exemplos desta página supõem que o golpe acertou.
 
 1. **Dano bruto do Acerto (`hitDamage`):** `Power × (multiplicador + bônus por recurso) + Energy atual × dano fixo por Energy`.
    - O bônus por recurso existe no Berserker do Alexandre (+0,1 por RAGE).
@@ -10,8 +12,8 @@
 2. **Armor efetiva:** `max(0, Armor do alvo − penetração do atacante)`.
    - A Armor do alvo já inclui os buffs ativos (ex.: base 15% + Squire of Solamnia 12% = 27%) e fica limitada ao intervalo de 0 a 1.
 3. **Dano final do Acerto (`finalDamage`):** `hitDamage − hitDamage × Armor efetiva`, arredondado. Ataques de vários Acertos repetem este passo para cada Acerto.
-4. **Aplicação:** cada Acerto tira no máximo o HP restante do alvo. Se o alvo morre, os Acertos seguintes não acontecem. A soma dos Acertos é o dano total do Ataque (`attackDamage`).
-5. **Roubo de vida:** se o alvo tem uma marca do atacante com roubo de vida, o atacante cura `attackDamage × fração`, arredondado.
+4. **Aplicação:** cada Acerto tira no máximo o HP restante do alvo. Se o alvo morre, os Acertos seguintes não acontecem. Um Parry no meio do Ataque cura o alvo na hora, antes do próximo Acerto. A soma dos Acertos é o dano total do Ataque (`attackDamage`).
+5. **Roubo de vida:** se o alvo tem uma marca do atacante com roubo de vida, o atacante cura `attackDamage × fração`, arredondado. Sem dano, não há cura.
 
 ## Exemplos
 
@@ -34,7 +36,7 @@
 ## Implementação
 
 - [`calculateFinalDamage` e `effectiveArmor`](../../src/features/characters/domain/damage.ts)
-- [`applyDamage`](../../src/features/skills/domain/effects.ts): `hitDamage`, Acertos, `attackDamage`, morte e roubo de vida.
+- [`applyDamage`](../../src/features/skills/domain/effects.ts): `hitDamage`, sorteio de Esquiva, Acertos, `attackDamage`, morte e roubo de vida.
 - [`Character.armor`](../../src/features/characters/domain/Character.ts): base + soma dos modificadores de Status, limitada entre 0 e 1.
 - [`getAttackerModifiers`](../../src/features/statuses/domain/Status.ts): soma penetração e roubo de vida das marcas aplicadas pelo próprio atacante.
 
@@ -43,4 +45,5 @@
 - [tests/rounding-and-armor.test.ts](../../tests/rounding-and-armor.test.ts): "Armor aditiva".
 - [tests/damage-and-data.test.ts](../../tests/damage-and-data.test.ts): "fórmula de dano".
 - [tests/combat-core.test.ts](../../tests/combat-core.test.ts): "dano com armor" (HP nunca fica negativo).
+- [tests/evasion.test.ts](../../tests/evasion.test.ts): desvio e Parry sem dano, e roubo de vida sem dano.
 - [tests/characters-bot-simulation.test.ts](../../tests/characters-bot-simulation.test.ts): exemplos por personagem.

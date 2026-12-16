@@ -2,9 +2,9 @@
 
 > A simple and balanced Warrior with plenty of combat experience. Sora is able to attack, defend and assist the team with her skills, while keeping herself in combat for longer than others.
 
-| Classe | Complexidade | HP | Energy máx. | Power | Armor | Speed |
-| --- | --- | --- | --- | --- | --- | --- |
-| Hybrid | Simple | 100 | 10 | 16 | 12% | 15,0–18,0 |
+| Classe | Complexidade | HP | Energy máx. | Power | Armor | Evasion | Speed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Hybrid | Simple | 100 | 10 | 16 | 12% | 10% | 6,0–8,5 |
 
 ## BS: Sacred Weapon
 
@@ -27,7 +27,8 @@ Aplica **Armor Boost +12%** em toda a equipe viva, com duração 2 contada nos t
 - Sacred Weapon: 16 de dano em alvo com 0%; 14 em Kodiak (16 × 0,85 = 13,6).
 - Squire of Solamnia deixa a equipe com: Sora 24%, Kodiak 27%, Jay 12%.
 - Reckless Attack (Alexandre, 17) na Sora: 15 sem o buff (14,96), 13 com o buff (12,92).
-- São necessárias 3 BS para juntar os 6 de Energy da SS.
+- São necessárias 3 BS acertadas para juntar os 6 de Energy da SS. Contra o Jay ou a Cass (18 de Evasion), a chance de acertar as três seguidas é de 55%.
+- A Squire of Solamnia não é um Ataque e nunca falha.
 
 ## Implementação
 

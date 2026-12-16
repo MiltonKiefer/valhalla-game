@@ -10,7 +10,8 @@
     "energy": 15,
     "power": 14,
     "armor": 0.06,
-    "speed": { "min": 18.0, "max": 23.0 }
+    "evasion": 18,
+    "speed": { "min": 8.0, "max": 11.5 }
   },
   "skills": ["cass-basic", "cass-special"]
 }
