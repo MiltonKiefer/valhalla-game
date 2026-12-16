@@ -67,12 +67,13 @@ Uma chave que não existe no `en.json` não passa no `npm run typecheck`.
 | Energy | Energia |
 | Power | Poder |
 | Armor | Armadura |
+| Evasion | Esquiva |
 | Speed | Velocidade |
 | Rage | Fúria |
 | Tank, Damage, Support, Hybrid | Tanque, Dano, Suporte, Híbrido |
 | Simple, Regular, Complex | Simples, Regular, Complexo |
 
-HP, BS e SS são iguais nos dois idiomas. O vocabulário de Ataque e Acerto está em [Ataques e Acertos](../game-rules/attacks-and-hits.md).
+HP, BS, SS e Parry são iguais nos dois idiomas. O vocabulário de Ataque e Acerto está em [Ataques e Acertos](../game-rules/attacks-and-hits.md).
 
 ## Adicionar um idioma
 

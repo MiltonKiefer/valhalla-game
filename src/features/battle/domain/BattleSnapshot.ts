@@ -1,9 +1,13 @@
-import type { CharacterClass, Complexity } from '@/features/characters';
-import type { SkillCategory, TargetType, UnusableReason } from '@/features/skills';
-import type { StatusPolarity } from '@/features/statuses';
-import type { TeamId, TurnOrderEntry } from '@/shared/types';
-import type { Battle, BattlePhase } from './Battle';
-import type { PlannedAction } from './ActionQueue';
+import type { CharacterClass, Complexity } from "@/features/characters";
+import type {
+  SkillCategory,
+  TargetType,
+  UnusableReason,
+} from "@/features/skills";
+import type { StatusPolarity } from "@/features/statuses";
+import type { TeamId, TurnOrderEntry } from "@/shared/types";
+import type { Battle, BattlePhase } from "./Battle";
+import type { PlannedAction } from "./ActionQueue";
 
 /** Visão somente-leitura da batalha para React e Phaser. */
 export interface SkillSnapshot {
@@ -48,6 +52,7 @@ export interface CharacterSnapshot {
   maxEnergy: number;
   power: number;
   armor: number;
+  evasion: number;
   speedMin: number;
   speedMax: number;
   resources: { name: string; value: number; max: number }[];
@@ -92,11 +97,16 @@ export function createBattleSnapshot(battle: Battle): BattleSnapshot {
         maxEnergy: c.maxEnergy,
         power: c.power,
         armor: c.armor,
+        evasion: c.evasion,
         speedMin: speed.min,
         speedMax: speed.max,
-        resources: c.resourceNames.map((name) => ({ name, value: c.getResource(name), max: c.getResourceMax(name) ?? 0 })),
+        resources: c.resourceNames.map((name) => ({
+          name,
+          value: c.getResource(name),
+          max: c.getResourceMax(name) ?? 0,
+        })),
         statuses: c.statuses
-          .filter((s) => s.definition.id !== 'death')
+          .filter((s) => s.definition.id !== "death")
           .map((s) => ({
             id: s.definition.id,
             name: s.definition.name,
@@ -120,9 +130,14 @@ export function createBattleSnapshot(battle: Battle): BattleSnapshot {
             energyGain: def.energyGain,
             cooldown: def.cooldown,
             cooldownRemaining: c.getCooldown(skill.id),
-            usesLeft: def.useLimit === undefined ? undefined : def.useLimit - c.getSkillUses(skill.id),
+            usesLeft:
+              def.useLimit === undefined
+                ? undefined
+                : def.useLimit - c.getSkillUses(skill.id),
             usable: availability.usable,
-            unusableReason: availability.usable ? undefined : availability.reason,
+            unusableReason: availability.usable
+              ? undefined
+              : availability.reason,
           };
         }),
       };

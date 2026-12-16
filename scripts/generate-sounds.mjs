@@ -18,6 +18,13 @@ const OUT = fileURLToPath(new URL('../src/assets/sounds/generated/', import.meta
 // ------------------------------------------------------------------ síntese
 
 let seed = 1;
+/** Gera um som sem avançar o ruído dos seguintes: um efeito novo não muda os bytes das músicas. */
+const isolated = (build) => {
+  const before = seed;
+  const layers = build();
+  seed = before;
+  return layers;
+};
 const random = () => ((seed = (seed * 48271) % 2147483647) / 2147483647) * 2 - 1;
 
 const WAVES = {
@@ -193,6 +200,10 @@ const SOUNDS = {
   'skill-cass-basic': [0.55, [tone({ freq: 240, to: 150, dur: 0.16, wave: 'saw', vol: 0.4, vibrato: 0.05 }), swoosh({ at: 0.04, dur: 0.18, freq: 1800, to: 4000 })]],
   'hit-cass-basic': [0.65, [thud({ freq: 220, to: 80, dur: 0.12 }), noise({ dur: 0.05, filter: 'band', freq: 1400, q: 3 }), tone({ freq: 320, dur: 0.22, wave: 'triangle', vol: 0.2, vibrato: 0.15 })]],
   'skill-cass-special': [0.55, [tone({ freq: NOTE.A3, dur: 0.6, wave: 'triangle', attack: 0.15, curve: 2, vibrato: 0.03 }), tone({ freq: NOTE.D4 * 1.03, dur: 0.6, wave: 'triangle', attack: 0.25, curve: 2, vol: 0.5 }), swoosh({ dur: 0.3, vol: 0.3 })]],
+
+  // Esquiva: desvio curto (cabe entre dois Acertos) e Parry, uma batida aguda em metal.
+  dodge: [0.4, isolated(() => [swoosh({ dur: 0.14, freq: 1200, to: 4200, attack: 0.04 })])],
+  parry: [0.75, isolated(() => [...clang(2500, { dur: 0.8, vol: 0.5 }), tone({ freq: 2000, dur: 0.6, vol: 0.3, curve: 4 }), noise({ dur: 0.03, filter: 'high', freq: 4000, vol: 0.5 })])],
 };
 
 // ------------------------------------------------------------------- músicas

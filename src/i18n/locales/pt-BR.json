@@ -20,6 +20,7 @@
     "energy": "Energia",
     "power": "Poder",
     "armor": "Armadura",
+    "evasion": "Esquiva",
     "speed": "Velocidade"
   },
   "class": {
@@ -119,6 +120,11 @@
     "skillUsed": "{{name}} usa {{skill}}.",
     "damage": "{{name}} sofre {{total}} de dano.",
     "damageHits": "{{name}} sofre {{total}} de dano ({{hits}}).",
+    "dodged": "{{name}} esquivou do ataque.",
+    "dodgeHit": "esquiva",
+    "parryHit": "Parry",
+    "parry": "{{name}} fez um Parry!",
+    "parryReward": "{{name}} fez um Parry! {{reward}}.",
     "heal": "{{name}} recupera {{amount}} HP.",
     "focusEnergy": "{{name}} ganha {{amount}} de Energia por ser alvo de foco.",
     "statusApplied": "{{name}} recebe {{status}}.",
@@ -131,6 +137,9 @@
     "stunned": "Atordoamento",
     "noAction": "Sem ação",
     "cancelled": "Ação cancelada",
+    "dodge": "ESQUIVOU",
+    "parry": "Parry!",
+    "hpChange": "{{delta}} HP",
     "energyChange": "{{delta}} de Energia",
     "statusEnded": "{{status}} terminou"
   },
