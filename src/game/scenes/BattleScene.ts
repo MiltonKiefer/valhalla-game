@@ -8,6 +8,18 @@ import type { BattleRenderer, GameBridge, PlaybackSpeed } from "../bridge";
 import { CharacterView, slanted, type Timing } from "../objects/CharacterView";
 import { DODGE_FX, PARRY_FX } from "../rendering/evasionFx";
 import {
+  BODY_FX,
+  CAST_FX,
+  DEV_FX_KEYS,
+  FX_TUNING,
+  HIT_FX_BY_SKILL,
+  PARRY_FX_LIB,
+  SLASH_REACH,
+  STATUS_FX,
+  type BodyFx,
+} from "../rendering/fxConfig";
+import { FX_SCALE, PixelFx } from "../rendering/pixelFx";
+import {
   computeFieldLayout,
   type FieldLayout,
   type SafeArea,
@@ -62,6 +74,8 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
     reducedMotion: this.reducedMotion,
   };
 
+  private readonly fx = new PixelFx(this, this.timing, () => this.layout.scale);
+
   constructor(private readonly bridge: GameBridge) {
     super("BattleScene");
   }
@@ -69,9 +83,12 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
   preload(): void {
     for (const { id, url } of listBattleArt())
       this.load.image(`char-${id}`, url);
+    this.fx.preload();
   }
 
   create(): void {
+    this.fx.prepare();
+    if (import.meta.env.DEV) this.enableFxTestKeys();
     this.backdrop = this.add.graphics();
     this.applyLayout(false);
     this.scale.on(Phaser.Scale.Events.RESIZE, this.onResize, this);
@@ -185,6 +202,12 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
         )
           await actor.lunge(target.x, target.y - 60);
         else await actor?.pulse();
+        const cast = CAST_FX[event.skillId];
+        if (cast && actor) {
+          this.castFx(cast.name, cast.on, actor, event.targetIds);
+          // O dano só aparece quando o efeito atinge (o raio cai, a corrente salta).
+          await this.wait(this.fx.impactMs(cast.name));
+        }
         await this.wait(BEAT.afterSkill);
         return;
       }
@@ -209,6 +232,7 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
             hold: many ? 500 + (event.hits.length - i) * BEAT.hitGap : 700,
           });
           target.hitShake();
+          this.hitFx(event.skillId, this.views.get(event.sourceId), target);
           // Pequena variação de tom para Acertos seguidos não soarem idênticos.
           playSound([`hit-${event.skillId}`, "hit"], {
             detune: Math.random() * 160 - 80,
@@ -233,6 +257,8 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
         const target = this.views.get(event.characterId);
         if (event.healed === 0 && event.energyGained === 0) return;
         playSound(event.healed > 0 ? "heal" : "energy-gain");
+        if (event.healed > 0 && target)
+          void this.playBodyFx("heal", target);
         if (event.healed > 0)
           target?.floatText(
             t("field.hpChange", { delta: `+${event.healed}` }),
@@ -253,7 +279,9 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
         playSound("heal");
         target?.floatText(`+${event.amount}`, COLORS.healText, { size: 34 });
         target?.setHp(event.hpAfter);
-        await this.wait(BEAT.heal);
+        // O efeito redesenha o corpo; espera acabar para a figura voltar antes do próximo evento.
+        if (!target || !(await this.playBodyFx("heal", target)))
+          await this.wait(BEAT.heal);
         return;
       }
       case "energyChanged":
@@ -280,7 +308,18 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
           await this.wait(BEAT.energyDrain);
         }
         return;
-      case "statusApplied":
+      case "statusApplied": {
+        const statusFx = STATUS_FX[event.statusId];
+        const holder = this.views.get(event.targetId);
+        if (statusFx && holder) {
+          const source = this.views.get(event.sourceId);
+          const name =
+            (source && statusFx.bySource?.[source.definitionId]) ??
+            statusFx.name;
+          if (statusFx.body && (BODY_FX as readonly string[]).includes(statusFx.name))
+            void this.playBodyFx(statusFx.name as BodyFx, holder);
+          else void this.fx.play(name, holder.x, this.feetY(holder));
+        }
         playSound([`status-${event.statusId}`, "status"]);
         this.views
           .get(event.targetId)
@@ -291,6 +330,7 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
           );
         await this.wait(BEAT.status);
         return;
+      }
       case "statusExpired":
         playSound("status-expired");
         this.views
@@ -307,7 +347,10 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
       case "characterDied": {
         const view = this.views.get(event.characterId);
         playSound("death");
-        if (view) await view.showDeath();
+        if (view) {
+          if (await this.playBodyFx("disintegrate", view)) view.markDead();
+          else await view.showDeath();
+        }
         await this.wait(BEAT.death);
         return;
       }
@@ -351,8 +394,12 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
   /** Parry: as animações ficam lentas por um instante enquanto o personagem brilha. */
   private async showParry(target: CharacterView): Promise<void> {
     playSound("parry");
+    void this.fx.play(PARRY_FX_LIB.name, target.x, this.feetY(target), {
+      flip: target.teamId === "enemy",
+    });
     // O relógio da cena (`wait`) segue normal; só os tweens desaceleram. Por isso o brilho compensa a escala.
-    target.parryGlow(this.timing.ms(PARRY_FX.slowMs) * PARRY_FX.slowScale);
+    if (!PARRY_FX_LIB.replacesGlow)
+      target.parryGlow(this.timing.ms(PARRY_FX.slowMs) * PARRY_FX.slowScale);
     target.floatText(t("field.parry"), COLORS.parryText, {
       size: PARRY_FX.textSize,
       offsetX: -target.backDirection * PARRY_FX.textOffsetX,
@@ -495,6 +542,120 @@ export class BattleScene extends Phaser.Scene implements BattleRenderer {
           resolve();
         },
       });
+    });
+  }
+
+  // ----------------------------------------------------------- Pixel FX (teste)
+
+  /** Pés da figura (a arte fica 2 px acima da origem da view). */
+  private feetY(view: CharacterView): number {
+    return view.y - 2 * view.scaleY;
+  }
+
+  /** Efeitos de um Acerto que fere; os que nascem virados para a direita espelham quando o ator é do time inimigo. */
+  private hitFx(
+    skillId: string,
+    source: CharacterView | undefined,
+    target: CharacterView,
+  ): void {
+    const flip = source?.teamId === "enemy";
+    for (const name of HIT_FX_BY_SKILL[skillId] ?? []) {
+      // O corte foi desenhado para um alvo a SLASH_REACH px da origem: recua para acertar o alvo.
+      const reach =
+        name === "sword-slash"
+          ? (flip ? 1 : -1) * SLASH_REACH * FX_SCALE * this.layout.scale
+          : 0;
+      void this.fx.play(name, target.x + reach, this.feetY(target), { flip });
+    }
+  }
+
+  /**
+   * Efeito do ator. `line`: do ator até o centro dos alvos, esticado até lá.
+   * `targets`: um em cada alvo.
+   */
+  private castFx(
+    name: string,
+    on: "line" | "targets",
+    actor: CharacterView,
+    targetIds: string[],
+  ): void {
+    const targets = targetIds
+      .map((id) => this.views.get(id))
+      .filter((v): v is CharacterView => !!v);
+    if (targets.length === 0) return;
+    if (on === "targets") {
+      for (const v of targets) void this.fx.play(name, v.x, this.feetY(v));
+      return;
+    }
+    const cx = targets.reduce((sum, v) => sum + v.x, 0) / targets.length;
+    const cy = targets.reduce((sum, v) => sum + this.feetY(v), 0) / targets.length;
+    const ay = this.feetY(actor);
+    const dx = cx - actor.x;
+    const dy = cy - ay;
+    // O raio foi desenhado com o alvo do meio a ~104 px da origem.
+    const stretch = Phaser.Math.Clamp(
+      Math.hypot(dx, dy) / (104 * FX_SCALE * this.layout.scale),
+      0.7,
+      1.6,
+    );
+    void this.fx.play(name, actor.x, ay, {
+      rotation: Math.atan2(dy, dx),
+      scale: stretch,
+    });
+  }
+
+  /**
+   * Efeito que redesenha o corpo (cura, desintegração, maldição) com a arte do personagem.
+   * A figura real some enquanto o efeito a desenha. Devolve false se não há sheet.
+   */
+  private async playBodyFx(
+    kind: BodyFx,
+    view: CharacterView,
+    restore = kind !== "disintegrate",
+  ): Promise<boolean> {
+    const name = `${kind}__${view.definitionId}`;
+    const meta = this.fx.meta(name);
+    if (!meta) return false;
+    const [from, to] = meta.body ?? [0, meta.frames];
+    await this.fx.play(name, view.x, this.feetY(view), {
+      flip: view.teamId === "enemy",
+      // As sheets por personagem usam os ajustes do efeito-base (ex.: curse).
+      ...(FX_TUNING[kind] ?? {}),
+      onFrame: (frame) =>
+        view.setFigureHidden(
+          frame >= from && (kind === "disintegrate" || frame <= to),
+        ),
+    });
+    if (restore) view.setFigureHidden(false);
+    return true;
+  }
+
+  /** Só em desenvolvimento: teclas de DEV_FX_KEYS disparam cada efeito no personagem mais perto do mouse. */
+  private enableFxTestKeys(): void {
+    this.input.keyboard?.on("keydown", (event: KeyboardEvent) => {
+      const name = DEV_FX_KEYS[event.key];
+      if (!name) return;
+      const pointer = this.input.activePointer;
+      const view = [...this.views.values()].sort(
+        (a, b) =>
+          Phaser.Math.Distance.Between(a.x, a.y, pointer.x, pointer.y) -
+          Phaser.Math.Distance.Between(b.x, b.y, pointer.x, pointer.y),
+      )[0];
+      if (!view) return;
+      if ((BODY_FX as readonly string[]).includes(name))
+        void this.playBodyFx(name as BodyFx, view, true);
+      else if (name === "chain-lightning") {
+        const enemies = [...this.views.values()].filter((v) => v.teamId !== view.teamId);
+        this.castFx(name, "line", view, enemies.map((v) => v.characterId));
+      } else if (name === "sword-slash") {
+        // Corte vindo do lado oposto ao do personagem sob o mouse.
+        const flip = view.teamId === "player";
+        const reach = (flip ? 1 : -1) * SLASH_REACH * FX_SCALE * this.layout.scale;
+        void this.fx.play(name, view.x + reach, this.feetY(view), { flip });
+      } else
+        void this.fx.play(name, view.x, this.feetY(view), {
+          flip: name === "hit-spark" && view.teamId === "player",
+        });
     });
   }
 

@@ -34,6 +34,7 @@ export interface Timing {
  */
 export class CharacterView extends Phaser.GameObjects.Container {
   readonly characterId: string;
+  readonly definitionId: string;
   readonly teamId: CharacterSnapshot["teamId"];
   private readonly figure: Phaser.GameObjects.Container;
   private readonly bars: Phaser.GameObjects.Graphics;
@@ -60,6 +61,7 @@ export class CharacterView extends Phaser.GameObjects.Container {
   ) {
     super(scene, x, y);
     this.characterId = snapshot.id;
+    this.definitionId = snapshot.definitionId;
     this.teamId = snapshot.teamId;
     const teamColor = TEAM_COLORS[snapshot.teamId];
 
@@ -258,6 +260,16 @@ export class CharacterView extends Phaser.GameObjects.Container {
         },
       });
     });
+  }
+
+  /** Esconde a figura enquanto um efeito do Pixel FX redesenha o corpo no lugar dela. */
+  setFigureHidden(hidden: boolean): void {
+    this.figure.setVisible(!hidden);
+  }
+
+  /** Fim da morte por efeito: a figura já sumiu, só a lápide fica. */
+  markDead(): void {
+    this.setDead(true);
   }
 
   setActing(acting: boolean): void {
