@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { GameContent } from '@/features/gameData';
 import { GameBridge } from '@/game/bridge';
 import { BattleLog } from '../components/BattleLog';
@@ -7,6 +8,7 @@ import { PartyPlate } from '../components/PartyPlate';
 import { PhaserCanvas } from '../components/PhaserCanvas';
 import { ResultOverlay } from '../components/ResultOverlay';
 import { SoundToggle } from '../components/SoundToggle';
+import { TargetPrompt } from '../components/TargetPrompt';
 import { TurnOrderStrip } from '../components/TurnOrderStrip';
 import { useBattleController } from '../hooks/useBattleController';
 import { useSafeArea } from '../hooks/useSafeArea';
@@ -22,6 +24,7 @@ interface Props {
 const LOG_KEY = 'valhalla.logOpen';
 
 export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChangeTeam }: Props) {
+  const { t } = useTranslation();
   const [bridge] = useState(() => new GameBridge());
   const battle = useBattleController(content, playerIds, enemyIds, bridge);
   const { snapshot } = battle;
@@ -44,6 +47,10 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
   const [selectedId, setSelectedId] = useState<string | undefined>();
   const commandId = selectedId && canAct(selectedId) ? selectedId : pending[0]?.id;
   const commandChar = players.find((c) => c.id === commandId);
+  const selectCharacter = (id: string) => {
+    setSelectedId(id);
+    if (battle.picking?.actorId !== id) battle.cancelPicking(); // a escolha de alvo era de outro personagem
+  };
   const plannedCount = snapshot.plannedActions.length;
   const lastCount = useRef(plannedCount);
   useEffect(() => {
@@ -51,7 +58,7 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
     lastCount.current = plannedCount;
   }, [plannedCount]);
 
-  const status = finished ? 'Batalha encerrada' : battle.busy ? 'Resolvendo a rodada' : pending.length > 0 ? `Dê ordens: ${pending.map((c) => c.name).join(', ')}` : 'Equipe pronta';
+  const status = finished ? t('battle.finished') : battle.busy ? t('battle.resolving') : pending.length > 0 ? t('battle.giveOrders', { names: pending.map((c) => c.name).join(', ') }) : t('battle.ready');
 
   // Medição do HUD: o Phaser mantém os personagens fora do que o HUD cobre.
   const topRef = useRef<HTMLElement>(null);
@@ -68,12 +75,12 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
       <div className="hud-layer">
         <header className="hud-top" ref={topRef}>
           <p className="round">
-            <strong>Rodada {snapshot.round}</strong>
+            <strong>{t('battle.round', { round: snapshot.round })}</strong>
             <span>{status}</span>
           </p>
           <TurnOrderStrip snapshot={snapshot} currentActorId={battle.currentActorId} />
           <div className="hud-controls">
-            <div className="speed" role="group" aria-label="Velocidade das animações">
+            <div className="speed" role="group" aria-label={t('battle.speed')}>
               {([1, 2] as const).map((s) => (
                 <button key={s} type="button" className="speed-btn" aria-pressed={battle.playbackSpeed === s} onClick={() => battle.setPlaybackSpeed(s)}>
                   {s}x
@@ -81,18 +88,19 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
               ))}
             </div>
             <SoundToggle />
-            <button type="button" className="btn ghost small" aria-pressed={logOpen} onClick={() => toggleLog(!logOpen)}>Registro</button>
-            <button type="button" className="btn ghost small" data-sfx="ui-back" onClick={onChangeTeam} disabled={battle.busy}>Sair da batalha</button>
+            <button type="button" className="btn ghost small" aria-pressed={logOpen} onClick={() => toggleLog(!logOpen)}>{t('battle.log')}</button>
+            <button type="button" className="btn ghost small" data-sfx="ui-back" onClick={onChangeTeam} disabled={battle.busy}>{t('battle.leave')}</button>
           </div>
         </header>
 
         <div className="hud-middle">
           {battle.busy && battle.currentLine && <p className="ticker" aria-hidden="true">{battle.currentLine}</p>}
+          {planning && battle.picking && <TargetPrompt skillName={battle.picking.skill.name} onCancel={battle.cancelPicking} />}
           {logOpen && <aside className="battle-side" ref={sideRef}><BattleLog entries={battle.log} onClose={() => toggleLog(false)} /></aside>}
         </div>
 
         <div className="hud-bottom" ref={bottomRef}>
-          <ol className="party" aria-label="Sua equipe">
+          <ol className="party" aria-label={t('common.yourTeam')}>
             {players.map((c) => (
               <PartyPlate
                 key={c.id}
@@ -101,7 +109,7 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
                 selected={planning && c.id === commandId}
                 acting={battle.currentActorId === c.id}
                 canSelect={planning && canAct(c.id)}
-                onSelect={setSelectedId}
+                onSelect={selectCharacter}
               />
             ))}
           </ol>
@@ -110,22 +118,19 @@ export function BattleScreen({ content, playerIds, enemyIds, onRematch, onChange
             character={planning ? commandChar : undefined}
             snapshot={snapshot}
             picking={battle.picking}
-            validTargetIds={battle.validTargetIds}
             disabled={!planning}
             onChooseSkill={battle.chooseSkill}
-            onChooseTarget={battle.chooseTarget}
-            onCancelPicking={battle.cancelPicking}
             onClear={battle.clearAction}
-            idleText={finished ? 'A batalha terminou.' : battle.busy ? 'Acompanhe a rodada no campo.' : 'Todos os personagens já têm ordens. Resolva a rodada.'}
+            idleText={finished ? t('battle.idleFinished') : battle.busy ? t('battle.idleBusy') : t('battle.idlePlanned')}
           />
 
           <div className="round-actions">
             <p className={`notice ${battle.notice ? 'show' : ''}`} role="status">{battle.notice ?? ''}</p>
             <button type="button" className="btn" data-sfx="ui-order" onClick={battle.autoPlan} disabled={!planning || pending.length === 0}>
-              Planejar o restante
+              {t('battle.autoPlan')}
             </button>
             <button type="button" className="btn primary big" data-sfx="ui-resolve" onClick={battle.resolve} disabled={!battle.canResolve}>
-              Resolver rodada
+              {t('battle.resolve')}
             </button>
           </div>
         </div>

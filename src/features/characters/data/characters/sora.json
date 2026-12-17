@@ -10,7 +10,8 @@
     "energy": 10,
     "power": 16,
     "armor": 0.12,
-    "speed": { "min": 15.0, "max": 18.0 }
+    "evasion": 10,
+    "speed": { "min": 6.0, "max": 8.5 }
   },
   "skills": ["sora-basic", "sora-special"]
 }

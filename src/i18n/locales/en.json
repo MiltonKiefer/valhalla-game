@@ -1,0 +1,153 @@
+{
+  "app": {
+    "invalidData": "Invalid data"
+  },
+  "common": {
+    "yourTeam": "Your team"
+  },
+  "language": {
+    "group": "Language"
+  },
+  "sound": {
+    "group": "Sound",
+    "musicOn": "Music on",
+    "musicOff": "Music off",
+    "effectsOn": "Effects on",
+    "effectsOff": "Effects off"
+  },
+  "stat": {
+    "hp": "HP",
+    "energy": "Energy",
+    "power": "Power",
+    "armor": "Armor",
+    "evasion": "Evasion",
+    "speed": "Speed"
+  },
+  "class": {
+    "TANK": "TANK",
+    "DAMAGE": "DAMAGE",
+    "SUPPORT": "SUPPORT",
+    "HYBRID": "HYBRID"
+  },
+  "complexity": {
+    "Simple": "Simple",
+    "Regular": "Regular",
+    "Complex": "Complex"
+  },
+  "resource": {
+    "rage": "Rage"
+  },
+  "select": {
+    "intro": "Choose {{size}} warriors.",
+    "roster": "Characters",
+    "position": "Position {{position}}",
+    "removeFromPosition": "Remove from position {{position}}",
+    "teamFull": "Team is full",
+    "pick": "Choose {{name}}",
+    "emptySlot": "Empty",
+    "start": "Start battle"
+  },
+  "battle": {
+    "round": "Round {{round}}",
+    "finished": "Battle over",
+    "resolving": "Resolving the round",
+    "giveOrders": "Give orders: {{names}}",
+    "ready": "Team ready",
+    "speed": "Animation speed",
+    "log": "Log",
+    "leave": "Leave battle",
+    "field": "Battlefield",
+    "turnOrder": "Turn order this round",
+    "speedRoll": "Speed {{value}}",
+    "idleFinished": "The battle is over.",
+    "idleBusy": "Watch the round on the field.",
+    "idlePlanned": "Every character has orders. Resolve the round.",
+    "autoPlan": "Plan the rest",
+    "resolve": "Lock in!"
+  },
+  "command": {
+    "label": "Command",
+    "labelFor": "{{name}}'s command",
+    "stunned": "Stunned: loses this turn.",
+    "cost": "Cost {{cost}}",
+    "energyGain": "+{{amount}} Energy",
+    "cooldown": "Cooldown {{turns}}",
+    "usesLeft_one": "{{count}} use",
+    "usesLeft_other": "{{count}} uses",
+    "chooseTarget": "Choose a target for {{skill}}",
+    "cancel": "Cancel",
+    "planTarget": "{{skill}} on {{target}}",
+    "planAllAllies": "{{skill}} on the whole team",
+    "planAllEnemies": "{{skill}} on all enemies",
+    "planSelf": "{{skill}} on self",
+    "undo": "Undo"
+  },
+  "plate": {
+    "defeated": "Defeated",
+    "stunned": "Stunned",
+    "waiting": "Awaiting orders",
+    "statusTooltip": "{{description}} Applied by {{source}}."
+  },
+  "unusable": {
+    "dead": "Defeated",
+    "stunned": "Stunned",
+    "notEnoughEnergy": "Not enough Energy",
+    "onCooldown": "On cooldown",
+    "onCooldownTurns": "On cooldown ({{turns}})",
+    "useLimitReached": "Use limit reached"
+  },
+  "planError": {
+    "wrongPhase": "You can't plan right now.",
+    "unknownCharacter": "Unknown character.",
+    "unknownSkill": "Unknown skill.",
+    "actorCannotAct": "This character can't act.",
+    "skillUnavailable": "Skill unavailable.",
+    "targetRequired": "Choose a target.",
+    "invalidTarget": "Invalid target.",
+    "withDetail": "{{message}} ({{detail}})"
+  },
+  "log": {
+    "label": "Battle log",
+    "title": "Log",
+    "close": "Close",
+    "roundStarted": "Round {{round}}. Order: {{order}}.",
+    "skippedStunned": "{{name}} is stunned and loses the turn.",
+    "skippedNoAction": "{{name}} had no planned action.",
+    "cancelledActorDied": "{{name}}'s action was cancelled: {{name}} was defeated.",
+    "cancelledTargetInvalid": "{{name}}'s action was cancelled: the target had already been defeated.",
+    "cancelledSkillUnavailable": "{{name}}'s action was cancelled: skill unavailable.",
+    "skillUsed": "{{name}} uses {{skill}}.",
+    "damage": "{{name}} takes {{total}} damage.",
+    "damageHits": "{{name}} takes {{total}} damage ({{hits}}).",
+    "dodged": "{{name}} dodged the attack.",
+    "dodgeHit": "dodge",
+    "parryHit": "Parry",
+    "parry": "{{name}} made a Parry!",
+    "parryReward": "{{name}} made a Parry! {{reward}}.",
+    "heal": "{{name}} recovers {{amount}} HP.",
+    "focusEnergy": "{{name}} gains {{amount}} Energy for being focused.",
+    "statusApplied": "{{name}} receives {{status}}.",
+    "statusExpired": "{{status}} ends on {{name}}.",
+    "died": "{{name}} was defeated!",
+    "victory": "Victory! The enemy team was defeated.",
+    "defeat": "Defeat. Your team was defeated."
+  },
+  "field": {
+    "stunned": "Stunned",
+    "noAction": "No action",
+    "cancelled": "Action cancelled",
+    "dodge": "DODGE",
+    "parry": "Parry!",
+    "hpChange": "{{delta}} HP",
+    "energyChange": "{{delta}} Energy",
+    "statusEnded": "{{status}} ended"
+  },
+  "result": {
+    "victory": "Victory",
+    "defeat": "Defeat",
+    "victoryText": "The enemy team has fallen. Valhalla awaits you.",
+    "defeatText": "All your characters have fallen.",
+    "rematch": "Play again",
+    "changeTeam": "Change team"
+  }
+}

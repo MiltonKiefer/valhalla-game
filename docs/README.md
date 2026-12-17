@@ -6,7 +6,7 @@ Esta pasta descreve as regras, as mecânicas e a arquitetura **como estão imple
 
 | Pasta | Conteúdo |
 | --- | --- |
-| [architecture/](architecture/) | Plano original e decisões consolidadas, visão das camadas e camada de apresentação. |
+| [architecture/](architecture/) | Plano original e decisões consolidadas, visão das camadas, camada de apresentação e idiomas. |
 | [guidelines/](guidelines/) | Convenções de código, como adicionar conteúdo, como manter esta documentação e fluxo de Git. |
 | [game-rules/](game-rules/) | Regras transversais do combate: valem para todos os personagens e habilidades. |
 | [features/](features/) | Um documento por pasta de `src/features/`, com o mesmo nome. |
@@ -17,6 +17,7 @@ Esta pasta descreve as regras, as mecânicas e a arquitetura **como estão imple
 - [Plano de arquitetura (POC e fase 2)](architecture/poc-plan.md)
 - [Visão geral das camadas](architecture/overview.md)
 - [Apresentação: interface, ritmo, arte e som](architecture/presentation.md)
+- [Idiomas e tradução](architecture/localization.md)
 
 **Guidelines**
 - [Convenções de código](guidelines/code-conventions.md)
@@ -27,6 +28,7 @@ Esta pasta descreve as regras, as mecânicas e a arquitetura **como estão imple
 **Regras do jogo**
 - [Arredondamento](game-rules/rounding.md)
 - [Ataques e Acertos](game-rules/attacks-and-hits.md)
+- [Esquiva e Parry](game-rules/evasion.md)
 - [Dano e Armor](game-rules/damage-and-armor.md)
 - [Energy](game-rules/energy.md)
 - [Speed e ordem de turno](game-rules/speed-and-turn-order.md)

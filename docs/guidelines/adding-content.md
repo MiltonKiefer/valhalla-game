@@ -10,16 +10,18 @@ Crie `src/features/characters/data/characters/<id>.json`:
 {
   "id": "novo",
   "name": "Novo",
-  "description": "Texto mostrado na seleção.",
+  "description": "Text shown on the selection screen.",
   "class": "DAMAGE",
   "complexity": "Simple",
   "sortOrder": 7,
-  "stats": { "hp": 90, "energy": 8, "power": 15, "armor": 0.1, "speed": { "min": 16, "max": 19 } },
+  "stats": { "hp": 90, "energy": 8, "power": 15, "armor": 0.1, "evasion": 8, "speed": { "min": 7, "max": 9.5 } },
   "skills": ["novo-basic", "novo-special"]
 }
 ```
 
 - `armor` é fração (`0.1` = 10%). `hp` e `energy` são inteiros.
+- `evasion` é obrigatória, inteira, de 0 a 99 (`8` = 8%). Veja [Esquiva e Parry](../game-rules/evasion.md).
+- `speed` segue a escala do elenco atual, de 4,0 a 11,5.
 - `sortOrder` define a posição na tela de seleção.
 - Recursos próprios: `"resources": { "rage": { "max": 6 } }`.
 - Documente em `docs/features/characters/<id>.md` e acrescente uma linha nas tabelas de [characters.md](../features/characters/characters.md).
@@ -39,11 +41,23 @@ Crie `src/features/skills/data/skills/<id>.json` com `category` (BS ou SS), `tar
 ] } }
 ```
 
-Efeitos disponíveis e parâmetros: [skills](../features/skills/skills.md). Para um comportamento que os efeitos não cobrem, registre um executor com `registerSkillExecutor` em `SkillExecutor.ts` e documente a regra.
+Efeitos disponíveis e parâmetros: [skills](../features/skills/skills.md). Em um Ataque, escreva o `damage` antes dos efeitos que dependem de acertar o golpe; `undodgeable` e `requiresHit` abrem exceções à Esquiva. Para um comportamento que os efeitos não cobrem, registre um executor com `registerSkillExecutor` em `SkillExecutor.ts` e documente a regra.
 
 ## Status
 
 Crie `src/features/statuses/data/statuses/<id>.json` com `polarity`, `stacking` e `modifiers` (`stat`, `flag` ou `attacker`). Veja [statuses](../features/statuses/statuses.md).
+
+## Textos e tradução
+
+Nomes e descrições nos JSONs são escritos em **inglês**. A descrição em português de cada personagem, habilidade e Status novo entra em `src/i18n/locales/pt-BR.json`, pelo mesmo id:
+
+```json
+"content": { "skills": { "novo-basic": { "description": "Texto em português." } } }
+```
+
+- Use os mesmos números do texto em inglês; `npm test` compara os dois e acusa tradução faltando.
+- Um recurso próprio novo pede o nome em `resource.<id>`, no `en.json` e no `pt-BR.json`.
+- Regras de escrita e glossário: [Idiomas e tradução](../architecture/localization.md).
 
 ## Arte
 

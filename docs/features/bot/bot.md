@@ -22,7 +22,7 @@ O bot planeja no início de cada rodada, logo depois do sorteio de Speed. Ele n�
 
 ## Pontos em aberto
 
-- Sem avaliação tática: usa a SS mesmo quando ela é pouco útil (ex.: Hunter's Mark em um alvo que outro inimigo vai derrubar).
+- Sem avaliação tática: não considera a Evasion do alvo e usa a SS mesmo quando ela é pouco útil (ex.: Hunter's Mark em um alvo que outro inimigo vai derrubar).
 
 ## Implementação
 

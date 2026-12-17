@@ -10,6 +10,7 @@ import type {
   CharacterClass,
   SpeedRange,
 } from "./CharacterStats";
+import { EVASION_MAX, EVASION_MIN } from "./evasion";
 
 /** Instância de um personagem em uma batalha: configuração-base + estado mutável. */
 export class Character {
@@ -75,6 +76,13 @@ export class Character {
       this.config.stats.armor + sumStatModifier(this.statuses, "armor");
     return Math.min(1, Math.max(0, value));
   }
+  /** Evasion atual (%) em valores inteiros: base + modificadores, limitada a 0–99. */
+  get evasion(): number {
+    const value = roundGameValue(
+      this.config.stats.evasion + sumStatModifier(this.statuses, "evasion"),
+    );
+    return Math.min(EVASION_MAX, Math.max(EVASION_MIN, value));
+  }
   get speedRange(): SpeedRange {
     const modifier = sumStatModifier(this.statuses, "speed");
     const { min, max } = this.config.stats.speed;
@@ -101,7 +109,10 @@ export class Character {
 
   /** Soma `delta` à energia (limitada a [0, máximo]); retorna a variação real. */
   changeEnergy(delta: number): number {
-    const next = Math.min(this.maxEnergy, Math.max(0, this.energy + roundSignedGameValue(delta)));
+    const next = Math.min(
+      this.maxEnergy,
+      Math.max(0, this.energy + roundSignedGameValue(delta)),
+    );
     const actual = next - this.energy;
     this.energy = next;
     return actual;

@@ -2,9 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playSound } from '@/audio/sound';
 import { BattleManager, type BattleSnapshot, type PlanFailureReason, type SkillSnapshot } from '@/features/battle';
 import type { GameContent } from '@/features/gameData';
+import type { UnusableReason } from '@/features/skills';
 import type { GameBridge, PlaybackSpeed } from '@/game/bridge';
+import { t } from '@/i18n';
 import type { BattleEvent } from '@/shared/types';
-import { UNUSABLE_LABEL, formatEvent } from '../format';
+import { formatEvent, unusableLabel } from '../format';
 
 export interface LogEntry { id: number; text: string; round: number }
 
@@ -14,15 +16,10 @@ function loadSpeed(): PlaybackSpeed {
 }
 export interface Picking { actorId: string; skill: SkillSnapshot }
 
-const PLAN_ERRORS: Record<PlanFailureReason, string> = {
-  wrongPhase: 'Não é possível planejar agora.',
-  unknownCharacter: 'Personagem desconhecido.',
-  unknownSkill: 'Habilidade desconhecida.',
-  actorCannotAct: 'Este personagem não pode agir.',
-  skillUnavailable: 'Habilidade indisponível.',
-  targetRequired: 'Escolha um alvo.',
-  invalidTarget: 'Alvo inválido.',
-};
+function planErrorText(reason: PlanFailureReason, detail?: UnusableReason): string {
+  const message = t(`planError.${reason}`);
+  return detail ? t('planError.withDetail', { message, detail: unusableLabel(detail) }) : message;
+}
 
 /**
  * Liga o Game Core à interface: planejamento, resolução turno a turno e sincronização
@@ -97,16 +94,20 @@ export function useBattleController(content: GameContent, playerIds: string[], e
     (actorId: string, skillId: string, targetId?: string) => {
       const result = manager.planAction(actorId, skillId, targetId);
       playSound(result.ok ? 'ui-order' : 'ui-error'); // também cobre o clique no alvo em campo
-      setNotice(result.ok ? null : `${PLAN_ERRORS[result.reason]}${result.detail ? ` (${UNUSABLE_LABEL[result.detail]})` : ''}`);
+      setNotice(result.ok ? null : planErrorText(result.reason, result.detail));
       refresh();
     },
     [manager, refresh],
   );
 
+  const cancelPicking = useCallback(() => setPicking(null), []);
+
   const chooseSkill = useCallback(
     (actorId: string, skill: SkillSnapshot) => {
       if (busy) return;
-      if (skill.requiresTarget) {
+      if (picking?.actorId === actorId && picking.skill.id === skill.id) {
+        cancelPicking(); // segundo clique na mesma habilidade
+      } else if (skill.requiresTarget) {
         setPicking({ actorId, skill });
         setNotice(null);
       } else {
@@ -114,7 +115,7 @@ export function useBattleController(content: GameContent, playerIds: string[], e
         plan(actorId, skill.id);
       }
     },
-    [busy, plan],
+    [busy, picking, plan, cancelPicking],
   );
 
   const chooseTarget = useCallback(
@@ -126,11 +127,23 @@ export function useBattleController(content: GameContent, playerIds: string[], e
     [picking, validTargetIds, plan],
   );
 
-  // Clique direto no personagem em campo também escolhe o alvo.
+  // O alvo é escolhido clicando no personagem em campo.
   useEffect(() => {
     bridge.onCharacterClick(chooseTarget);
     return () => bridge.onCharacterClick(undefined);
   }, [bridge, chooseTarget]);
+
+  // Esc desiste da escolha de alvo.
+  useEffect(() => {
+    if (!picking) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      playSound('ui-back');
+      cancelPicking();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [picking, cancelPicking]);
 
   const clearAction = useCallback(
     (actorId: string) => {
@@ -143,6 +156,7 @@ export function useBattleController(content: GameContent, playerIds: string[], e
 
   const autoPlan = useCallback(() => {
     manager.autoPlanPlayer();
+    setPicking(null);
     setNotice(null);
     refresh();
   }, [manager, refresh]);
@@ -178,11 +192,9 @@ export function useBattleController(content: GameContent, playerIds: string[], e
   }, [busy, manager, bridge, appendLog, refresh, names]);
 
   return {
-    snapshot, log, busy, notice, picking, validTargetIds, currentActorId, currentLine,
+    snapshot, log, busy, notice, picking, currentActorId, currentLine,
     playbackSpeed, setPlaybackSpeed,
     canResolve: !busy && snapshot.phase === 'planning' && manager.canResolve,
-    chooseSkill, chooseTarget,
-    cancelPicking: () => setPicking(null),
-    clearAction, autoPlan, resolve,
+    chooseSkill, cancelPicking, clearAction, autoPlan, resolve,
   };
 }

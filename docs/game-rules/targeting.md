@@ -14,7 +14,7 @@
 
 O alvo é verificado de novo quando a ação é executada. Se o alvo individual escolhido morreu antes, a ação é **cancelada**, sem redirecionamento para outro alvo. Nesse caso, a habilidade não é usada: não há custo pago nem cooldown iniciado.
 
-Na interface, o alvo pode ser escolhido nos botões do menu de comando ou clicando no personagem destacado em campo.
+Na interface, o alvo é escolhido clicando no personagem destacado em campo.
 
 ## Alvo de vários Ataques
 

@@ -2,9 +2,9 @@
 
 > A precise and agile Gunslinger, able to fire a hail of bullets on his foes. His weapons were forged in Gold and his bullets were made with Silver. There is no target he can't hit.
 
-| Classe | Complexidade | HP | Energy máx. | Power | Armor | Speed |
-| --- | --- | --- | --- | --- | --- | --- |
-| Damage | Regular | 85 | 8 | 10 | 9% | 17,8–20,7 |
+| Classe | Complexidade | HP | Energy máx. | Power | Armor | Evasion | Speed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Damage | Regular | 85 | 8 | 10 | 9% | 12% | 8,2–10,2 |
 
 ## BS: Golden Pistols
 
@@ -33,6 +33,8 @@ Cinco tiros de 30% do Power em cada inimigo, com o mesmo arredondamento por tiro
 | 35% (Kodiak no limite) | 3,25 → 3 → 18 | 1,95 → 2 → 10 |
 
 - Como os tiros são pequenos, o arredondamento por tiro faz Armor baixa reduzir pouco ou nada (o Godslayer ignora na prática até cerca de 16% de Armor). Esse é o efeito esperado da regra de [Arredondamento](../../game-rules/rounding.md).
+- É o atacante mais estável contra a [Esquiva](../../game-rules/evasion.md), porque cada tiro sorteia sozinho. Contra 18 de Evasion e 0% de Armor, a Golden Pistols causa 24,6 em média (30 × 0,82), e perder os seis tiros é quase impossível. Por isso ele praticamente nunca perde os 2 de Energy da BS.
+- Em troca, é quem mais dá chances de Parry ao alvo: 1% por tiro, ou cerca de 6% por Golden Pistols inteira.
 - São necessárias 3 BS para a primeira SS. Sem recarga, o Godslayer pode ser repetido sempre que houver 6 de Energy.
 
 ## Implementação
@@ -44,3 +46,4 @@ Cinco tiros de 30% do Power em cada inimigo, com o mesmo arredondamento por tiro
 
 - [characters-bot-simulation.test.ts](../../../tests/characters-bot-simulation.test.ts): "Jonathan: BS são 6 Acertos de 50%; SS são 5 Acertos de 30% em cada inimigo".
 - [rounding-and-armor.test.ts](../../../tests/rounding-and-armor.test.ts): "Jonathan contra 9% de Armor".
+- [evasion.test.ts](../../../tests/evasion.test.ts): "Jonathan BS na Cass (18): cada bala sorteia" e "com as 6 balas desviadas".

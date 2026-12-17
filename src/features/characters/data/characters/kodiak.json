@@ -10,7 +10,8 @@
     "energy": 5,
     "power": 16,
     "armor": 0.15,
-    "speed": { "min": 12.0, "max": 15.3 }
+    "evasion": 4,
+    "speed": { "min": 4.0, "max": 7.0 }
   },
   "skills": ["kodiak-basic", "kodiak-special"]
 }

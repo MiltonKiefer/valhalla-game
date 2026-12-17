@@ -1,4 +1,4 @@
-import type { CharacterClass } from '@/features/characters';
+import type { CharacterClass } from "@/features/characters";
 
 /** Tokens da identidade visual (mesmos valores de src/ui/styles.css). */
 export const TOKENS = {
@@ -24,9 +24,14 @@ export const CLASS_COLORS: Record<CharacterClass, number> = {
 };
 
 /** Cor de cada equipe em campo: ouro para o jogador, sangue para o inimigo. */
-export const TEAM_COLORS = { player: TOKENS.gold, enemy: TOKENS.blood } as const;
+export const TEAM_COLORS = {
+  player: TOKENS.gold,
+  enemy: TOKENS.blood,
+} as const;
 
-const BODY_COLORS = [0x3b4a7a, 0x6a3f3a, 0x2f5a6e, 0x5e5530, 0x3f5e48, 0x6a3a58, 0x48506b];
+const BODY_COLORS = [
+  0x3b4a7a, 0x6a3f3a, 0x2f5a6e, 0x5e5530, 0x3f5e48, 0x6a3a58, 0x48506b,
+];
 
 /** Cor estável por personagem para o placeholder (quando não há arte). */
 export function bodyColorFor(definitionId: string): number {
@@ -41,9 +46,12 @@ export const COLORS = {
   energy: 0xe8b53a,
   barBack: 0x05070f,
   highlight: 0xe8b53a,
-  damageText: '#ffffff',
-  damageStroke: '#c8252c',
-  healText: '#7fe0a8',
-  statusText: '#f2ebdd',
-  infoText: '#e8b53a',
+  damageText: "#ffffff",
+  damageStroke: "#c8252c",
+  healText: "#7fe0a8",
+  statusText: "#f2ebdd",
+  infoText: "#e8b53a",
+  dodgeText: "#f2ebdd",
+  parryText: "#e8b53a",
+  parryGlow: 0xe8b53a,
 };

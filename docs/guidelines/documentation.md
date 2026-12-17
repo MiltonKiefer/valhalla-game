@@ -10,6 +10,7 @@ A documentação descreve o que o código faz hoje. Ela serve para validar regra
 | Comportamento de uma feature | `docs/features/<pasta da feature>/` (mesmo nome de `src/features/`) |
 | Personagem novo ou rebalanceado | `docs/features/characters/<id>.md` e as tabelas de `characters.md` |
 | Interface, animação, arte | `docs/architecture/presentation.md` |
+| Idioma, tradução, regra de escrita ou glossário | `docs/architecture/localization.md` |
 | Música ou efeito novo, ou outro momento que toca | `docs/architecture/presentation.md` (seção Som) |
 | Convenção de nomes ou geração dos sons | `docs/guidelines/adding-content.md` (seção Som) |
 | Decisão de arquitetura ou de escopo | `docs/architecture/poc-plan.md` |
