@@ -24,6 +24,7 @@ Esta pasta descreve as regras, as mecânicas e a arquitetura **como estão imple
 - [Como adicionar conteúdo](guidelines/adding-content.md): personagens, habilidades, Status, arte e [som](guidelines/adding-content.md#som)
 - [Como manter a documentação](guidelines/documentation.md)
 - [Git: fluxo, branches e commits](guidelines/git-workflow.md)
+- [Simulação de balanceamento](guidelines/simulation.md): `npm run simulate`
 
 **Regras do jogo**
 - [Arredondamento](game-rules/rounding.md)

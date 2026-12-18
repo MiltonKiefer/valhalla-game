@@ -97,6 +97,7 @@ Mudança de aparência do jogo é `feat` ou `fix` no módulo `ui` ou `field`, e 
 | `battle`    | Fluxo da batalha: `src/features/battle/`                                            |
 | `team`      | Equipes: `src/features/teams/`                                                      |
 | `bot`       | Bot inimigo: `src/features/bot/`                                                    |
+| `simulation`| Scripts de Simulação: `src/scripts/simulate.ts`                                     |                                        
 | `data`      | Carga e validação dos JSONs: `src/features/gameData/`                               |
 | `ui`        | Telas e HUD em React: `src/ui/`, `src/app/`                                         |
 | `field`     | Campo e animações em Phaser: `src/game/`                                            |

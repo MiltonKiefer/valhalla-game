@@ -26,6 +26,8 @@ O bot planeja no início de cada rodada, logo depois do sorteio de Speed. Ele n�
 
 ## Implementação
 
+- Para estudar o balanceamento com bots, veja [simulation.md](../../guidelines/simulation.md).
+
 - [BotPlayer.ts](../../../src/features/bot/domain/BotPlayer.ts)
 - [`BattleManager.startRound` e `autoPlanPlayer`](../../../src/features/battle/domain/BattleManager.ts)
 

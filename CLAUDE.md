@@ -16,6 +16,7 @@ npm test           # testes (Vitest): Game Core e traduções
 npm run typecheck  # checagem de tipos
 npm run build      # typecheck + build de produção
 npm run sounds     # recria as músicas e os efeitos sintetizados
+npm run simulate   # simula batalhas entre bots (docs/guidelines/simulation.md)
 ```
 
 ## Regras inegociáveis

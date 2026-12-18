@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "sounds": "node scripts/generate-sounds.mjs"
+    "sounds": "node scripts/generate-sounds.mjs",
+    "simulate": "vite-node scripts/simulate.ts --"
   },
   "dependencies": {
     "i18next": "^27.2.12",
