@@ -191,7 +191,7 @@
         "description": "Jay descarrega sua energia elétrica em todos os inimigos. Causa 80% do PODER de dano + 1 por ponto de ENERGIA que restar depois de pagar o custo."
       },
       "jonathan-basic": {
-        "description": "Com suas Pistolas Douradas, Jonathan dispara 6 balas em um único alvo. Cada bala causa 50% do PODER de dano."
+        "description": "Com suas Pistolas Douradas, Jonathan dispara 6 balas em um único alvo. Cada bala causa 40% do PODER de dano."
       },
       "jonathan-special": {
         "description": "Saca seu Rifle automático, Godslayer, e descarrega o pente em todos os inimigos. Dispara 5 balas em cada inimigo, causando 30% do PODER de dano por bala."

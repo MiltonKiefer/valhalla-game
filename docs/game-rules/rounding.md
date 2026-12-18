@@ -12,7 +12,7 @@
 | 0,3 | 1 |
 | 0 ou negativo | 0 |
 
-- **Ataques de vários Acertos são arredondados Acerto a Acerto.** Jonathan (Power 10) contra Jonathan (Armor 9%): cada tiro vale 10 × 0,5 × 0,91 = 4,55, que vira 5. Seis tiros: 5 + 5 + 5 + 5 + 5 + 5 = 30.
+- **Ataques de vários Acertos são arredondados Acerto a Acerto.** Jonathan (Power 10) contra Jonathan (Armor 6%): cada tiro vale 10 × 0,4 × 0,94 = 3,76, que vira 4. Seis tiros: 4 + 4 + 4 + 4 + 4 + 4 = 24.
 - **Cura também é inteira.** O roubo de vida de Hunter's Mark sobre 13 de dano: 13 × 0,5 = 6,5, que vira 7.
 
 ## Decisão

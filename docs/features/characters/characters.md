@@ -32,7 +32,7 @@ Ajustar o balanceamento é editar o JSON. A classe `Character` só muda quando s
 | [Kodiak](kodiak.md) | Tank | Simple | 120 | 5 | 16 | 15% | 4% | 4,0–7,0 | Bear Ax | Stone Resistance |
 | [Alexandre](alexandre.md) | Damage | Simple | 100 | 6 | 17 | 12% | 6% | 6,3–9,5 | Reckless Attack | Berserker |
 | [Jay Thorden](jay.md) | Damage | Regular | 65 | 12 | 16 | 0% | 18% | 8,5–10,9 | Shocking Grasp | Thunder Strike |
-| [Jonathan Gold](jonathan-gold.md) | Damage | Regular | 85 | 8 | 10 | 9% | 12% | 8,2–10,2 | Golden Pistols | Godslayer |
+| [Jonathan Gold](jonathan-gold.md) | Damage | Regular | 75 | 8 | 10 | 6% | 12% | 8,2–10,2 | Golden Pistols | Godslayer |
 | [Cass](cass.md) | Damage | Complex | 80 | 15 | 14 | 6% | 18% | 8,0–11,5 | Sharpshooting | Hunter's Mark |
 
 ### Habilidades lado a lado
@@ -43,7 +43,7 @@ Ajustar o balanceamento é editar o JSON. A classe `Character` só muda quando s
 | Kodiak | 90% Power | +1 | +4% Armor permanente em si (5 usos, devolve +1 Energy) | 3 | 1 |
 | Alexandre | 100% Power, +1 RAGE | +1 | 120% Power + 10% por RAGE, gasta toda a RAGE | 3 | 1 |
 | Jay | 85% Power, alvo perde 1 Energy | +3 | 80% Power + 1 por Energy restante, em todos os inimigos | 4 | 2 |
-| Jonathan Gold | 6 × 50% Power | +2 | 5 × 30% Power em cada inimigo | 6 | 0 |
+| Jonathan Gold | 6 × 40% Power | +2 | 5 × 30% Power em cada inimigo | 6 | 0 |
 | Cass | 100% Power | +2 | Marca: −10 pontos de Armor e 50% de roubo de vida para ela | 4 | 2 |
 
 ### HP efetivo
@@ -55,7 +55,7 @@ Quanto dano médio o personagem aguenta antes de morrer, sem buffs: `HP ÷ ((1 �
 | Kodiak | 120 | 15% | 4% | 141 (120 ÷ 0,85) | 147 (120 ÷ 0,816) | +6 |
 | Sora | 100 | 12% | 10% | 114 (100 ÷ 0,88) | 126 (100 ÷ 0,792) | +12 |
 | Alexandre | 100 | 12% | 6% | 114 (100 ÷ 0,88) | 121 (100 ÷ 0,8272) | +7 |
-| Jonathan Gold | 85 | 9% | 12% | 93 (85 ÷ 0,91) | 106 (85 ÷ 0,8008) | +13 |
+| Jonathan Gold | 75 | 6% | 12% | 80 (75 ÷ 0,94) | 91 (75 ÷ 0,8272) | +11 |
 | Cass | 80 | 6% | 18% | 85 (80 ÷ 0,94) | 104 (80 ÷ 0,7708) | +19 |
 | Jay | 65 | 0% | 18% | 65 (65 ÷ 1) | 79 (65 ÷ 0,82) | +14 |
 
@@ -71,7 +71,7 @@ Calculado com as regras atuais, com todos os Acertos acertando. "Kodiak" é um a
 | Kodiak | 14 | 12 |
 | Alexandre | 17 | 14 |
 | Jay | 14 | 12 |
-| Jonathan Gold | 30 (6 × 5) | 24 (6 × 4) |
+| Jonathan Gold | 24 (6 × 4) | 18 (6 × 3) |
 | Cass | 14 | 12 (13 se marcado por ela) |
 
 ## Pontos em aberto

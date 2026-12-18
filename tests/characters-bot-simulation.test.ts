@@ -36,7 +36,7 @@ describe("habilidades dos seis personagens", () => {
     expect(b.getCharacter("player:sora")!.energy).toBe(2);
   });
 
-  it("Jonathan: BS são 6 Acertos de 50%; SS são 5 Acertos de 30% em cada inimigo", () => {
+  it("Jonathan: BS são 6 Acertos de 40%; SS são 5 Acertos de 30% em cada inimigo", () => {
     const b = duel("jonathan-gold");
     const basic = eventsOfType(
       playRound(b, [
@@ -46,8 +46,8 @@ describe("habilidades dos seis personagens", () => {
     );
     expect(basic).toHaveLength(1);
     expect(basic[0].hits).toHaveLength(6);
-    expect(basic[0].hits.map((hit) => hit.damage)).toEqual([5, 5, 5, 5, 5, 5]);
-    expect(basic[0].total).toBe(30);
+    expect(basic[0].hits.map((hit) => hit.damage)).toEqual([4, 4, 4, 4, 4, 4]);
+    expect(basic[0].total).toBe(24);
     const jon = b.getCharacter("player:jonathan-gold")!;
     jon.energy = 8;
     const special = eventsOfType(

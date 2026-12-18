@@ -64,4 +64,4 @@ O vocabulário nasceu da necessidade de separar "usar uma habilidade" de "cada g
 
 - [tests/attacks-and-focus.test.ts](../../tests/attacks-and-focus.test.ts): "Ataque (isAttack)" e "Energy por foco".
 - [tests/evasion.test.ts](../../tests/evasion.test.ts): "Esquiva: Ataques" (resultado de cada Acerto).
-- [tests/characters-bot-simulation.test.ts](../../tests/characters-bot-simulation.test.ts): "Jonathan: BS são 6 Acertos de 50%; SS são 5 Acertos de 30% em cada inimigo".
+- [tests/characters-bot-simulation.test.ts](../../tests/characters-bot-simulation.test.ts): "Jonathan: BS são 6 Acertos de 40%; SS são 5 Acertos de 30% em cada inimigo".

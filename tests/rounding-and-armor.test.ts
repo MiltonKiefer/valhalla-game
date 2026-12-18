@@ -35,7 +35,7 @@ describe("dano inteiro", () => {
     expect(calculateFinalDamage(1, 0.9)).toBe(1); // 0.1 nunca vira 0
   });
 
-  it("Jonathan contra 9% de Armor: cada tiro é inteiro e o total é a soma", () => {
+  it("Jonathan contra 6% de Armor: cada tiro é inteiro e o total é a soma", () => {
     const b = makeBattle(
       ["jonathan-gold", "sora", "kodiak"],
       ["jonathan-gold", "cass", "jay"],
@@ -46,9 +46,9 @@ describe("dano inteiro", () => {
       ]),
       "damage",
     );
-    expect(hit.hits.map((h) => h.damage)).toEqual([5, 5, 5, 5, 5, 5]);
-    expect(hit.total).toBe(30);
-    expect(b.getCharacter("enemy:jonathan-gold")!.hp).toBe(55);
+    expect(hit.hits.map((h) => h.damage)).toEqual([4, 4, 4, 4, 4, 4]);
+    expect(hit.total).toBe(24);
+    expect(b.getCharacter("enemy:jonathan-gold")!.hp).toBe(51);
   });
 });
 

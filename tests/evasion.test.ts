@@ -274,7 +274,7 @@ describe("Esquiva: Ataques", () => {
     const jonathan = unit("jonathan-gold", "player");
     const cass = unit("cass", "enemy");
     cass.hp = 60;
-    // 50 acerta, 5 desvia, 18 Parry, 18 Parry, 90 acerta, 1 desvia. Cada bala: 10 × 0,5 × 0,94 = 4,7 → 5.
+    // 50 acerta, 5 desvia, 18 Parry, 18 Parry, 90 acerta, 1 desvia. Cada bala: 10 × 0,4 × 0,94 = 3,76 → 4.
     const events = cast(
       "jonathan-basic",
       jonathan,
@@ -283,21 +283,21 @@ describe("Esquiva: Ataques", () => {
     );
     const [damage] = eventsOfType(events, "damage");
     expect(damage.hits).toEqual([
-      { outcome: "hit", damage: 5 },
+      { outcome: "hit", damage: 4 },
       { outcome: "dodge", damage: 0 },
       { outcome: "parry", damage: 0 },
       { outcome: "parry", damage: 0 },
-      { outcome: "hit", damage: 5 },
+      { outcome: "hit", damage: 4 },
       { outcome: "dodge", damage: 0 },
     ]);
-    expect(damage.total).toBe(10);
-    // 60 − 5 + 5 + 5 − 5 = 60; o evento damage traz o HP final.
-    expect(damage.hpAfter).toBe(60);
+    expect(damage.total).toBe(8);
+    // 60 − 4 + 5 + 5 − 4 = 62; o evento damage traz o HP final.
+    expect(damage.hpAfter).toBe(62);
     expect(
       eventsOfType(events, "parry").map((p) => [p.hpAfter, p.energyAfter]),
     ).toEqual([
-      [60, 1],
-      [65, 2],
+      [61, 1],
+      [66, 2],
     ]);
     // Os eventos de Parry vêm logo depois do damage.
     const types = events.map((e) => e.type);

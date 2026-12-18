@@ -6,10 +6,10 @@
   "complexity": "Regular",
   "sortOrder": 5,
   "stats": {
-    "hp": 85,
+    "hp": 75,
     "energy": 8,
     "power": 10,
-    "armor": 0.09,
+    "armor": 0.06,
     "evasion": 12,
     "speed": { "min": 8.2, "max": 10.2 }
   },

@@ -53,7 +53,7 @@ Uma habilidade pode abrir exceções no JSON, com `undodgeable` (golpe que não 
 | Sora usa a BS no Jay (18) e rola 19 | Acerta: 16 de dano; Sora ganha 2 de Energy |
 | A mesma BS, com rolagem 17 | Desvio: sem dano e sem os 2 de Energy |
 | A mesma BS, com rolagem 18, no Jay com 50 de HP e 3 de Energy | Parry: Jay fica com 55 de HP e 4 de Energy; Sora não ganha Energy |
-| Jonathan usa a BS na Cass (18) e rola 50, 5, 18, 18, 90 e 1 | Duas balas acertam (5 + 5 = 10), duas são desviadas e duas viram Parry; Jonathan ganha 2 de Energy |
+| Jonathan usa a BS na Cass (18) e rola 50, 5, 18, 18, 90 e 1 | Duas balas acertam (4 + 4 = 8), duas são desviadas e duas viram Parry; Jonathan ganha 2 de Energy |
 | Jay usa a Thunder Strike e um dos três inimigos desvia | Os outros dois sofrem o dano; cada um sorteou sozinho |
 | Shocking Grasp desviado | Sem dano, o alvo não perde Energy e o Jay não ganha os 3 |
 | Berserker desviado | Sem dano, e o Alexandre perde os 3 de Energy do custo e toda a RAGE |
@@ -67,7 +67,7 @@ Uma habilidade pode abrir exceções no JSON, com `undodgeable` (golpe que não 
 
 ### Efeito no balanceamento
 
-Simulação de 20 mil batalhas entre bots (dezembro de 2026), com as mesmas regras e atributos, com e sem a Evasion. O bot joga de forma simples, então os números mostram tendências, não o equilíbrio entre jogadores.
+Simulação de 20 mil batalhas entre bots (dezembro de 2026, antes do `npm run simulate`; veja [simulation.md](../guidelines/simulation.md)), com as mesmas regras e atributos, com e sem a Evasion. O bot joga de forma simples, então os números mostram tendências, não o equilíbrio entre jogadores.
 
 | Personagem | Vitórias sem Evasion | Vitórias com Evasion | 1ª SS sem Evasion (rodada média) | 1ª SS com Evasion (rodada média) |
 | --- | --- | --- | --- | --- |
